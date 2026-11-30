@@ -854,6 +854,11 @@
       display: block;
       object-fit: cover;
       transform: scale(1.03);
+      pointer-events: auto;
+    }
+
+    .short-slide.has-played .short-main-video-wrap iframe,
+    .short-slide.has-played .short-main-video-wrap video {
       pointer-events: none;
     }
 
@@ -873,6 +878,11 @@
       border: none;
       cursor: pointer;
       outline: none;
+      pointer-events: none;
+    }
+
+    .short-slide.has-played .short-tap-stage {
+      pointer-events: auto;
     }
 
     .short-paused-badge {
@@ -1367,6 +1377,30 @@
       border: none;
       display: block;
     }
+
+    .song-stage-unmute {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.44rem 0.88rem;
+      border-radius: 999px;
+      background: rgba(12, 15, 26, 0.78);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(251, 113, 133, 0.65);
+      box-shadow: var(--glass-specular), 0 8px 24px rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      animation: unmutePulse 2.2s ease-in-out infinite;
+    }
+    .song-stage-unmute.show { display: inline-flex; }
 
     .song-cover-btn {
       position: relative;
@@ -2988,6 +3022,8 @@
     let shortsRendered = false;
     let activeShortId = null;
     let shortsMuted = false;
+    let shortUserMuted = false;
+    let shortAutoMutedPendingTap = false;
     let currentShareUrl = '';
     let activeMainYT = null;
     let activeAmbientYT = null;
@@ -2997,6 +3033,7 @@
     let shortUserPaused = false;
     let shortHasPlayed = false;
     let shortAutoplayTimer = null;
+    let shortUnmuteVerifyTimer = null;
     let shortMountSeq = 0;
     let shortsObserver = null;
 
@@ -3014,13 +3051,16 @@
 
     function destroyActiveShortPlayers() {
       clearTimeout(shortAutoplayTimer);
+      clearTimeout(shortUnmuteVerifyTimer);
       shortAutoplayTimer = null;
+      shortUnmuteVerifyTimer = null;
       if (activeMainYT) { try { activeMainYT.destroy(); } catch {} activeMainYT = null; }
       if (activeAmbientYT) { try { activeAmbientYT.destroy(); } catch {} activeAmbientYT = null; }
       activeMainIframeFallback = null;
       activeAmbientIframeFallback = null;
+      shortAutoMutedPendingTap = false;
       document.querySelectorAll('.short-slide').forEach(slide => {
-        slide.classList.remove('paused');
+        slide.classList.remove('paused', 'has-played');
         const pill = slide.querySelector('.short-unmute-pill');
         if (pill) pill.classList.remove('show');
         const mainWrap = slide.querySelector('.short-main-video-wrap');
@@ -3126,33 +3166,17 @@
       syncShortsMuteUI();
     }
 
-    function postCmd(iframe, func) {
+    function postCmd(iframe, func, args = []) {
       if (!iframe || !iframe.contentWindow) return;
-      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
-    }
-
-    function toggleActiveShortPlayback(slide) {
-      if (!slide || slide.dataset.shortId !== activeShortId) return;
-      const nextPaused = !activeShortPaused;
-      shortUserPaused = nextPaused;
-      setShortPauseUI(slide, nextPaused);
-      if (nextPaused) {
-        activeMainYT?.pauseVideo?.();
-        activeAmbientYT?.pauseVideo?.();
-        postCmd(activeMainIframeFallback, 'pauseVideo');
-        postCmd(activeAmbientIframeFallback, 'pauseVideo');
-      } else {
-        const t = activeMainYT?.getCurrentTime?.();
-        if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
-        activeMainYT?.playVideo?.();
-        activeAmbientYT?.playVideo?.();
-        postCmd(activeMainIframeFallback, 'playVideo');
-        postCmd(activeAmbientIframeFallback, 'playVideo');
-      }
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
     }
 
     function unmuteActiveShortFromTap() {
       shortsMuted = false;
+      shortUserMuted = false;
+      shortAutoMutedPendingTap = false;
+      clearTimeout(shortUnmuteVerifyTimer);
+      shortUnmuteVerifyTimer = null;
       if (activeMainYT) {
         activeMainYT.unMute?.();
         activeMainYT.setVolume?.(100);
@@ -3164,12 +3188,57 @@
       }
       if (activeMainIframeFallback) {
         postCmd(activeMainIframeFallback, 'unMute');
+        postCmd(activeMainIframeFallback, 'setVolume', [100]);
         postCmd(activeMainIframeFallback, 'playVideo');
       }
       syncShortsMuteUI();
     }
 
+    function toggleActiveShortPlayback(slide) {
+      if (!slide || slide.dataset.shortId !== activeShortId) return;
+
+      // If mobile started muted and OS waited for a tap for audio, first tap unmutes instead of pausing
+      if (shortAutoMutedPendingTap && !activeShortPaused) {
+        unmuteActiveShortFromTap();
+        return;
+      }
+
+      const realState = activeMainYT?.getPlayerState?.();
+      const actuallyStopped = typeof realState === 'number' && realState !== 1 && realState !== 3;
+      const nextPaused = actuallyStopped ? false : !activeShortPaused;
+
+      shortUserPaused = nextPaused;
+      setShortPauseUI(slide, nextPaused);
+      if (nextPaused) {
+        activeMainYT?.pauseVideo?.();
+        activeAmbientYT?.pauseVideo?.();
+        postCmd(activeMainIframeFallback, 'pauseVideo');
+        postCmd(activeAmbientIframeFallback, 'pauseVideo');
+      } else {
+        const t = activeMainYT?.getCurrentTime?.();
+        if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
+        if (!shortUserMuted) {
+          shortsMuted = false;
+          shortAutoMutedPendingTap = false;
+          activeMainYT?.unMute?.();
+          activeMainYT?.setVolume?.(100);
+          postCmd(activeMainIframeFallback, 'unMute');
+        }
+        activeMainYT?.playVideo?.();
+        activeAmbientYT?.playVideo?.();
+        postCmd(activeMainIframeFallback, 'playVideo');
+        postCmd(activeAmbientIframeFallback, 'playVideo');
+        syncShortsMuteUI();
+      }
+    }
+
     function mountDirectFallbackIframes(slide, ytId) {
+      const mobile = isMobileBrowser();
+      const startMuted = shortUserMuted || shortsMuted || mobile;
+      if (mobile && !shortUserMuted) {
+        shortsMuted = true;
+        shortAutoMutedPendingTap = true;
+      }
       const ambWrap = slide.querySelector('.short-ambient-video-wrap');
       const mainWrap = slide.querySelector('.short-main-video-wrap');
       if (ambWrap) {
@@ -3184,7 +3253,7 @@
       }
       if (mainWrap) {
         const fMain = document.createElement('iframe');
-        fMain.src = buildDirectEmbedUrl(ytId, true, shortsMuted, true, 0);
+        fMain.src = buildDirectEmbedUrl(ytId, true, startMuted, true, 0);
         fMain.allow = 'autoplay; encrypted-media; picture-in-picture';
         fMain.referrerPolicy = 'strict-origin-when-cross-origin';
         fMain.title = 'Short';
@@ -3201,6 +3270,7 @@
       activeShortPaused = false;
       shortUserPaused = false;
       shortHasPlayed = false;
+      shortAutoMutedPendingTap = false;
       const mountSeq = ++shortMountSeq;
       updateShortStepButtons();
 
@@ -3208,6 +3278,11 @@
       const slide = shortsFeed.querySelector(`.short-slide[data-short-id="${id}"]`);
       if (!short || !slide) return;
 
+      const mobile = isMobileBrowser();
+      let autoUnmuteAttempted = false;
+      if (!shortUserMuted) {
+        shortsMuted = mobile;
+      }
       syncShortsMuteUI();
 
       const ytId = extractYoutubeId(short.mediaUrl);
@@ -3221,6 +3296,7 @@
           const st = activeMainYT.getPlayerState?.();
           if (st !== 1 && st !== 3) {
             shortsMuted = true;
+            if (!shortUserMuted) shortAutoMutedPendingTap = true;
             activeMainYT.mute?.();
             activeMainYT.playVideo?.();
             activeAmbientYT?.mute?.();
@@ -3249,57 +3325,11 @@
           basePlayerVars.origin = window.location.origin;
         }
 
-        try {
-          mainWrap.innerHTML = '';
-          const mainDiv = document.createElement('div');
-          mainWrap.appendChild(mainDiv);
-
-          activeMainYT = new window.YT.Player(mainDiv, {
-            width: '100%',
-            height: '100%',
-            videoId: ytId,
-            playerVars: {
-              ...basePlayerVars,
-              mute: shortsMuted ? 1 : 0
-            },
-            events: {
-              onReady: e => {
-                if (activeShortId !== id || mountSeq !== shortMountSeq) return;
-                if (shortsMuted) {
-                  e.target.mute();
-                } else {
-                  e.target.unMute();
-                  e.target.setVolume?.(100);
-                }
-                e.target.playVideo();
-                scheduleShortWatchdog(1200);
-              },
-              onStateChange: e => {
-                const S = window.YT && window.YT.PlayerState;
-                if (!S || activeShortId !== id || mountSeq !== shortMountSeq) return;
-                if (e.data === S.PLAYING) {
-                  shortHasPlayed = true;
-                  clearTimeout(shortAutoplayTimer);
-                  setShortPauseUI(slide, false);
-                  const t = e.target.getCurrentTime?.();
-                  if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
-                  activeAmbientYT?.playVideo?.();
-                } else if (e.data === S.PAUSED) {
-                  if (!shortHasPlayed && !shortsMuted && !shortUserPaused) {
-                    scheduleShortWatchdog(350);
-                    return;
-                  }
-                  setShortPauseUI(slide, true);
-                  activeAmbientYT?.pauseVideo?.();
-                }
-              }
-            }
-          });
-
+        const mountAmbientPlayer = () => {
+          if (activeShortId !== id || mountSeq !== shortMountSeq || activeAmbientYT) return;
           ambWrap.innerHTML = '';
           const ambDiv = document.createElement('div');
           ambWrap.appendChild(ambDiv);
-
           activeAmbientYT = new window.YT.Player(ambDiv, {
             width: '100%',
             height: '100%',
@@ -3312,7 +3342,95 @@
               onReady: e => {
                 if (activeShortId !== id || mountSeq !== shortMountSeq) return;
                 e.target.mute();
+                const t = activeMainYT?.getCurrentTime?.();
+                if (typeof t === 'number' && !isNaN(t)) e.target.seekTo?.(t, true);
+                if (!activeShortPaused) e.target.playVideo();
+              }
+            }
+          });
+        };
+
+        const initialMute = (shortUserMuted || shortsMuted || mobile) ? 1 : 0;
+
+        try {
+          mainWrap.innerHTML = '';
+          const mainDiv = document.createElement('div');
+          mainWrap.appendChild(mainDiv);
+
+          activeMainYT = new window.YT.Player(mainDiv, {
+            width: '100%',
+            height: '100%',
+            videoId: ytId,
+            playerVars: {
+              ...basePlayerVars,
+              mute: initialMute
+            },
+            events: {
+              onReady: e => {
+                if (activeShortId !== id || mountSeq !== shortMountSeq) return;
+                if (initialMute) {
+                  e.target.mute();
+                } else {
+                  e.target.unMute();
+                  e.target.setVolume?.(100);
+                }
                 e.target.playVideo();
+                mountAmbientPlayer();
+                scheduleShortWatchdog(1000);
+              },
+              onStateChange: e => {
+                const S = window.YT && window.YT.PlayerState;
+                if (!S || activeShortId !== id || mountSeq !== shortMountSeq) return;
+                if (e.data === S.PLAYING) {
+                  shortHasPlayed = true;
+                  slide.classList.add('has-played');
+                  clearTimeout(shortAutoplayTimer);
+                  setShortPauseUI(slide, false);
+
+                  const t = e.target.getCurrentTime?.();
+                  if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
+                  activeAmbientYT?.playVideo?.();
+
+                  // On mobile (started muted for guaranteed autoplay), immediately try auto-unmuting
+                  if (!shortUserMuted && !autoUnmuteAttempted && e.target.isMuted?.()) {
+                    autoUnmuteAttempted = true;
+                    try {
+                      e.target.unMute();
+                      e.target.setVolume?.(100);
+                    } catch {}
+                    clearTimeout(shortUnmuteVerifyTimer);
+                    shortUnmuteVerifyTimer = setTimeout(() => {
+                      shortUnmuteVerifyTimer = null;
+                      if (activeShortId !== id || mountSeq !== shortMountSeq || shortUserPaused) return;
+                      const st = e.target.getPlayerState?.();
+                      const stillMuted = Boolean(e.target.isMuted?.());
+                      if (st === S.PLAYING && !stillMuted) {
+                        shortsMuted = false;
+                        shortAutoMutedPendingTap = false;
+                        syncShortsMuteUI();
+                      } else {
+                        // Browser blocked unmuted playback without a direct tap: keep rolling smoothly muted
+                        shortsMuted = true;
+                        shortAutoMutedPendingTap = true;
+                        e.target.mute?.();
+                        e.target.playVideo?.();
+                        setShortPauseUI(slide, false);
+                        syncShortsMuteUI();
+                      }
+                    }, 320);
+                  } else if (!e.target.isMuted?.()) {
+                    shortsMuted = false;
+                    shortAutoMutedPendingTap = false;
+                    syncShortsMuteUI();
+                  }
+                } else if (e.data === S.PAUSED) {
+                  if (!shortUserPaused && (!shortHasPlayed || (autoUnmuteAttempted && shortUnmuteVerifyTimer !== null))) {
+                    if (!shortHasPlayed) scheduleShortWatchdog(350);
+                    return;
+                  }
+                  setShortPauseUI(slide, true);
+                  activeAmbientYT?.pauseVideo?.();
+                }
               }
             }
           });
@@ -3361,6 +3479,10 @@
         };
 
         tapStage.addEventListener('click', () => {
+          if (shortAutoMutedPendingTap && !activeShortPaused) {
+            unmuteActiveShortFromTap();
+            return;
+          }
           const now = Date.now();
           if (now - lastTap < 240) {
             clearTimeout(tapTimer);
@@ -3384,6 +3506,8 @@
             unmuteActiveShortFromTap();
           } else {
             shortsMuted = true;
+            shortUserMuted = true;
+            shortAutoMutedPendingTap = false;
             activeMainYT?.mute?.();
             postCmd(activeMainIframeFallback, 'mute');
             syncShortsMuteUI();
@@ -3505,16 +3629,22 @@
     let activeSongId = null;
     let songPaused = false;
     let songMuted = false;
+    let songUserMuted = false;
+    let songAutoMutedPendingTap = false;
     let songUserPaused = false;
     let songHasPlayed = false;
     let songAutoplayTimer = null;
+    let songUnmuteVerifyTimer = null;
     let songMountSeq = 0;
     let activeSongYT = null;
     let activeSongIframeFallback = null;
 
     function destroySongPlayer() {
       clearTimeout(songAutoplayTimer);
+      clearTimeout(songUnmuteVerifyTimer);
       songAutoplayTimer = null;
+      songUnmuteVerifyTimer = null;
+      songAutoMutedPendingTap = false;
       if (activeSongYT) { try { activeSongYT.destroy(); } catch {} activeSongYT = null; }
       activeSongIframeFallback = null;
     }
@@ -3543,7 +3673,12 @@
         return `
           <article class="song-card ${isCurrent ? 'playing' : ''}" data-song-id="${song.id}">
             <div class="song-stage" data-song-stage="${song.id}">
-              ${isCurrent ? `<div class="song-yt-mount" style="width:100%;height:100%"></div>` : `
+              ${isCurrent ? `
+                <div class="song-yt-mount" style="width:100%;height:100%"></div>
+                <button type="button" class="song-stage-unmute ${songMuted && !songPaused ? 'show' : ''}" data-unmute-song="${song.id}" aria-label="Tap for sound">
+                  ${ICONS.volOff}<span>Tap for Sound</span>
+                </button>
+              ` : `
                 <button type="button" class="song-cover-btn" data-play-song="${song.id}" aria-label="Play ${song.title} inline">
                   <img src="${song.thumbnailUrl}" alt="${song.title}" referrerpolicy="no-referrer" loading="lazy" />
                   <div class="song-cover-scrim"></div>
@@ -3559,7 +3694,9 @@
               </div>
               <div style="margin-top:auto;padding-top:0.8rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between">
                 <button type="button" class="song-play-inline-btn ${isCurrent && !songPaused ? 'active' : ''}" data-play-song="${song.id}">
-                  ${isCurrent && !songPaused ? `${ICONS.pause} Pause` : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`}
+                  ${isCurrent && !songPaused
+                    ? (songAutoMutedPendingTap ? `${ICONS.volOn} Tap for Sound` : `${ICONS.pause} Pause`)
+                    : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`}
                 </button>
                 ${isCurrent ? `<span class="song-live-badge" style="font-size:0.74rem;font-family:var(--font-mono);color:var(--text-secondary)">${songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live')}</span>` : ''}
               </div>
@@ -3571,10 +3708,20 @@
       songsGrid.querySelectorAll('[data-play-song]').forEach(btn => {
         btn.addEventListener('click', () => handlePlaySong(btn.dataset.playSong));
       });
+      songsGrid.querySelectorAll('[data-unmute-song]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          unmuteActiveSongFromTap();
+        });
+      });
     }
 
     function unmuteActiveSongFromTap() {
       songMuted = false;
+      songUserMuted = false;
+      songAutoMutedPendingTap = false;
+      clearTimeout(songUnmuteVerifyTimer);
+      songUnmuteVerifyTimer = null;
       if (activeSongYT) {
         activeSongYT.unMute?.();
         activeSongYT.setVolume?.(100);
@@ -3582,6 +3729,7 @@
       }
       if (activeSongIframeFallback) {
         postCmd(activeSongIframeFallback, 'unMute');
+        postCmd(activeSongIframeFallback, 'setVolume', [100]);
         postCmd(activeSongIframeFallback, 'playVideo');
       }
       updateNowPlayingBar();
@@ -3590,9 +3738,22 @@
 
     function handlePlaySong(id) {
       if (activeSongId === id) {
-        if (songPaused) {
+        if (songAutoMutedPendingTap && !songPaused) {
+          unmuteActiveSongFromTap();
+          return;
+        }
+        const realState = activeSongYT?.getPlayerState?.();
+        const actuallyStopped = typeof realState === 'number' && realState !== 1 && realState !== 3;
+        if (songPaused || actuallyStopped) {
           songPaused = false;
           songUserPaused = false;
+          if (!songUserMuted) {
+            songMuted = false;
+            songAutoMutedPendingTap = false;
+            activeSongYT?.unMute?.();
+            activeSongYT?.setVolume?.(100);
+            postCmd(activeSongIframeFallback, 'unMute');
+          }
           activeSongYT?.playVideo?.();
           postCmd(activeSongIframeFallback, 'playVideo');
         } else {
@@ -3611,6 +3772,12 @@
       songPaused = false;
       songUserPaused = false;
       songHasPlayed = false;
+      songAutoMutedPendingTap = false;
+      const mobile = isMobileBrowser();
+      let songAutoUnmuteAttempted = false;
+      if (!songUserMuted) {
+        songMuted = mobile;
+      }
       const mountSeq = ++songMountSeq;
       renderSongsGrid();
       updateNowPlayingBar();
@@ -3628,6 +3795,7 @@
           const st = activeSongYT.getPlayerState?.();
           if (st !== 1 && st !== 3) {
             songMuted = true;
+            if (!songUserMuted) songAutoMutedPendingTap = true;
             activeSongYT.mute?.();
             activeSongYT.playVideo?.();
             songPaused = false;
@@ -3640,8 +3808,13 @@
       withYouTubeAPI(apiReady => {
         if (activeSongId !== id || mountSeq !== songMountSeq) return;
         if (!apiReady) {
+          const startMuted = songUserMuted || songMuted || mobile;
+          if (mobile && !songUserMuted) {
+            songMuted = true;
+            songAutoMutedPendingTap = true;
+          }
           const f = document.createElement('iframe');
-          f.src = buildDirectEmbedUrl(ytId, true, songMuted, false, 1);
+          f.src = buildDirectEmbedUrl(ytId, true, startMuted, false, 1);
           f.allow = 'autoplay; encrypted-media; picture-in-picture';
           f.referrerPolicy = 'strict-origin-when-cross-origin';
           f.style.width = '100%';
@@ -3650,6 +3823,8 @@
           mount.innerHTML = '';
           mount.appendChild(f);
           activeSongIframeFallback = f;
+          updateNowPlayingBar();
+          updateSongCardButtonsOnly();
           return;
         }
 
@@ -3657,7 +3832,8 @@
         mount.innerHTML = '';
         mount.appendChild(host);
 
-        const pVars = { autoplay: 1, mute: songMuted ? 1 : 0, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 };
+        const initialMute = (songUserMuted || songMuted || mobile) ? 1 : 0;
+        const pVars = { autoplay: 1, mute: initialMute, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 };
         if (window.location.protocol.startsWith('http')) {
           pVars.origin = window.location.origin;
         }
@@ -3670,14 +3846,14 @@
           events: {
             onReady: e => {
               if (activeSongId !== id || mountSeq !== songMountSeq) return;
-              if (songMuted) {
+              if (initialMute) {
                 e.target.mute();
               } else {
                 e.target.unMute();
                 e.target.setVolume?.(100);
               }
               e.target.playVideo();
-              scheduleSongWatchdog(1200);
+              scheduleSongWatchdog(1000);
             },
             onStateChange: e => {
               const S = window.YT && window.YT.PlayerState;
@@ -3687,11 +3863,43 @@
                 songPaused = false;
                 songUserPaused = false;
                 clearTimeout(songAutoplayTimer);
+
+                if (!songUserMuted && !songAutoUnmuteAttempted && e.target.isMuted?.()) {
+                  songAutoUnmuteAttempted = true;
+                  try {
+                    e.target.unMute();
+                    e.target.setVolume?.(100);
+                  } catch {}
+                  clearTimeout(songUnmuteVerifyTimer);
+                  songUnmuteVerifyTimer = setTimeout(() => {
+                    songUnmuteVerifyTimer = null;
+                    if (activeSongId !== id || mountSeq !== songMountSeq || songUserPaused) return;
+                    const st = e.target.getPlayerState?.();
+                    const stillMuted = Boolean(e.target.isMuted?.());
+                    if (st === S.PLAYING && !stillMuted) {
+                      songMuted = false;
+                      songAutoMutedPendingTap = false;
+                      updateNowPlayingBar();
+                      updateSongCardButtonsOnly();
+                    } else {
+                      songMuted = true;
+                      songAutoMutedPendingTap = true;
+                      e.target.mute?.();
+                      e.target.playVideo?.();
+                      songPaused = false;
+                      updateNowPlayingBar();
+                      updateSongCardButtonsOnly();
+                    }
+                  }, 320);
+                } else if (!e.target.isMuted?.()) {
+                  songMuted = false;
+                  songAutoMutedPendingTap = false;
+                }
                 updateNowPlayingBar();
                 updateSongCardButtonsOnly();
               } else if (e.data === S.PAUSED) {
-                if (!songHasPlayed && !songMuted && !songUserPaused) {
-                  scheduleSongWatchdog(350);
+                if (!songUserPaused && (!songHasPlayed || (songAutoUnmuteAttempted && songUnmuteVerifyTimer !== null))) {
+                  if (!songHasPlayed) scheduleSongWatchdog(350);
                   return;
                 }
                 songPaused = true;
@@ -3715,12 +3923,16 @@
         if (btn) {
           btn.classList.toggle('active', isCurrent && !songPaused);
           btn.innerHTML = isCurrent && !songPaused
-            ? `${ICONS.pause} Pause`
+            ? (songAutoMutedPendingTap ? `${ICONS.volOn} Tap for Sound` : `${ICONS.pause} Pause`)
             : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`;
         }
         const statusSpan = card.querySelector('.song-live-badge');
         if (isCurrent && statusSpan) {
           statusSpan.textContent = songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live');
+        }
+        const stageUnmute = card.querySelector('.song-stage-unmute');
+        if (stageUnmute) {
+          stageUnmute.classList.toggle('show', Boolean(isCurrent && songMuted && !songPaused));
         }
       });
     }
@@ -3732,6 +3944,8 @@
         unmuteActiveSongFromTap();
       } else {
         songMuted = true;
+        songUserMuted = true;
+        songAutoMutedPendingTap = false;
         activeSongYT?.mute?.();
         postCmd(activeSongIframeFallback, 'mute');
         updateNowPlayingBar();
