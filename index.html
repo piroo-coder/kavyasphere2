@@ -732,33 +732,30 @@
       height: calc(100dvh - var(--nav-h));
       background: #020205;
       overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
     }
 
     .shorts-feed {
+      display: flex;
+      flex-direction: column;
       width: 100%;
       height: 100%;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      overscroll-behavior-y: contain;
-      touch-action: pan-y;
-      -webkit-overflow-scrolling: touch;
-      transform: translateZ(0);
-      will-change: scroll-position;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      touch-action: none;
+      user-select: none;
+      backface-visibility: hidden;
     }
-
-    .shorts-feed::-webkit-scrollbar { display: none; }
 
     .shorts-feed.is-scrolling .short-main-video-wrap iframe {
       pointer-events: none !important;
     }
 
     .short-slide {
+      flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
       position: relative;
       display: flex;
       align-items: center;
@@ -766,9 +763,7 @@
       background: #020205;
       overflow: hidden;
       user-select: none;
-      contain: layout paint style;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 100dvh;
+      backface-visibility: hidden;
     }
 
     .short-ambient-layer {
@@ -889,7 +884,7 @@
       border: none;
       cursor: pointer;
       outline: none;
-      touch-action: pan-y;
+      touch-action: none;
       pointer-events: none;
     }
 
@@ -1265,10 +1260,9 @@
     }
 
     .end-slide {
+      flex: 0 0 100%;
       width: 100%;
       height: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1276,6 +1270,7 @@
       padding: 2rem;
       text-align: center;
       background: #020205;
+      backface-visibility: hidden;
     }
 
     .end-btn {
@@ -1935,6 +1930,7 @@
       .anime-grid { grid-template-columns: 1fr; gap: 1.15rem; }
       .film-card { border-radius: 20px; padding: 0.85rem 0.85rem 1rem; }
       .film-poster { aspect-ratio: 16 / 9; }
+      .short-ambient-layer { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3054,12 +3050,13 @@
     const copyShareBtn = document.getElementById('copyShareBtn');
     const shareSocialLinks = document.getElementById('shareSocialLinks');
 
+    const shortsViewport = document.querySelector('.shorts-viewport');
     let shortsRendered = false;
+    let currentShortIndex = 0;
     let activeShortId = null;
     let mountedShortId = null;
     let pendingShortId = null;
     let pendingShortMountTimer = null;
-    let shortsScrollStopTimer = null;
     let shortsMuted = false;
     let shortUserMuted = false;
     let shortAutoMutedPendingTap = false;
@@ -3078,7 +3075,8 @@
     let shortAutoplayTimer = null;
     let shortUnmuteVerifyTimer = null;
     let shortMountSeq = 0;
-    let shortsObserver = null;
+    let shortsPagerBound = false;
+    let lastShortDragEndedAt = 0;
 
     function syncShortsMuteUI() {
       const mobile = isMobileBrowser();
@@ -3105,12 +3103,10 @@
       clearTimeout(shortAutoplayTimer);
       clearTimeout(shortUnmuteVerifyTimer);
       clearTimeout(pendingShortMountTimer);
-      clearTimeout(shortsScrollStopTimer);
       clearInterval(shortMutePollTimer);
       shortAutoplayTimer = null;
       shortUnmuteVerifyTimer = null;
       pendingShortMountTimer = null;
-      shortsScrollStopTimer = null;
       shortMutePollTimer = null;
       shortsFeed.classList.remove('is-scrolling');
       shortPendingUnmuteDeadline = 0;
@@ -3220,7 +3216,7 @@
 
       shortsFeed.innerHTML = html;
       bindShortEvents();
-      setupShortsObserver();
+      setupShortsPager();
     }
 
     function setShortPauseUI(slide, paused) {
@@ -3344,7 +3340,7 @@
       }
       const ambWrap = slide.querySelector('.short-ambient-video-wrap');
       const mainWrap = slide.querySelector('.short-main-video-wrap');
-      if (ambWrap) {
+      if (ambWrap && window.innerWidth >= 640) {
         const fAmb = document.createElement('iframe');
         fAmb.src = buildDirectEmbedUrl(ytId, true, true, true, 0);
         fAmb.allow = 'autoplay; encrypted-media';
@@ -3433,6 +3429,7 @@
         }
 
         const mountAmbientPlayer = () => {
+          if (window.innerWidth < 640) return;
           if (activeShortId !== id || mountSeq !== shortMountSeq || activeAmbientYT) return;
           ambWrap.innerHTML = '';
           const ambDiv = document.createElement('div');
@@ -3625,6 +3622,7 @@
         };
 
         tapStage.addEventListener('click', () => {
+          if (Date.now() - lastShortDragEndedAt < 220) return;
           if (shortAutoMutedPendingTap && !activeShortPaused) {
             unmuteActiveShortFromTap();
             return;
@@ -3686,7 +3684,7 @@
       });
 
       document.getElementById('returnShortsTopBtn')?.addEventListener('click', () => {
-        shortsFeed.scrollTo({ top: 0, behavior: 'smooth' });
+        goToShortIndex(0, true);
       });
     }
 
@@ -3722,74 +3720,192 @@
       mountShortPlayers(targetId);
     }
 
-    function setupShortsObserver() {
-      if (shortsObserver) shortsObserver.disconnect();
+    function getShortSlideIdAt(index) {
+      return index >= shortsData.length ? 'end-slide' : shortsData[index].id;
+    }
 
-      const onScrollSettled = () => {
-        clearTimeout(shortsScrollStopTimer);
-        shortsScrollStopTimer = null;
-        shortsFeed.classList.remove('is-scrolling');
-        commitPendingShortMount();
-      };
+    function goToShortIndex(index, animate = true) {
+      const maxIndex = shortsData.length;
+      const targetIdx = Math.max(0, Math.min(maxIndex, index));
+      const targetId = getShortSlideIdAt(targetIdx);
+      const changedSlide = targetIdx !== currentShortIndex;
 
-      shortsFeed.addEventListener('scroll', () => {
-        if (!shortsFeed.classList.contains('is-scrolling')) {
-          shortsFeed.classList.add('is-scrolling');
-        }
-        clearTimeout(shortsScrollStopTimer);
-        shortsScrollStopTimer = setTimeout(onScrollSettled, 130);
-      }, { passive: true });
+      currentShortIndex = targetIdx;
+      pendingShortId = targetId;
+      activeShortId = targetId;
+      updateShortStepButtons();
 
-      if ('onscrollend' in window) {
-        shortsFeed.addEventListener('scrollend', onScrollSettled, { passive: true });
+      shortsFeed.style.transition = animate ? 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      shortsFeed.style.transform = `translate3d(0, ${-targetIdx * 100}%, 0)`;
+
+      if (changedSlide && mountedShortId && mountedShortId !== targetId) {
+        pauseActiveShortForScroll();
       }
 
-      shortsObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const id = entry.target.dataset.shortId;
-            if (!id || id === pendingShortId) return;
-            pendingShortId = id;
-            activeShortId = id;
-            updateShortStepButtons();
+      clearTimeout(pendingShortMountTimer);
+      pendingShortMountTimer = null;
 
-            // Pause previous player immediately without heavy iframe destroy/mount mid-scroll
-            if (mountedShortId && mountedShortId !== id) {
-              pauseActiveShortForScroll();
-            }
+      if (!animate || targetId === mountedShortId) {
+        commitPendingShortMount();
+      } else {
+        pendingShortMountTimer = setTimeout(commitPendingShortMount, 285);
+      }
+    }
 
-            clearTimeout(pendingShortMountTimer);
-            if (!shortsFeed.classList.contains('is-scrolling')) {
-              commitPendingShortMount();
-            } else {
-              pendingShortMountTimer = setTimeout(commitPendingShortMount, 140);
-            }
+    function setupShortsPager() {
+      if (shortsPagerBound || !shortsViewport) return;
+      shortsPagerBound = true;
+
+      let touchActive = false;
+      let touchLockedAxis = null;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchLastY = 0;
+      let touchLastTime = 0;
+      let touchDy = 0;
+      let touchMaxAbsDy = 0;
+      let touchVy = 0;
+      let dragPausedActive = false;
+      let dragRafId = null;
+
+      shortsFeed.addEventListener('transitionend', e => {
+        if (e.target === shortsFeed && e.propertyName === 'transform' && !touchActive) {
+          commitPendingShortMount();
+        }
+      });
+
+      shortsViewport.addEventListener('click', e => {
+        if (Date.now() - lastShortDragEndedAt < 220) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      shortsViewport.addEventListener('touchstart', e => {
+        if (currentPage !== 'shorts' || e.touches.length !== 1) return;
+        if (e.target.closest('.comment-form, input, textarea')) return;
+
+        const t = e.touches[0];
+        touchActive = true;
+        touchLockedAxis = null;
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchLastY = t.clientY;
+        touchLastTime = performance.now();
+        touchDy = 0;
+        touchMaxAbsDy = 0;
+        touchVy = 0;
+        dragPausedActive = false;
+      }, { passive: true });
+
+      shortsViewport.addEventListener('touchmove', e => {
+        if (!touchActive || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const x = t.clientX;
+        const y = t.clientY;
+        const dx = x - touchStartX;
+        const rawDy = y - touchStartY;
+
+        if (!touchLockedAxis) {
+          if (Math.abs(rawDy) < 5 && Math.abs(dx) < 5) return;
+          if (Math.abs(rawDy) >= Math.abs(dx)) {
+            touchLockedAxis = 'y';
+          } else {
+            touchLockedAxis = 'x';
+            touchActive = false;
+            return;
           }
-        });
-      }, { root: shortsFeed, threshold: 0.55 });
+        }
 
-      shortsFeed.querySelectorAll('[data-short-id]').forEach(el => shortsObserver.observe(el));
+        if (e.cancelable) e.preventDefault();
+
+        if (!shortsFeed.classList.contains('is-scrolling')) {
+          shortsFeed.classList.add('is-scrolling');
+          shortsFeed.style.transition = 'none';
+          clearTimeout(pendingShortMountTimer);
+          pendingShortMountTimer = null;
+        }
+
+        if (!dragPausedActive) {
+          dragPausedActive = true;
+          pauseActiveShortForScroll();
+        }
+
+        const now = performance.now();
+        const dt = Math.max(1, now - touchLastTime);
+        const instVy = (y - touchLastY) / dt;
+        touchVy = touchVy * 0.4 + instVy * 0.6;
+        touchLastY = y;
+        touchLastTime = now;
+
+        const atTop = currentShortIndex === 0 && rawDy > 0;
+        const atBottom = currentShortIndex === shortsData.length && rawDy < 0;
+        touchDy = (atTop || atBottom) ? rawDy * 0.28 : rawDy;
+        touchMaxAbsDy = Math.max(touchMaxAbsDy, Math.abs(rawDy));
+
+        if (!dragRafId) {
+          dragRafId = requestAnimationFrame(() => {
+            dragRafId = null;
+            if (!touchActive) return;
+            shortsFeed.style.transform = `translate3d(0, calc(${-currentShortIndex * 100}% + ${touchDy}px), 0)`;
+          });
+        }
+      }, { passive: false });
+
+      const finishTouch = () => {
+        if (!touchActive) return;
+        touchActive = false;
+        if (dragRafId) {
+          cancelAnimationFrame(dragRafId);
+          dragRafId = null;
+        }
+        shortsFeed.classList.remove('is-scrolling');
+
+        if (touchLockedAxis === 'y') {
+          if (touchMaxAbsDy > 8) lastShortDragEndedAt = Date.now();
+          const DRAG_THRESHOLD_PX = 38;
+          const VELOCITY_THRESHOLD = 0.22;
+          let targetIdx = currentShortIndex;
+          if ((touchDy <= -DRAG_THRESHOLD_PX || touchVy <= -VELOCITY_THRESHOLD) && currentShortIndex < shortsData.length) {
+            targetIdx = currentShortIndex + 1;
+          } else if ((touchDy >= DRAG_THRESHOLD_PX || touchVy >= VELOCITY_THRESHOLD) && currentShortIndex > 0) {
+            targetIdx = currentShortIndex - 1;
+          }
+          goToShortIndex(targetIdx, true);
+        }
+      };
+
+      shortsViewport.addEventListener('touchend', finishTouch, { passive: true });
+      shortsViewport.addEventListener('touchcancel', finishTouch, { passive: true });
+
+      let wheelCooldownUntil = 0;
+      let wheelAccum = 0;
+      let wheelResetTimer = null;
+
+      shortsViewport.addEventListener('wheel', e => {
+        if (currentPage !== 'shorts') return;
+        e.preventDefault();
+        const now = Date.now();
+        if (now < wheelCooldownUntil) return;
+        wheelAccum += e.deltaY;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 140);
+        if (Math.abs(wheelAccum) >= 24) {
+          const dir = wheelAccum > 0 ? 1 : -1;
+          wheelAccum = 0;
+          wheelCooldownUntil = now + 380;
+          stepShort(dir);
+        }
+      }, { passive: false });
     }
 
     function updateShortStepButtons() {
-      const idx = shortsData.findIndex(s => s.id === activeShortId);
-      prevShortBtn.disabled = idx <= 0 && activeShortId !== 'end-slide';
-      nextShortBtn.disabled = activeShortId === 'end-slide';
+      prevShortBtn.disabled = currentShortIndex <= 0;
+      nextShortBtn.disabled = currentShortIndex >= shortsData.length;
     }
 
     function stepShort(dir) {
-      if (activeShortId === 'end-slide' && dir === -1) {
-        const last = shortsFeed.querySelector(`[data-short-id="${shortsData[shortsData.length - 1].id}"]`);
-        last?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      const idx = shortsData.findIndex(s => s.id === activeShortId);
-      const next = idx + dir;
-      if (next >= 0 && next < shortsData.length) {
-        shortsFeed.querySelector(`[data-short-id="${shortsData[next].id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (next === shortsData.length && dir === 1) {
-        shortsFeed.querySelector('[data-short-id="end-slide"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      goToShortIndex(currentShortIndex + dir, true);
     }
 
     prevShortBtn.addEventListener('click', () => stepShort(-1));
@@ -4313,9 +4429,10 @@
         headerCta.dataset.nav = 'songs';
         renderShortsOnce();
         if (!activeShortId || activeShortId === 'end-slide') {
-          mountShortPlayers(shortsData[0].id);
-        } else if (!activeMainYT && !activeMainIframeFallback) {
-          mountShortPlayers(activeShortId);
+          goToShortIndex(0, false);
+        } else {
+          const idx = shortsData.findIndex(s => s.id === activeShortId);
+          goToShortIndex(idx >= 0 ? idx : 0, false);
         }
       } else {
         siteFooter.style.display = '';
