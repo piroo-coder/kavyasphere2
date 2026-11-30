@@ -907,11 +907,39 @@
       top: 1rem;
       left: 1rem;
       right: 1rem;
-      z-index: 30;
+      z-index: 32;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
       pointer-events: none;
+    }
+
+    .short-unmute-pill {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(12, 15, 26, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      box-shadow: var(--glass-specular), 0 10px 26px rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      animation: unmutePulse 2.2s ease-in-out infinite;
+    }
+
+    .short-unmute-pill.show { display: inline-flex; }
+
+    @keyframes unmutePulse {
+      0%, 100% { border-color: rgba(251, 113, 133, 0.45); }
+      50% { border-color: rgba(251, 113, 133, 0.95); }
     }
 
     .short-glass-btn {
@@ -1265,7 +1293,23 @@
     .np-track { display: flex; align-items: center; gap: 1rem; min-width: 0; }
     .np-thumb { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); flex-shrink: 0; }
     .np-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .np-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .np-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+    .np-unmute-pill {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      height: 36px;
+      padding: 0 0.85rem;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .np-unmute-pill.show { display: inline-flex; }
 
     .np-btn {
       width: 38px;
@@ -1815,6 +1859,13 @@
       .anime-grid { grid-template-columns: 1fr; gap: 1.15rem; }
       .film-card { border-radius: 20px; padding: 0.85rem 0.85rem 1rem; }
       .film-poster { aspect-ratio: 16 / 9; }
+      .short-ambient-video-wrap {
+        width: 135vw;
+        height: 135vh;
+        min-width: 100vw;
+        min-height: 100dvh;
+        filter: blur(60px) saturate(200%);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1942,6 +1993,10 @@
               </div>
             </div>
             <div class="np-controls">
+              <button type="button" class="np-unmute-pill" id="npUnmuteQuick" aria-label="Tap for sound">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                <span>Tap for Sound</span>
+              </button>
               <button type="button" class="np-btn" id="npPrev" aria-label="Previous track">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
               </button>
@@ -2182,16 +2237,24 @@
       return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
     }
 
-    function buildDirectEmbedUrl(id, autoplay, muted, loop) {
+    function isMobileBrowser() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    }
+
+    function buildDirectEmbedUrl(id, autoplay, muted, loop, controls = 0) {
       const params = [
         `autoplay=${autoplay ? 1 : 0}`,
         `mute=${muted ? 1 : 0}`,
-        'controls=0',
+        `controls=${controls}`,
         'rel=0',
         'modestbranding=1',
         'playsinline=1',
         'enablejsapi=1'
       ];
+      if (window.location.protocol.startsWith('http')) {
+        params.push(`origin=${encodeURIComponent(window.location.origin)}`);
+      }
       if (loop) params.push('loop=1', `playlist=${id}`);
       return `https://www.youtube.com/embed/${id}?${params.join('&')}`;
     }
@@ -2528,13 +2591,13 @@
       { id: 'sh15', title: 'Garden of Words Moments', creator: 'Anime Archive', mediaUrl: 'https://www.youtube.com/shorts/nm0kCdfOT8Y' }
     ].map(item => ({ ...item, thumbnailUrl: ytThumb(item.mediaUrl) }));
 
-    // ==================== YOUTUBE API LOADER (With Safe Timeout Fallback) ====================
+    // ==================== YOUTUBE API LOADER (Preloaded + Sync Ready Check) ====================
     let ytReadyPromise = null;
     function loadYouTubeAPI() {
       if (window.YT && window.YT.Player) return Promise.resolve(true);
       if (ytReadyPromise) return ytReadyPromise;
       ytReadyPromise = new Promise(resolve => {
-        const timer = setTimeout(() => resolve(false), 3000);
+        const timer = setTimeout(() => resolve(false), 3500);
         const prev = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = function () {
           clearTimeout(timer);
@@ -2550,6 +2613,20 @@
         }
       });
       return ytReadyPromise;
+    }
+
+    function withYouTubeAPI(cb) {
+      if (window.location.protocol === 'file:') {
+        cb(false);
+        return;
+      }
+      if (window.YT && window.YT.Player) {
+        cb(true);
+        return;
+      }
+      loadYouTubeAPI().then(apiReady => {
+        cb(Boolean(apiReady && window.YT && window.YT.Player));
+      });
     }
 
     // ==================== INLINE ICONS ====================
@@ -2917,15 +2994,35 @@
     let activeMainIframeFallback = null;
     let activeAmbientIframeFallback = null;
     let activeShortPaused = false;
+    let shortUserPaused = false;
+    let shortHasPlayed = false;
+    let shortAutoplayTimer = null;
+    let shortMountSeq = 0;
     let shortsObserver = null;
 
+    function syncShortsMuteUI() {
+      shortsFeed.querySelectorAll('.short-mute-btn').forEach(b => {
+        b.innerHTML = shortsMuted ? ICONS.volOff : ICONS.volOn;
+      });
+      shortsFeed.querySelectorAll('.short-slide').forEach(slide => {
+        const pill = slide.querySelector('.short-unmute-pill');
+        if (!pill) return;
+        const isActive = slide.dataset.shortId === activeShortId;
+        pill.classList.toggle('show', Boolean(isActive && shortsMuted && !activeShortPaused));
+      });
+    }
+
     function destroyActiveShortPlayers() {
+      clearTimeout(shortAutoplayTimer);
+      shortAutoplayTimer = null;
       if (activeMainYT) { try { activeMainYT.destroy(); } catch {} activeMainYT = null; }
       if (activeAmbientYT) { try { activeAmbientYT.destroy(); } catch {} activeAmbientYT = null; }
       activeMainIframeFallback = null;
       activeAmbientIframeFallback = null;
       document.querySelectorAll('.short-slide').forEach(slide => {
         slide.classList.remove('paused');
+        const pill = slide.querySelector('.short-unmute-pill');
+        if (pill) pill.classList.remove('show');
         const mainWrap = slide.querySelector('.short-main-video-wrap');
         const ambWrap = slide.querySelector('.short-ambient-video-wrap');
         const thumb = slide.dataset.thumb;
@@ -2964,6 +3061,7 @@
 
             <div class="short-top-controls">
               <button type="button" class="short-glass-btn short-playpause-btn" aria-label="Play or pause">${ICONS.pause}</button>
+              <button type="button" class="short-unmute-pill" aria-label="Tap for sound">${ICONS.volOff}<span>Tap for Sound</span></button>
               <button type="button" class="short-glass-btn short-mute-btn" aria-label="Mute or unmute">${shortsMuted ? ICONS.volOff : ICONS.volOn}</button>
             </div>
 
@@ -3025,6 +3123,7 @@
       slide.classList.toggle('paused', paused);
       const btn = slide.querySelector('.short-playpause-btn');
       if (btn) btn.innerHTML = paused ? ICONS.play : ICONS.pause;
+      syncShortsMuteUI();
     }
 
     function postCmd(iframe, func) {
@@ -3035,6 +3134,7 @@
     function toggleActiveShortPlayback(slide) {
       if (!slide || slide.dataset.shortId !== activeShortId) return;
       const nextPaused = !activeShortPaused;
+      shortUserPaused = nextPaused;
       setShortPauseUI(slide, nextPaused);
       if (nextPaused) {
         activeMainYT?.pauseVideo?.();
@@ -3051,12 +3151,30 @@
       }
     }
 
+    function unmuteActiveShortFromTap() {
+      shortsMuted = false;
+      if (activeMainYT) {
+        activeMainYT.unMute?.();
+        activeMainYT.setVolume?.(100);
+        activeMainYT.playVideo?.();
+      }
+      if (activeAmbientYT) {
+        activeAmbientYT.mute?.();
+        activeAmbientYT.playVideo?.();
+      }
+      if (activeMainIframeFallback) {
+        postCmd(activeMainIframeFallback, 'unMute');
+        postCmd(activeMainIframeFallback, 'playVideo');
+      }
+      syncShortsMuteUI();
+    }
+
     function mountDirectFallbackIframes(slide, ytId) {
       const ambWrap = slide.querySelector('.short-ambient-video-wrap');
       const mainWrap = slide.querySelector('.short-main-video-wrap');
       if (ambWrap) {
         const fAmb = document.createElement('iframe');
-        fAmb.src = buildDirectEmbedUrl(ytId, true, true, true);
+        fAmb.src = buildDirectEmbedUrl(ytId, true, true, true, 0);
         fAmb.allow = 'autoplay; encrypted-media';
         fAmb.referrerPolicy = 'strict-origin-when-cross-origin';
         fAmb.title = 'Ambient';
@@ -3066,7 +3184,7 @@
       }
       if (mainWrap) {
         const fMain = document.createElement('iframe');
-        fMain.src = buildDirectEmbedUrl(ytId, true, shortsMuted, true);
+        fMain.src = buildDirectEmbedUrl(ytId, true, shortsMuted, true, 0);
         fMain.allow = 'autoplay; encrypted-media; picture-in-picture';
         fMain.referrerPolicy = 'strict-origin-when-cross-origin';
         fMain.title = 'Short';
@@ -3074,24 +3192,47 @@
         mainWrap.appendChild(fMain);
         activeMainIframeFallback = fMain;
       }
+      syncShortsMuteUI();
     }
 
     function mountShortPlayers(id) {
       destroyActiveShortPlayers();
       activeShortId = id;
       activeShortPaused = false;
+      shortUserPaused = false;
+      shortHasPlayed = false;
+      const mountSeq = ++shortMountSeq;
       updateShortStepButtons();
 
       const short = shortsData.find(s => s.id === id);
       const slide = shortsFeed.querySelector(`.short-slide[data-short-id="${id}"]`);
       if (!short || !slide) return;
 
+      syncShortsMuteUI();
+
       const ytId = extractYoutubeId(short.mediaUrl);
       if (!ytId) return;
 
-      loadYouTubeAPI().then(apiReady => {
-        if (activeShortId !== id) return;
-        if (!apiReady || !window.YT || !window.YT.Player || window.location.protocol === 'file:') {
+      const scheduleShortWatchdog = (delayMs) => {
+        clearTimeout(shortAutoplayTimer);
+        shortAutoplayTimer = setTimeout(() => {
+          if (activeShortId !== id || mountSeq !== shortMountSeq || shortUserPaused || currentPage !== 'shorts') return;
+          if (!activeMainYT) return;
+          const st = activeMainYT.getPlayerState?.();
+          if (st !== 1 && st !== 3) {
+            shortsMuted = true;
+            activeMainYT.mute?.();
+            activeMainYT.playVideo?.();
+            activeAmbientYT?.mute?.();
+            activeAmbientYT?.playVideo?.();
+            setShortPauseUI(slide, false);
+          }
+        }, delayMs);
+      };
+
+      withYouTubeAPI(apiReady => {
+        if (activeShortId !== id || mountSeq !== shortMountSeq) return;
+        if (!apiReady) {
           mountDirectFallbackIframes(slide, ytId);
           return;
         }
@@ -3100,24 +3241,15 @@
         const mainWrap = slide.querySelector('.short-main-video-wrap');
         if (!ambWrap || !mainWrap) return;
 
+        const basePlayerVars = {
+          autoplay: 1, controls: 0, rel: 0, modestbranding: 1,
+          playsinline: 1, loop: 1, playlist: ytId, disablekb: 1, fs: 0, iv_load_policy: 3
+        };
+        if (window.location.protocol.startsWith('http')) {
+          basePlayerVars.origin = window.location.origin;
+        }
+
         try {
-          ambWrap.innerHTML = '';
-          const ambDiv = document.createElement('div');
-          ambWrap.appendChild(ambDiv);
-
-          activeAmbientYT = new window.YT.Player(ambDiv, {
-            width: '100%',
-            height: '100%',
-            videoId: ytId,
-            playerVars: {
-              autoplay: 1, mute: 1, controls: 0, rel: 0, modestbranding: 1,
-              playsinline: 1, loop: 1, playlist: ytId, disablekb: 1, fs: 0, iv_load_policy: 3
-            },
-            events: {
-              onReady: e => { e.target.mute(); e.target.playVideo(); }
-            }
-          });
-
           mainWrap.innerHTML = '';
           const mainDiv = document.createElement('div');
           mainWrap.appendChild(mainDiv);
@@ -3127,26 +3259,60 @@
             height: '100%',
             videoId: ytId,
             playerVars: {
-              autoplay: 1, mute: shortsMuted ? 1 : 0, controls: 0, rel: 0, modestbranding: 1,
-              playsinline: 1, loop: 1, playlist: ytId, disablekb: 1, fs: 0, iv_load_policy: 3
+              ...basePlayerVars,
+              mute: shortsMuted ? 1 : 0
             },
             events: {
               onReady: e => {
-                if (shortsMuted) e.target.mute(); else e.target.unMute();
+                if (activeShortId !== id || mountSeq !== shortMountSeq) return;
+                if (shortsMuted) {
+                  e.target.mute();
+                } else {
+                  e.target.unMute();
+                  e.target.setVolume?.(100);
+                }
                 e.target.playVideo();
+                scheduleShortWatchdog(1200);
               },
               onStateChange: e => {
                 const S = window.YT && window.YT.PlayerState;
-                if (!S || activeShortId !== id) return;
-                if (e.data === S.PAUSED) {
-                  setShortPauseUI(slide, true);
-                  activeAmbientYT?.pauseVideo?.();
-                } else if (e.data === S.PLAYING) {
+                if (!S || activeShortId !== id || mountSeq !== shortMountSeq) return;
+                if (e.data === S.PLAYING) {
+                  shortHasPlayed = true;
+                  clearTimeout(shortAutoplayTimer);
                   setShortPauseUI(slide, false);
                   const t = e.target.getCurrentTime?.();
                   if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
                   activeAmbientYT?.playVideo?.();
+                } else if (e.data === S.PAUSED) {
+                  if (!shortHasPlayed && !shortsMuted && !shortUserPaused) {
+                    scheduleShortWatchdog(350);
+                    return;
+                  }
+                  setShortPauseUI(slide, true);
+                  activeAmbientYT?.pauseVideo?.();
                 }
+              }
+            }
+          });
+
+          ambWrap.innerHTML = '';
+          const ambDiv = document.createElement('div');
+          ambWrap.appendChild(ambDiv);
+
+          activeAmbientYT = new window.YT.Player(ambDiv, {
+            width: '100%',
+            height: '100%',
+            videoId: ytId,
+            playerVars: {
+              ...basePlayerVars,
+              mute: 1
+            },
+            events: {
+              onReady: e => {
+                if (activeShortId !== id || mountSeq !== shortMountSeq) return;
+                e.target.mute();
+                e.target.playVideo();
               }
             }
           });
@@ -3161,6 +3327,7 @@
         const tapStage = slide.querySelector('.short-tap-stage');
         const playPauseBtn = slide.querySelector('.short-playpause-btn');
         const muteBtn = slide.querySelector('.short-mute-btn');
+        const unmutePill = slide.querySelector('.short-unmute-pill');
         const likeBtn = slide.querySelector('.short-like-btn');
         const likeCount = slide.querySelector('.short-like-count');
         const commentToggle = slide.querySelector('.short-comment-toggle');
@@ -3207,16 +3374,19 @@
 
         playPauseBtn.addEventListener('click', () => toggleActiveShortPlayback(slide));
 
+        unmutePill.addEventListener('click', e => {
+          e.stopPropagation();
+          unmuteActiveShortFromTap();
+        });
+
         muteBtn.addEventListener('click', () => {
-          shortsMuted = !shortsMuted;
-          shortsFeed.querySelectorAll('.short-mute-btn').forEach(b => {
-            b.innerHTML = shortsMuted ? ICONS.volOff : ICONS.volOn;
-          });
-          if (activeMainYT) {
-            if (shortsMuted) activeMainYT.mute?.(); else activeMainYT.unMute?.();
-          }
-          if (activeMainIframeFallback) {
-            postCmd(activeMainIframeFallback, shortsMuted ? 'mute' : 'unMute');
+          if (shortsMuted) {
+            unmuteActiveShortFromTap();
+          } else {
+            shortsMuted = true;
+            activeMainYT?.mute?.();
+            postCmd(activeMainIframeFallback, 'mute');
+            syncShortsMuteUI();
           }
         });
 
@@ -3265,7 +3435,7 @@
             }
           }
         });
-      }, { root: shortsFeed, threshold: 0.7 });
+      }, { root: shortsFeed, threshold: 0.6 });
 
       shortsFeed.querySelectorAll('[data-short-id]').forEach(el => shortsObserver.observe(el));
     }
@@ -3330,13 +3500,21 @@
     const npNext = document.getElementById('npNext');
     const npStop = document.getElementById('npStop');
 
+    const npUnmuteQuick = document.getElementById('npUnmuteQuick');
+
     let activeSongId = null;
     let songPaused = false;
     let songMuted = false;
+    let songUserPaused = false;
+    let songHasPlayed = false;
+    let songAutoplayTimer = null;
+    let songMountSeq = 0;
     let activeSongYT = null;
     let activeSongIframeFallback = null;
 
     function destroySongPlayer() {
+      clearTimeout(songAutoplayTimer);
+      songAutoplayTimer = null;
       if (activeSongYT) { try { activeSongYT.destroy(); } catch {} activeSongYT = null; }
       activeSongIframeFallback = null;
     }
@@ -3345,6 +3523,7 @@
       const song = songsData.find(s => s.id === activeSongId);
       if (!song) {
         nowPlayingBar.classList.remove('active');
+        npUnmuteQuick.classList.remove('show');
         return;
       }
       nowPlayingBar.classList.add('active');
@@ -3352,9 +3531,10 @@
       npThumb.innerHTML = `<img src="${song.thumbnailUrl}" alt="${song.title}" referrerpolicy="no-referrer" />`;
       npTitle.textContent = song.title;
       npArtist.textContent = song.creator;
-      npStatus.textContent = songPaused ? 'Paused' : 'Playing Inline';
+      npStatus.textContent = songPaused ? 'Paused' : (songMuted ? 'Muted · Tap for Sound' : 'Playing Inline');
       npPlayPause.innerHTML = songPaused ? ICONS.play : ICONS.pause;
       npMute.innerHTML = songMuted ? ICONS.volOff : ICONS.volOn;
+      npUnmuteQuick.classList.toggle('show', Boolean(songMuted && !songPaused));
     }
 
     function renderSongsGrid() {
@@ -3381,7 +3561,7 @@
                 <button type="button" class="song-play-inline-btn ${isCurrent && !songPaused ? 'active' : ''}" data-play-song="${song.id}">
                   ${isCurrent && !songPaused ? `${ICONS.pause} Pause` : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`}
                 </button>
-                ${isCurrent ? `<span style="font-size:0.74rem;font-family:var(--font-mono);color:var(--text-secondary)">${songPaused ? 'Paused' : 'Live'}</span>` : ''}
+                ${isCurrent ? `<span class="song-live-badge" style="font-size:0.74rem;font-family:var(--font-mono);color:var(--text-secondary)">${songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live')}</span>` : ''}
               </div>
             </div>
           </article>
@@ -3393,14 +3573,31 @@
       });
     }
 
+    function unmuteActiveSongFromTap() {
+      songMuted = false;
+      if (activeSongYT) {
+        activeSongYT.unMute?.();
+        activeSongYT.setVolume?.(100);
+        activeSongYT.playVideo?.();
+      }
+      if (activeSongIframeFallback) {
+        postCmd(activeSongIframeFallback, 'unMute');
+        postCmd(activeSongIframeFallback, 'playVideo');
+      }
+      updateNowPlayingBar();
+      updateSongCardButtonsOnly();
+    }
+
     function handlePlaySong(id) {
       if (activeSongId === id) {
         if (songPaused) {
           songPaused = false;
+          songUserPaused = false;
           activeSongYT?.playVideo?.();
           postCmd(activeSongIframeFallback, 'playVideo');
         } else {
           songPaused = true;
+          songUserPaused = true;
           activeSongYT?.pauseVideo?.();
           postCmd(activeSongIframeFallback, 'pauseVideo');
         }
@@ -3412,6 +3609,9 @@
       destroySongPlayer();
       activeSongId = id;
       songPaused = false;
+      songUserPaused = false;
+      songHasPlayed = false;
+      const mountSeq = ++songMountSeq;
       renderSongsGrid();
       updateNowPlayingBar();
 
@@ -3420,11 +3620,28 @@
       const mount = songsGrid.querySelector(`[data-song-stage="${id}"] .song-yt-mount`);
       if (!ytId || !mount) return;
 
-      loadYouTubeAPI().then(apiReady => {
-        if (activeSongId !== id) return;
-        if (!apiReady || !window.YT || !window.YT.Player || window.location.protocol === 'file:') {
+      const scheduleSongWatchdog = (delayMs) => {
+        clearTimeout(songAutoplayTimer);
+        songAutoplayTimer = setTimeout(() => {
+          if (activeSongId !== id || mountSeq !== songMountSeq || songUserPaused || currentPage !== 'songs') return;
+          if (!activeSongYT) return;
+          const st = activeSongYT.getPlayerState?.();
+          if (st !== 1 && st !== 3) {
+            songMuted = true;
+            activeSongYT.mute?.();
+            activeSongYT.playVideo?.();
+            songPaused = false;
+            updateNowPlayingBar();
+            updateSongCardButtonsOnly();
+          }
+        }, delayMs);
+      };
+
+      withYouTubeAPI(apiReady => {
+        if (activeSongId !== id || mountSeq !== songMountSeq) return;
+        if (!apiReady) {
           const f = document.createElement('iframe');
-          f.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=${songMuted ? 1 : 0}&controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+          f.src = buildDirectEmbedUrl(ytId, true, songMuted, false, 1);
           f.allow = 'autoplay; encrypted-media; picture-in-picture';
           f.referrerPolicy = 'strict-origin-when-cross-origin';
           f.style.width = '100%';
@@ -3440,25 +3657,44 @@
         mount.innerHTML = '';
         mount.appendChild(host);
 
+        const pVars = { autoplay: 1, mute: songMuted ? 1 : 0, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 };
+        if (window.location.protocol.startsWith('http')) {
+          pVars.origin = window.location.origin;
+        }
+
         activeSongYT = new window.YT.Player(host, {
           width: '100%',
           height: '100%',
           videoId: ytId,
-          playerVars: { autoplay: 1, mute: songMuted ? 1 : 0, controls: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+          playerVars: pVars,
           events: {
             onReady: e => {
-              if (songMuted) e.target.mute(); else e.target.unMute();
+              if (activeSongId !== id || mountSeq !== songMountSeq) return;
+              if (songMuted) {
+                e.target.mute();
+              } else {
+                e.target.unMute();
+                e.target.setVolume?.(100);
+              }
               e.target.playVideo();
+              scheduleSongWatchdog(1200);
             },
             onStateChange: e => {
               const S = window.YT && window.YT.PlayerState;
-              if (!S || activeSongId !== id) return;
-              if (e.data === S.PAUSED) {
-                songPaused = true;
+              if (!S || activeSongId !== id || mountSeq !== songMountSeq) return;
+              if (e.data === S.PLAYING) {
+                songHasPlayed = true;
+                songPaused = false;
+                songUserPaused = false;
+                clearTimeout(songAutoplayTimer);
                 updateNowPlayingBar();
                 updateSongCardButtonsOnly();
-              } else if (e.data === S.PLAYING) {
-                songPaused = false;
+              } else if (e.data === S.PAUSED) {
+                if (!songHasPlayed && !songMuted && !songUserPaused) {
+                  scheduleSongWatchdog(350);
+                  return;
+                }
+                songPaused = true;
                 updateNowPlayingBar();
                 updateSongCardButtonsOnly();
               } else if (e.data === S.ENDED) {
@@ -3482,17 +3718,25 @@
             ? `${ICONS.pause} Pause`
             : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`;
         }
+        const statusSpan = card.querySelector('.song-live-badge');
+        if (isCurrent && statusSpan) {
+          statusSpan.textContent = songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live');
+        }
       });
     }
 
     npPlayPause.addEventListener('click', () => { if (activeSongId) handlePlaySong(activeSongId); });
+    npUnmuteQuick.addEventListener('click', () => unmuteActiveSongFromTap());
     npMute.addEventListener('click', () => {
-      songMuted = !songMuted;
-      if (activeSongYT) {
-        if (songMuted) activeSongYT.mute?.(); else activeSongYT.unMute?.();
+      if (songMuted) {
+        unmuteActiveSongFromTap();
+      } else {
+        songMuted = true;
+        activeSongYT?.mute?.();
+        postCmd(activeSongIframeFallback, 'mute');
+        updateNowPlayingBar();
+        updateSongCardButtonsOnly();
       }
-      postCmd(activeSongIframeFallback, songMuted ? 'mute' : 'unMute');
-      updateNowPlayingBar();
     });
     npPrev.addEventListener('click', () => {
       const idx = songsData.findIndex(s => s.id === activeSongId);
@@ -3506,6 +3750,7 @@
       destroySongPlayer();
       activeSongId = null;
       songPaused = false;
+      songUserPaused = false;
       updateNowPlayingBar();
       renderSongsGrid();
     });
@@ -3540,14 +3785,11 @@
         headerCta.textContent = 'Listen Songs';
         headerCta.dataset.nav = 'songs';
         renderShortsOnce();
-        setTimeout(() => {
-          if (currentPage !== 'shorts') return;
-          if (!activeShortId || activeShortId === 'end-slide') {
-            mountShortPlayers(shortsData[0].id);
-          } else if (!activeMainYT && !activeMainIframeFallback) {
-            mountShortPlayers(activeShortId);
-          }
-        }, 120);
+        if (!activeShortId || activeShortId === 'end-slide') {
+          mountShortPlayers(shortsData[0].id);
+        } else if (!activeMainYT && !activeMainIframeFallback) {
+          mountShortPlayers(activeShortId);
+        }
       } else {
         siteFooter.style.display = '';
         headerCta.textContent = 'Shorts Feed';
@@ -3560,6 +3802,7 @@
         destroySongPlayer();
         activeSongId = null;
         songPaused = false;
+        songUserPaused = false;
         updateNowPlayingBar();
         renderSongsGrid();
       }
@@ -3597,6 +3840,7 @@
     });
 
     // ==================== INIT ====================
+    loadYouTubeAPI();
     renderSpotlight();
     renderAnimeGrid();
     renderSongsGrid();
