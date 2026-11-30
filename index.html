@@ -857,8 +857,8 @@
       pointer-events: auto;
     }
 
-    .short-slide.has-played .short-main-video-wrap iframe,
-    .short-slide.has-played .short-main-video-wrap video {
+    .short-slide.has-played:not(.needs-iframe-tap) .short-main-video-wrap iframe,
+    .short-slide.has-played:not(.needs-iframe-tap) .short-main-video-wrap video {
       pointer-events: none;
     }
 
@@ -881,7 +881,7 @@
       pointer-events: none;
     }
 
-    .short-slide.has-played .short-tap-stage {
+    .short-slide.has-played:not(.needs-iframe-tap) .short-tap-stage {
       pointer-events: auto;
     }
 
@@ -923,6 +923,10 @@
       justify-content: space-between;
       gap: 0.5rem;
       pointer-events: none;
+    }
+
+    .short-slide.needs-iframe-tap .short-top-controls {
+      justify-content: flex-end;
     }
 
     .short-unmute-pill {
@@ -997,6 +1001,10 @@
       justify-content: flex-end;
     }
 
+    .short-slide.needs-iframe-tap .short-overlay {
+      padding-bottom: max(3.6rem, calc(env(safe-area-inset-bottom) + 2.75rem));
+    }
+
     .short-bottom-row {
       display: flex;
       align-items: flex-end;
@@ -1008,7 +1016,7 @@
     .short-info {
       flex: 1;
       min-width: 0;
-      pointer-events: auto;
+      pointer-events: none;
       color: #fff;
     }
 
@@ -3024,6 +3032,10 @@
     let shortsMuted = false;
     let shortUserMuted = false;
     let shortAutoMutedPendingTap = false;
+    let mobileAudioBlockedByOS = false;
+    let shortPendingUnmuteDeadline = 0;
+    let shortManualUnmuteAttempted = false;
+    let shortMutePollTimer = null;
     let currentShareUrl = '';
     let activeMainYT = null;
     let activeAmbientYT = null;
@@ -3038,13 +3050,19 @@
     let shortsObserver = null;
 
     function syncShortsMuteUI() {
+      const mobile = isMobileBrowser();
       shortsFeed.querySelectorAll('.short-mute-btn').forEach(b => {
         b.innerHTML = shortsMuted ? ICONS.volOff : ICONS.volOn;
       });
       shortsFeed.querySelectorAll('.short-slide').forEach(slide => {
+        const isActive = slide.dataset.shortId === activeShortId;
+        slide.classList.toggle('needs-iframe-tap', Boolean(isActive && mobile && shortsMuted));
         const pill = slide.querySelector('.short-unmute-pill');
         if (!pill) return;
-        const isActive = slide.dataset.shortId === activeShortId;
+        const label = pill.querySelector('span');
+        if (label) {
+          label.textContent = (mobile && mobileAudioBlockedByOS) ? 'Tap Speaker on Video' : 'Tap for Sound';
+        }
         pill.classList.toggle('show', Boolean(isActive && shortsMuted && !activeShortPaused));
       });
     }
@@ -3052,15 +3070,19 @@
     function destroyActiveShortPlayers() {
       clearTimeout(shortAutoplayTimer);
       clearTimeout(shortUnmuteVerifyTimer);
+      clearInterval(shortMutePollTimer);
       shortAutoplayTimer = null;
       shortUnmuteVerifyTimer = null;
+      shortMutePollTimer = null;
+      shortPendingUnmuteDeadline = 0;
+      shortManualUnmuteAttempted = false;
       if (activeMainYT) { try { activeMainYT.destroy(); } catch {} activeMainYT = null; }
       if (activeAmbientYT) { try { activeAmbientYT.destroy(); } catch {} activeAmbientYT = null; }
       activeMainIframeFallback = null;
       activeAmbientIframeFallback = null;
       shortAutoMutedPendingTap = false;
       document.querySelectorAll('.short-slide').forEach(slide => {
-        slide.classList.remove('paused', 'has-played');
+        slide.classList.remove('paused', 'has-played', 'needs-iframe-tap');
         const pill = slide.querySelector('.short-unmute-pill');
         if (pill) pill.classList.remove('show');
         const mainWrap = slide.querySelector('.short-main-video-wrap');
@@ -3172,15 +3194,51 @@
     }
 
     function unmuteActiveShortFromTap() {
+      const mobile = isMobileBrowser();
+      const slide = shortsFeed.querySelector(`.short-slide[data-short-id="${activeShortId}"]`);
       shortsMuted = false;
       shortUserMuted = false;
       shortAutoMutedPendingTap = false;
+      shortManualUnmuteAttempted = true;
+      shortPendingUnmuteDeadline = Date.now() + 1400;
       clearTimeout(shortUnmuteVerifyTimer);
       shortUnmuteVerifyTimer = null;
+
       if (activeMainYT) {
-        activeMainYT.unMute?.();
-        activeMainYT.setVolume?.(100);
-        activeMainYT.playVideo?.();
+        try {
+          activeMainYT.unMute?.();
+          activeMainYT.setVolume?.(100);
+          activeMainYT.playVideo?.();
+        } catch {}
+
+        const seqSnap = shortMountSeq;
+        const idSnap = activeShortId;
+        shortUnmuteVerifyTimer = setTimeout(() => {
+          shortUnmuteVerifyTimer = null;
+          if (activeShortId !== idSnap || seqSnap !== shortMountSeq || shortUserPaused) return;
+          const S = window.YT && window.YT.PlayerState;
+          const st = activeMainYT?.getPlayerState?.();
+          const stillMuted = Boolean(activeMainYT?.isMuted?.());
+          if ((S && st === S.PLAYING) && !stillMuted) {
+            shortsMuted = false;
+            shortAutoMutedPendingTap = false;
+            mobileAudioBlockedByOS = false;
+            syncShortsMuteUI();
+          } else {
+            // Mobile OS paused or blocked cross-origin unMute(): immediately keep playing muted
+            shortPendingUnmuteDeadline = 0;
+            shortsMuted = true;
+            shortAutoMutedPendingTap = true;
+            if (mobile) mobileAudioBlockedByOS = true;
+            try {
+              activeMainYT?.mute?.();
+              activeMainYT?.playVideo?.();
+            } catch {}
+            if (slide) setShortPauseUI(slide, false);
+            syncShortsMuteUI();
+            if (mobile) showToast('Tap the speaker icon on the video for sound');
+          }
+        }, 700);
       }
       if (activeAmbientYT) {
         activeAmbientYT.mute?.();
@@ -3197,7 +3255,6 @@
     function toggleActiveShortPlayback(slide) {
       if (!slide || slide.dataset.shortId !== activeShortId) return;
 
-      // If mobile started muted and OS waited for a tap for audio, first tap unmutes instead of pausing
       if (shortAutoMutedPendingTap && !activeShortPaused) {
         unmuteActiveShortFromTap();
         return;
@@ -3217,12 +3274,15 @@
       } else {
         const t = activeMainYT?.getCurrentTime?.();
         if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
-        if (!shortUserMuted) {
+        if (!shortUserMuted && !mobileAudioBlockedByOS) {
+          shortPendingUnmuteDeadline = Date.now() + 1300;
           shortsMuted = false;
           shortAutoMutedPendingTap = false;
           activeMainYT?.unMute?.();
           activeMainYT?.setVolume?.(100);
           postCmd(activeMainIframeFallback, 'unMute');
+        } else if (shortsMuted) {
+          activeMainYT?.mute?.();
         }
         activeMainYT?.playVideo?.();
         activeAmbientYT?.playVideo?.();
@@ -3253,7 +3313,7 @@
       }
       if (mainWrap) {
         const fMain = document.createElement('iframe');
-        fMain.src = buildDirectEmbedUrl(ytId, true, startMuted, true, 0);
+        fMain.src = buildDirectEmbedUrl(ytId, true, startMuted, true, mobile ? 1 : 0);
         fMain.allow = 'autoplay; encrypted-media; picture-in-picture';
         fMain.referrerPolicy = 'strict-origin-when-cross-origin';
         fMain.title = 'Short';
@@ -3271,6 +3331,8 @@
       shortUserPaused = false;
       shortHasPlayed = false;
       shortAutoMutedPendingTap = false;
+      shortManualUnmuteAttempted = false;
+      shortPendingUnmuteDeadline = 0;
       const mountSeq = ++shortMountSeq;
       updateShortStepButtons();
 
@@ -3318,7 +3380,7 @@
         if (!ambWrap || !mainWrap) return;
 
         const basePlayerVars = {
-          autoplay: 1, controls: 0, rel: 0, modestbranding: 1,
+          autoplay: 1, controls: mobile ? 1 : 0, rel: 0, modestbranding: 1,
           playsinline: 1, loop: 1, playlist: ytId, disablekb: 1, fs: 0, iv_load_policy: 3
         };
         if (window.location.protocol.startsWith('http')) {
@@ -3336,6 +3398,7 @@
             videoId: ytId,
             playerVars: {
               ...basePlayerVars,
+              controls: 0,
               mute: 1
             },
             events: {
@@ -3377,6 +3440,26 @@
                 e.target.playVideo();
                 mountAmbientPlayer();
                 scheduleShortWatchdog(1000);
+
+                clearInterval(shortMutePollTimer);
+                shortMutePollTimer = setInterval(() => {
+                  if (activeShortId !== id || mountSeq !== shortMountSeq || !activeMainYT) return;
+                  if (Date.now() < shortPendingUnmuteDeadline) return;
+                  const nowMuted = activeMainYT.isMuted?.();
+                  if (typeof nowMuted === 'boolean') {
+                    if (!nowMuted && shortsMuted) {
+                      shortsMuted = false;
+                      shortUserMuted = false;
+                      shortAutoMutedPendingTap = false;
+                      mobileAudioBlockedByOS = false;
+                      syncShortsMuteUI();
+                    } else if (nowMuted && !shortsMuted && !shortUserMuted) {
+                      shortsMuted = true;
+                      shortAutoMutedPendingTap = true;
+                      syncShortsMuteUI();
+                    }
+                  }
+                }, 450);
               },
               onStateChange: e => {
                 const S = window.YT && window.YT.PlayerState;
@@ -3391,9 +3474,10 @@
                   if (typeof t === 'number' && !isNaN(t)) activeAmbientYT?.seekTo?.(t, true);
                   activeAmbientYT?.playVideo?.();
 
-                  // On mobile (started muted for guaranteed autoplay), immediately try auto-unmuting
-                  if (!shortUserMuted && !autoUnmuteAttempted && e.target.isMuted?.()) {
+                  // On mobile (started muted for autoplay), try auto-unmuting unless OS already blocked it
+                  if (!shortUserMuted && !autoUnmuteAttempted && !mobileAudioBlockedByOS && e.target.isMuted?.()) {
                     autoUnmuteAttempted = true;
+                    shortPendingUnmuteDeadline = Date.now() + 1300;
                     try {
                       e.target.unMute();
                       e.target.setVolume?.(100);
@@ -3409,23 +3493,40 @@
                         shortAutoMutedPendingTap = false;
                         syncShortsMuteUI();
                       } else {
-                        // Browser blocked unmuted playback without a direct tap: keep rolling smoothly muted
+                        shortPendingUnmuteDeadline = 0;
                         shortsMuted = true;
                         shortAutoMutedPendingTap = true;
+                        if (mobile) mobileAudioBlockedByOS = true;
                         e.target.mute?.();
                         e.target.playVideo?.();
                         setShortPauseUI(slide, false);
                         syncShortsMuteUI();
                       }
-                    }, 320);
-                  } else if (!e.target.isMuted?.()) {
+                    }, 700);
+                  } else if (e.target.isMuted?.()) {
+                    if (!shortUserMuted) shortAutoMutedPendingTap = true;
+                    shortsMuted = true;
+                    syncShortsMuteUI();
+                  } else if (Date.now() >= shortPendingUnmuteDeadline) {
                     shortsMuted = false;
                     shortAutoMutedPendingTap = false;
                     syncShortsMuteUI();
                   }
                 } else if (e.data === S.PAUSED) {
-                  if (!shortUserPaused && (!shortHasPlayed || (autoUnmuteAttempted && shortUnmuteVerifyTimer !== null))) {
-                    if (!shortHasPlayed) scheduleShortWatchdog(350);
+                  if (!shortUserPaused && (!shortHasPlayed || Date.now() < shortPendingUnmuteDeadline)) {
+                    clearTimeout(shortUnmuteVerifyTimer);
+                    shortUnmuteVerifyTimer = null;
+                    shortPendingUnmuteDeadline = 0;
+                    shortsMuted = true;
+                    if (!shortUserMuted) shortAutoMutedPendingTap = true;
+                    if (mobile) mobileAudioBlockedByOS = true;
+                    e.target.mute?.();
+                    e.target.playVideo?.();
+                    setShortPauseUI(slide, false);
+                    if (shortManualUnmuteAttempted && mobile) {
+                      shortManualUnmuteAttempted = false;
+                      showToast('Tap the speaker icon on the video for sound');
+                    }
                     return;
                   }
                   setShortPauseUI(slide, true);
@@ -3635,6 +3736,9 @@
     let songHasPlayed = false;
     let songAutoplayTimer = null;
     let songUnmuteVerifyTimer = null;
+    let songPendingUnmuteDeadline = 0;
+    let songManualUnmuteAttempted = false;
+    let songMutePollTimer = null;
     let songMountSeq = 0;
     let activeSongYT = null;
     let activeSongIframeFallback = null;
@@ -3642,14 +3746,19 @@
     function destroySongPlayer() {
       clearTimeout(songAutoplayTimer);
       clearTimeout(songUnmuteVerifyTimer);
+      clearInterval(songMutePollTimer);
       songAutoplayTimer = null;
       songUnmuteVerifyTimer = null;
+      songMutePollTimer = null;
+      songPendingUnmuteDeadline = 0;
+      songManualUnmuteAttempted = false;
       songAutoMutedPendingTap = false;
       if (activeSongYT) { try { activeSongYT.destroy(); } catch {} activeSongYT = null; }
       activeSongIframeFallback = null;
     }
 
     function updateNowPlayingBar() {
+      const mobile = isMobileBrowser();
       const song = songsData.find(s => s.id === activeSongId);
       if (!song) {
         nowPlayingBar.classList.remove('active');
@@ -3661,13 +3770,23 @@
       npThumb.innerHTML = `<img src="${song.thumbnailUrl}" alt="${song.title}" referrerpolicy="no-referrer" />`;
       npTitle.textContent = song.title;
       npArtist.textContent = song.creator;
-      npStatus.textContent = songPaused ? 'Paused' : (songMuted ? 'Muted · Tap for Sound' : 'Playing Inline');
+      npStatus.textContent = songPaused
+        ? 'Paused'
+        : (songMuted
+          ? ((mobile && mobileAudioBlockedByOS) ? 'Muted · Tap Player Speaker' : 'Muted · Tap for Sound')
+          : 'Playing Inline');
       npPlayPause.innerHTML = songPaused ? ICONS.play : ICONS.pause;
       npMute.innerHTML = songMuted ? ICONS.volOff : ICONS.volOn;
+      const npPillLabel = npUnmuteQuick.querySelector('span');
+      if (npPillLabel) {
+        npPillLabel.textContent = (mobile && mobileAudioBlockedByOS) ? 'Tap Player Speaker' : 'Tap for Sound';
+      }
       npUnmuteQuick.classList.toggle('show', Boolean(songMuted && !songPaused));
     }
 
     function renderSongsGrid() {
+      const mobile = isMobileBrowser();
+      const unmuteText = (mobile && mobileAudioBlockedByOS) ? 'Tap Player Speaker' : 'Tap for Sound';
       songsGrid.innerHTML = songsData.map(song => {
         const isCurrent = activeSongId === song.id;
         return `
@@ -3676,7 +3795,7 @@
               ${isCurrent ? `
                 <div class="song-yt-mount" style="width:100%;height:100%"></div>
                 <button type="button" class="song-stage-unmute ${songMuted && !songPaused ? 'show' : ''}" data-unmute-song="${song.id}" aria-label="Tap for sound">
-                  ${ICONS.volOff}<span>Tap for Sound</span>
+                  ${ICONS.volOff}<span>${unmuteText}</span>
                 </button>
               ` : `
                 <button type="button" class="song-cover-btn" data-play-song="${song.id}" aria-label="Play ${song.title} inline">
@@ -3695,7 +3814,7 @@
               <div style="margin-top:auto;padding-top:0.8rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between">
                 <button type="button" class="song-play-inline-btn ${isCurrent && !songPaused ? 'active' : ''}" data-play-song="${song.id}">
                   ${isCurrent && !songPaused
-                    ? (songAutoMutedPendingTap ? `${ICONS.volOn} Tap for Sound` : `${ICONS.pause} Pause`)
+                    ? (songAutoMutedPendingTap ? `${ICONS.volOn} ${unmuteText}` : `${ICONS.pause} Pause`)
                     : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`}
                 </button>
                 ${isCurrent ? `<span class="song-live-badge" style="font-size:0.74rem;font-family:var(--font-mono);color:var(--text-secondary)">${songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live')}</span>` : ''}
@@ -3717,15 +3836,52 @@
     }
 
     function unmuteActiveSongFromTap() {
+      const mobile = isMobileBrowser();
       songMuted = false;
       songUserMuted = false;
       songAutoMutedPendingTap = false;
+      songManualUnmuteAttempted = true;
+      songPendingUnmuteDeadline = Date.now() + 1400;
       clearTimeout(songUnmuteVerifyTimer);
       songUnmuteVerifyTimer = null;
+
       if (activeSongYT) {
-        activeSongYT.unMute?.();
-        activeSongYT.setVolume?.(100);
-        activeSongYT.playVideo?.();
+        try {
+          activeSongYT.unMute?.();
+          activeSongYT.setVolume?.(100);
+          activeSongYT.playVideo?.();
+        } catch {}
+
+        const seqSnap = songMountSeq;
+        const idSnap = activeSongId;
+        songUnmuteVerifyTimer = setTimeout(() => {
+          songUnmuteVerifyTimer = null;
+          if (activeSongId !== idSnap || seqSnap !== songMountSeq || songUserPaused) return;
+          const S = window.YT && window.YT.PlayerState;
+          const st = activeSongYT?.getPlayerState?.();
+          const stillMuted = Boolean(activeSongYT?.isMuted?.());
+          if ((S && st === S.PLAYING) && !stillMuted) {
+            songMuted = false;
+            songAutoMutedPendingTap = false;
+            mobileAudioBlockedByOS = false;
+            updateNowPlayingBar();
+            updateSongCardButtonsOnly();
+          } else {
+            // Mobile OS paused or blocked cross-origin unMute(): immediately resume muted playback
+            songPendingUnmuteDeadline = 0;
+            songMuted = true;
+            songAutoMutedPendingTap = true;
+            songPaused = false;
+            if (mobile) mobileAudioBlockedByOS = true;
+            try {
+              activeSongYT?.mute?.();
+              activeSongYT?.playVideo?.();
+            } catch {}
+            updateNowPlayingBar();
+            updateSongCardButtonsOnly();
+            if (mobile) showToast('Tap the speaker icon on the player for sound');
+          }
+        }, 700);
       }
       if (activeSongIframeFallback) {
         postCmd(activeSongIframeFallback, 'unMute');
@@ -3747,12 +3903,15 @@
         if (songPaused || actuallyStopped) {
           songPaused = false;
           songUserPaused = false;
-          if (!songUserMuted) {
+          if (!songUserMuted && !mobileAudioBlockedByOS) {
+            songPendingUnmuteDeadline = Date.now() + 1300;
             songMuted = false;
             songAutoMutedPendingTap = false;
             activeSongYT?.unMute?.();
             activeSongYT?.setVolume?.(100);
             postCmd(activeSongIframeFallback, 'unMute');
+          } else if (songMuted) {
+            activeSongYT?.mute?.();
           }
           activeSongYT?.playVideo?.();
           postCmd(activeSongIframeFallback, 'playVideo');
@@ -3773,6 +3932,8 @@
       songUserPaused = false;
       songHasPlayed = false;
       songAutoMutedPendingTap = false;
+      songManualUnmuteAttempted = false;
+      songPendingUnmuteDeadline = 0;
       const mobile = isMobileBrowser();
       let songAutoUnmuteAttempted = false;
       if (!songUserMuted) {
@@ -3854,6 +4015,28 @@
               }
               e.target.playVideo();
               scheduleSongWatchdog(1000);
+
+              clearInterval(songMutePollTimer);
+              songMutePollTimer = setInterval(() => {
+                if (activeSongId !== id || mountSeq !== songMountSeq || !activeSongYT) return;
+                if (Date.now() < songPendingUnmuteDeadline) return;
+                const nowMuted = activeSongYT.isMuted?.();
+                if (typeof nowMuted === 'boolean') {
+                  if (!nowMuted && songMuted) {
+                    songMuted = false;
+                    songUserMuted = false;
+                    songAutoMutedPendingTap = false;
+                    mobileAudioBlockedByOS = false;
+                    updateNowPlayingBar();
+                    updateSongCardButtonsOnly();
+                  } else if (nowMuted && !songMuted && !songUserMuted) {
+                    songMuted = true;
+                    songAutoMutedPendingTap = true;
+                    updateNowPlayingBar();
+                    updateSongCardButtonsOnly();
+                  }
+                }
+              }, 450);
             },
             onStateChange: e => {
               const S = window.YT && window.YT.PlayerState;
@@ -3864,8 +4047,9 @@
                 songUserPaused = false;
                 clearTimeout(songAutoplayTimer);
 
-                if (!songUserMuted && !songAutoUnmuteAttempted && e.target.isMuted?.()) {
+                if (!songUserMuted && !songAutoUnmuteAttempted && !mobileAudioBlockedByOS && e.target.isMuted?.()) {
                   songAutoUnmuteAttempted = true;
+                  songPendingUnmuteDeadline = Date.now() + 1300;
                   try {
                     e.target.unMute();
                     e.target.setVolume?.(100);
@@ -3882,24 +4066,43 @@
                       updateNowPlayingBar();
                       updateSongCardButtonsOnly();
                     } else {
+                      songPendingUnmuteDeadline = 0;
                       songMuted = true;
                       songAutoMutedPendingTap = true;
+                      if (mobile) mobileAudioBlockedByOS = true;
                       e.target.mute?.();
                       e.target.playVideo?.();
                       songPaused = false;
                       updateNowPlayingBar();
                       updateSongCardButtonsOnly();
                     }
-                  }, 320);
-                } else if (!e.target.isMuted?.()) {
+                  }, 700);
+                } else if (e.target.isMuted?.()) {
+                  if (!songUserMuted) songAutoMutedPendingTap = true;
+                  songMuted = true;
+                } else if (Date.now() >= songPendingUnmuteDeadline) {
                   songMuted = false;
                   songAutoMutedPendingTap = false;
                 }
                 updateNowPlayingBar();
                 updateSongCardButtonsOnly();
               } else if (e.data === S.PAUSED) {
-                if (!songUserPaused && (!songHasPlayed || (songAutoUnmuteAttempted && songUnmuteVerifyTimer !== null))) {
-                  if (!songHasPlayed) scheduleSongWatchdog(350);
+                if (!songUserPaused && (!songHasPlayed || Date.now() < songPendingUnmuteDeadline)) {
+                  clearTimeout(songUnmuteVerifyTimer);
+                  songUnmuteVerifyTimer = null;
+                  songPendingUnmuteDeadline = 0;
+                  songMuted = true;
+                  if (!songUserMuted) songAutoMutedPendingTap = true;
+                  if (mobile) mobileAudioBlockedByOS = true;
+                  e.target.mute?.();
+                  e.target.playVideo?.();
+                  songPaused = false;
+                  updateNowPlayingBar();
+                  updateSongCardButtonsOnly();
+                  if (songManualUnmuteAttempted && mobile) {
+                    songManualUnmuteAttempted = false;
+                    showToast('Tap the speaker icon on the player for sound');
+                  }
                   return;
                 }
                 songPaused = true;
@@ -3916,6 +4119,8 @@
     }
 
     function updateSongCardButtonsOnly() {
+      const mobile = isMobileBrowser();
+      const unmuteText = (mobile && mobileAudioBlockedByOS) ? 'Tap Player Speaker' : 'Tap for Sound';
       songsGrid.querySelectorAll('.song-card').forEach(card => {
         const id = card.dataset.songId;
         const isCurrent = id === activeSongId;
@@ -3923,7 +4128,7 @@
         if (btn) {
           btn.classList.toggle('active', isCurrent && !songPaused);
           btn.innerHTML = isCurrent && !songPaused
-            ? (songAutoMutedPendingTap ? `${ICONS.volOn} Tap for Sound` : `${ICONS.pause} Pause`)
+            ? (songAutoMutedPendingTap ? `${ICONS.volOn} ${unmuteText}` : `${ICONS.pause} Pause`)
             : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`;
         }
         const statusSpan = card.querySelector('.song-live-badge');
@@ -3932,6 +4137,8 @@
         }
         const stageUnmute = card.querySelector('.song-stage-unmute');
         if (stageUnmute) {
+          const span = stageUnmute.querySelector('span');
+          if (span) span.textContent = unmuteText;
           stageUnmute.classList.toggle('show', Boolean(isCurrent && songMuted && !songPaused));
         }
       });
