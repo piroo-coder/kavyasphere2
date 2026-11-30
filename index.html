@@ -739,12 +739,20 @@
       height: 100%;
       overflow-y: scroll;
       scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      transform: translateZ(0);
+      will-change: scroll-position;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
 
     .shorts-feed::-webkit-scrollbar { display: none; }
+
+    .shorts-feed.is-scrolling .short-main-video-wrap iframe {
+      pointer-events: none !important;
+    }
 
     .short-slide {
       width: 100%;
@@ -758,6 +766,9 @@
       background: #020205;
       overflow: hidden;
       user-select: none;
+      contain: layout paint style;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 100dvh;
     }
 
     .short-ambient-layer {
@@ -772,7 +783,7 @@
     .short-ambient-thumb {
       position: absolute;
       inset: 0;
-      transform: scale(1.95);
+      transform: scale(1.95) translateZ(0);
       filter: blur(110px) saturate(210%);
       opacity: 0.6;
     }
@@ -878,11 +889,20 @@
       border: none;
       cursor: pointer;
       outline: none;
+      touch-action: pan-y;
       pointer-events: none;
     }
 
     .short-slide.has-played:not(.needs-iframe-tap) .short-tap-stage {
       pointer-events: auto;
+    }
+
+    /* On mobile while YouTube controls are active for sound unlock, keep the center swipe zone
+       in the parent DOM at 120Hz while leaving top-left & bottom speaker bars directly tappable */
+    .short-slide.has-played.needs-iframe-tap .short-tap-stage {
+      pointer-events: auto;
+      top: 64px;
+      bottom: 58px;
     }
 
     .short-paused-badge {
@@ -1897,17 +1917,24 @@
       .modal-card { padding: 1.25rem; border-radius: 20px; }
     }
 
+    @media (max-width: 767px) {
+      .short-ambient-thumb {
+        transform: scale(1.32) translateZ(0);
+        filter: blur(28px) saturate(165%);
+      }
+      .short-ambient-video-wrap {
+        width: 112vw;
+        height: 112vh;
+        min-width: 100vw;
+        min-height: 100dvh;
+        filter: blur(34px) saturate(185%);
+      }
+    }
+
     @media (max-width: 639px) {
       .anime-grid { grid-template-columns: 1fr; gap: 1.15rem; }
       .film-card { border-radius: 20px; padding: 0.85rem 0.85rem 1rem; }
       .film-poster { aspect-ratio: 16 / 9; }
-      .short-ambient-video-wrap {
-        width: 135vw;
-        height: 135vh;
-        min-width: 100vw;
-        min-height: 100dvh;
-        filter: blur(60px) saturate(200%);
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3029,6 +3056,10 @@
 
     let shortsRendered = false;
     let activeShortId = null;
+    let mountedShortId = null;
+    let pendingShortId = null;
+    let pendingShortMountTimer = null;
+    let shortsScrollStopTimer = null;
     let shortsMuted = false;
     let shortUserMuted = false;
     let shortAutoMutedPendingTap = false;
@@ -3054,26 +3085,34 @@
       shortsFeed.querySelectorAll('.short-mute-btn').forEach(b => {
         b.innerHTML = shortsMuted ? ICONS.volOff : ICONS.volOn;
       });
-      shortsFeed.querySelectorAll('.short-slide').forEach(slide => {
-        const isActive = slide.dataset.shortId === activeShortId;
-        slide.classList.toggle('needs-iframe-tap', Boolean(isActive && mobile && shortsMuted));
-        const pill = slide.querySelector('.short-unmute-pill');
-        if (!pill) return;
-        const label = pill.querySelector('span');
-        if (label) {
-          label.textContent = (mobile && mobileAudioBlockedByOS) ? 'Tap Speaker on Video' : 'Tap for Sound';
-        }
-        pill.classList.toggle('show', Boolean(isActive && shortsMuted && !activeShortPaused));
+      const slide = shortsFeed.querySelector(`.short-slide[data-short-id="${activeShortId}"]`);
+      shortsFeed.querySelectorAll('.short-slide.needs-iframe-tap, .short-unmute-pill.show').forEach(el => {
+        if (el.classList.contains('short-slide') && el !== slide) el.classList.remove('needs-iframe-tap');
+        if (el.classList.contains('short-unmute-pill') && (!slide || !slide.contains(el))) el.classList.remove('show');
       });
+      if (!slide) return;
+      slide.classList.toggle('needs-iframe-tap', Boolean(mobile && shortsMuted));
+      const pill = slide.querySelector('.short-unmute-pill');
+      if (!pill) return;
+      const label = pill.querySelector('span');
+      if (label) {
+        label.textContent = (mobile && mobileAudioBlockedByOS) ? 'Tap Speaker on Video' : 'Tap for Sound';
+      }
+      pill.classList.toggle('show', Boolean(shortsMuted && !activeShortPaused));
     }
 
     function destroyActiveShortPlayers() {
       clearTimeout(shortAutoplayTimer);
       clearTimeout(shortUnmuteVerifyTimer);
+      clearTimeout(pendingShortMountTimer);
+      clearTimeout(shortsScrollStopTimer);
       clearInterval(shortMutePollTimer);
       shortAutoplayTimer = null;
       shortUnmuteVerifyTimer = null;
+      pendingShortMountTimer = null;
+      shortsScrollStopTimer = null;
       shortMutePollTimer = null;
+      shortsFeed.classList.remove('is-scrolling');
       shortPendingUnmuteDeadline = 0;
       shortManualUnmuteAttempted = false;
       if (activeMainYT) { try { activeMainYT.destroy(); } catch {} activeMainYT = null; }
@@ -3081,7 +3120,11 @@
       activeMainIframeFallback = null;
       activeAmbientIframeFallback = null;
       shortAutoMutedPendingTap = false;
-      document.querySelectorAll('.short-slide').forEach(slide => {
+
+      const prevId = mountedShortId;
+      mountedShortId = null;
+      const slide = prevId ? shortsFeed.querySelector(`.short-slide[data-short-id="${prevId}"]`) : null;
+      if (slide) {
         slide.classList.remove('paused', 'has-played', 'needs-iframe-tap');
         const pill = slide.querySelector('.short-unmute-pill');
         if (pill) pill.classList.remove('show');
@@ -3093,7 +3136,7 @@
           mainWrap.innerHTML = `<img src="${thumb}" alt="${title}" class="short-poster-idle" referrerpolicy="no-referrer" />`;
         }
         if (ambWrap) ambWrap.innerHTML = '';
-      });
+      }
     }
 
     function renderShortsOnce() {
@@ -3327,6 +3370,8 @@
     function mountShortPlayers(id) {
       destroyActiveShortPlayers();
       activeShortId = id;
+      mountedShortId = id;
+      pendingShortId = id;
       activeShortPaused = false;
       shortUserPaused = false;
       shortHasPlayed = false;
@@ -3645,22 +3690,83 @@
       });
     }
 
+    function pauseActiveShortForScroll() {
+      try { activeMainYT?.pauseVideo?.(); } catch {}
+      try { activeAmbientYT?.pauseVideo?.(); } catch {}
+      postCmd(activeMainIframeFallback, 'pauseVideo');
+      postCmd(activeAmbientIframeFallback, 'pauseVideo');
+    }
+
+    function commitPendingShortMount() {
+      clearTimeout(pendingShortMountTimer);
+      pendingShortMountTimer = null;
+      if (currentPage !== 'shorts' || !pendingShortId) return;
+      const targetId = pendingShortId;
+      if (targetId === 'end-slide') {
+        destroyActiveShortPlayers();
+        activeShortId = 'end-slide';
+        updateShortStepButtons();
+        return;
+      }
+      if (targetId === mountedShortId && (activeMainYT || activeMainIframeFallback)) {
+        activeShortId = targetId;
+        if (!shortUserPaused) {
+          try { activeMainYT?.playVideo?.(); } catch {}
+          try { activeAmbientYT?.playVideo?.(); } catch {}
+          postCmd(activeMainIframeFallback, 'playVideo');
+          postCmd(activeAmbientIframeFallback, 'playVideo');
+        }
+        updateShortStepButtons();
+        return;
+      }
+      mountShortPlayers(targetId);
+    }
+
     function setupShortsObserver() {
       if (shortsObserver) shortsObserver.disconnect();
+
+      const onScrollSettled = () => {
+        clearTimeout(shortsScrollStopTimer);
+        shortsScrollStopTimer = null;
+        shortsFeed.classList.remove('is-scrolling');
+        commitPendingShortMount();
+      };
+
+      shortsFeed.addEventListener('scroll', () => {
+        if (!shortsFeed.classList.contains('is-scrolling')) {
+          shortsFeed.classList.add('is-scrolling');
+        }
+        clearTimeout(shortsScrollStopTimer);
+        shortsScrollStopTimer = setTimeout(onScrollSettled, 130);
+      }, { passive: true });
+
+      if ('onscrollend' in window) {
+        shortsFeed.addEventListener('scrollend', onScrollSettled, { passive: true });
+      }
+
       shortsObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             const id = entry.target.dataset.shortId;
-            if (id === 'end-slide') {
-              destroyActiveShortPlayers();
-              activeShortId = 'end-slide';
-              updateShortStepButtons();
-            } else if (id && id !== activeShortId) {
-              mountShortPlayers(id);
+            if (!id || id === pendingShortId) return;
+            pendingShortId = id;
+            activeShortId = id;
+            updateShortStepButtons();
+
+            // Pause previous player immediately without heavy iframe destroy/mount mid-scroll
+            if (mountedShortId && mountedShortId !== id) {
+              pauseActiveShortForScroll();
+            }
+
+            clearTimeout(pendingShortMountTimer);
+            if (!shortsFeed.classList.contains('is-scrolling')) {
+              commitPendingShortMount();
+            } else {
+              pendingShortMountTimer = setTimeout(commitPendingShortMount, 140);
             }
           }
         });
-      }, { root: shortsFeed, threshold: 0.6 });
+      }, { root: shortsFeed, threshold: 0.55 });
 
       shortsFeed.querySelectorAll('[data-short-id]').forEach(el => shortsObserver.observe(el));
     }
