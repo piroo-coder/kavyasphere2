@@ -2071,6 +2071,260 @@
       color: #fff;
     }
 
+    /* ---------- COLORFUL SUMMARY HIGHLIGHTS & CHARACTER DOSSIER MODAL ---------- */
+    .hl {
+      padding: 0.06em 0.38em;
+      border-radius: 6px;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      color: #fff;
+    }
+    .hl-rose {
+      background: rgba(251, 113, 133, 0.18);
+      color: #fecdd3;
+      border-bottom: 1.5px solid rgba(251, 113, 133, 0.58);
+    }
+    .hl-cyan {
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.54);
+    }
+    .hl-amber {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.54);
+    }
+    .hl-indigo {
+      background: rgba(129, 140, 248, 0.18);
+      color: #c7d2fe;
+      border-bottom: 1.5px solid rgba(129, 140, 248, 0.56);
+    }
+    .hl-emerald {
+      background: rgba(52, 211, 153, 0.16);
+      color: #a7f3d0;
+      border-bottom: 1.5px solid rgba(52, 211, 153, 0.54);
+    }
+    .hl-violet {
+      background: rgba(192, 132, 252, 0.17);
+      color: #e9d5ff;
+      border-bottom: 1.5px solid rgba(192, 132, 252, 0.54);
+    }
+
+    .anime-summary-card {
+      padding: 1.1rem 1.25rem;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.07) 50%, rgba(251, 113, 133, 0.07));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .anime-moral-card {
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(251, 113, 133, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: #fff;
+    }
+
+    .char-preview-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1.05rem;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s, background 0.22s;
+      text-align: left;
+    }
+
+    .char-preview-card:hover,
+    .char-preview-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(251, 113, 133, 0.45);
+      background: linear-gradient(155deg, rgba(251, 113, 133, 0.09), rgba(129, 140, 248, 0.07));
+      outline: none;
+    }
+
+    .char-details-cta {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.82rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .char-preview-card:hover .char-details-cta {
+      background: rgba(251, 113, 133, 0.2);
+      border-color: rgba(251, 113, 133, 0.48);
+      color: #fff;
+    }
+
+    .character-modal-card {
+      max-width: 880px;
+      padding: 1.65rem 1.85rem 2rem;
+    }
+
+    .char-hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      align-items: center;
+      padding: 1.25rem;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(129, 140, 248, 0.12), rgba(251, 113, 133, 0.09) 55%, rgba(14, 17, 28, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 1.5rem;
+    }
+
+    .char-portrait-lg {
+      width: 112px;
+      height: 112px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85);
+      flex-shrink: 0;
+      background: #090b12;
+    }
+
+    .char-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      color: #fecdd3;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .char-traits-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .char-trait-chip {
+      padding: 0.24rem 0.62rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.73rem;
+      color: rgba(245, 247, 251, 0.9);
+    }
+
+    .char-quote-box {
+      padding: 0.95rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--accent-rose);
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(248, 250, 252, 0.95);
+    }
+
+    .char-section-heading {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .char-roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .char-role-card {
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .char-role-scope {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .char-lessons-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .char-lesson-card {
+      padding: 1rem 1.05rem;
+      border-radius: 15px;
+      background: linear-gradient(150deg, rgba(52, 211, 153, 0.08), rgba(56, 189, 248, 0.05) 60%, rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .char-moments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .char-moment-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      padding: 0.85rem 1rem;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .char-moment-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 0.2rem 0.5rem;
+      flex-shrink: 0;
+    }
+
     .toast-pill {
       position: fixed;
       bottom: 1.75rem;
@@ -3219,6 +3473,28 @@
     </div>
   </div>
 
+  <!-- Character Full Profile Popup -->
+  <div class="modal-backdrop sub-popup" id="characterModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle">
+    <div class="modal-card character-modal-card">
+      <div class="popup-head" style="margin-bottom:1.1rem">
+        <div style="display:flex;align-items:center;gap:0.65rem;min-width:0">
+          <button type="button" class="wiki-popup-btn" id="characterModalBackBtn" style="padding:0.42rem 0.8rem;font-size:0.75rem">← Back to Film</button>
+          <div style="min-width:0">
+            <div id="characterModalKicker" style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-rose)">Character Dossier</div>
+            <h3 id="characterModalTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Character Profile</h3>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="characterModalClose" aria-label="Close character profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="characterModalBody"></div>
+    </div>
+  </div>
+
   <!-- Share Modal -->
   <div class="modal-backdrop" id="shareModalBackdrop" role="dialog" aria-modal="true" aria-label="Share short">
     <div class="modal-card" style="max-width:430px;padding:1.65rem">
@@ -3307,6 +3583,55 @@
       });
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightRichText(text, phrases = []) {
+      const source = String(text || '');
+      if (!source || !Array.isArray(phrases) || !phrases.length) {
+        return escapeHtml(source);
+      }
+      const valid = phrases
+        .filter(p => p && p.phrase && typeof p.phrase === 'string')
+        .sort((a, b) => b.phrase.length - a.phrase.length);
+      if (!valid.length) return escapeHtml(source);
+
+      const toneByKey = new Map();
+      const parts = [];
+      valid.forEach(item => {
+        const key = item.phrase.toLowerCase();
+        if (!toneByKey.has(key)) {
+          toneByKey.set(key, item.tone || 'amber');
+          parts.push(item.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        }
+      });
+      if (!parts.length) return escapeHtml(source);
+
+      const regex = new RegExp(`(${parts.join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(source)) !== null) {
+        if (match.index > lastIndex) {
+          out += escapeHtml(source.slice(lastIndex, match.index));
+        }
+        const matchedText = match[0];
+        const tone = toneByKey.get(matchedText.toLowerCase()) || 'amber';
+        out += `<mark class="hl hl-${tone}">${escapeHtml(matchedText)}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      if (lastIndex < source.length) {
+        out += escapeHtml(source.slice(lastIndex));
+      }
+      return out;
+    }
+
     // ==================== DATA ====================
     const animeData = [
       {
@@ -3322,21 +3647,108 @@
         wikipediaUrl: 'https://en.wikipedia.org/wiki/Suzume_(film)',
         genre: ['Adventure', 'Fantasy'],
         teaser: 'A 17-year-old girl named Suzume helps a mysterious young man close doors from the other side that are releasing disasters all over Japan.',
-        summary: 'A 17-year-old girl named Suzume helps a mysterious young man close doors from the other side that are releasing disasters all over Japan.',
-        fullPlot: 'Suzume Iwato is a 17-year-old high school girl who lives with her aunt in a quiet town in Kyushu. One day, she meets a mysterious young man named Souta who is looking for a door.',
-        moral: 'Coming to terms with past trauma is essential for moving forward.',
+        summary: 'A 17-year-old girl named Suzume helps a mysterious young man close doors from the other side that are releasing disasters all over Japan, turning an ordinary school morning into a nationwide journey of memory, courage, and healing.',
+        fullPlot: 'Living quietly with her aunt Tamaki in Miyazaki, Kyushu, Suzume Iwato crosses paths with Souta Munakata, a travelling Closer searching for abandoned ruins. After accidentally freeing a keystone cat named Daijin and seeing Souta trapped inside a three-legged childhood chair, Suzume travels from Kyushu to Kobe, Tokyo, and Tohoku, locking mystical doors that hold back seismic calamity while finally confronting the grief of losing her mother.',
+        summaryHighlights: [
+          { phrase: '17-year-old girl named Suzume', tone: 'rose' },
+          { phrase: 'close doors from the other side', tone: 'cyan' },
+          { phrase: 'releasing disasters all over Japan', tone: 'amber' },
+          { phrase: 'memory, courage, and healing', tone: 'emerald' },
+          { phrase: 'Souta Munakata', tone: 'indigo' },
+          { phrase: 'keystone cat named Daijin', tone: 'violet' },
+          { phrase: 'three-legged childhood chair', tone: 'amber' },
+          { phrase: 'seismic calamity', tone: 'rose' },
+          { phrase: 'grief of losing her mother', tone: 'cyan' }
+        ],
+        moral: 'Coming to terms with past trauma is essential for moving forward, because true healing begins when we honor what we survived.',
+        moralHighlights: [
+          { phrase: 'past trauma', tone: 'rose' },
+          { phrase: 'moving forward', tone: 'emerald' },
+          { phrase: 'true healing', tone: 'cyan' },
+          { phrase: 'honor what we survived', tone: 'amber' }
+        ],
         characters: [
           {
             name: 'Suzume Iwato',
-            role: 'Main Protagonist',
+            role: 'Main Protagonist & Door Closer Partner',
             description: "A determined 17-year-old girl living in a quiet town in Kyushu. After a chance encounter with Souta, she embarks on a journey across Japan to close the 'doors' that release disasters. Her bravery stems from a hidden past and her desire to protect the beauty of the world she inhabits.",
-            imageUrl: 'https://cdn.anisearch.com/images/character/cover/121/121822_400.webp'
+            imageUrl: 'https://cdn.anisearch.com/images/character/cover/121/121822_400.webp',
+            highlights: [
+              { phrase: 'determined 17-year-old girl', tone: 'rose' },
+              { phrase: 'journey across Japan', tone: 'cyan' },
+              { phrase: 'release disasters', tone: 'amber' },
+              { phrase: 'hidden past', tone: 'violet' },
+              { phrase: 'protect the beauty of the world', tone: 'emerald' }
+            ],
+            signatureQuote: "You're not in the way! Tomorrow isn't just something that happens—I'm going to fight for the people who gave me today.",
+            personalityTraits: ['Fiercely Brave', 'Compassionate', 'Impulsive Helper', 'Deeply Resilient'],
+            fullProfile: "Raised by her devoted aunt Tamaki after the 2011 Tohoku disaster claimed her mother, Suzume carries quiet survivor's guilt beneath an athletic, practical exterior. When she steps into the Ever-After to rescue Souta and lock the ruined doorways across Japan, she isn't merely saving strangers—she is finally returning to the little girl she left crying in the ashes and telling her that life ahead will still shine brightly.",
+            profileHighlights: [
+              { phrase: '2011 Tohoku disaster', tone: 'amber' },
+              { phrase: "survivor's guilt", tone: 'rose' },
+              { phrase: 'Ever-After', tone: 'violet' },
+              { phrase: 'rescuing Souta', tone: 'cyan' },
+              { phrase: 'life ahead will still shine brightly', tone: 'emerald' }
+            ],
+            roles: [
+              { title: 'Reluctant Heroine & Action Lead', scope: 'Plot Role', detail: 'Steps fearlessly into danger to seal collapsing spirit doors across Japan, taking physical risks when others freeze.', tone: 'rose' },
+              { title: 'Protector of Souta & The Keystone', scope: 'Partnership Role', detail: 'Carries Souta in chair form through cities and ferries, proving devotion through action rather than mere words.', tone: 'cyan' },
+              { title: 'Voice of Post-Disaster Youth', scope: 'Symbolic Role', detail: 'Embodies a generation growing up atop quiet grief, learning to honor abandoned places before saying goodbye.', tone: 'amber' }
+            ],
+            strengths: 'Unhesitating physical courage, warmth toward strangers she meets along the road, and unwavering loyalty.',
+            innerConflict: 'Fear of being a burden to Aunt Tamaki and repressed pain over losing her mother at age four.',
+            definingMoments: [
+              'Pulling the keystone in Miyazaki out of curiosity and immediately taking responsibility to fix the fallout.',
+              'Descending into the sky-high Tokyo Worm vortex to save Souta even when her hands burn and fail.',
+              'Handing the tiny three-legged chair to her four-year-old self inside the Ever-After and promising she will grow up loved.'
+            ],
+            realLifeLessons: [
+              { title: 'Own Your Mistakes Fast', detail: 'When Suzume accidentally pulls the keystone, she refuses to hide from the mistake—she runs toward fixing it.', tone: 'amber' },
+              { title: 'Healing Requires Revisiting Pain', detail: 'Running away from grief only locks us inside it; thanking the past lets us finally step into tomorrow.', tone: 'emerald' },
+              { title: 'Small Kindnesses Build Community', detail: 'From Chika in Ehime to Rumi in Kobe, Suzume survives because everyday strangers open their homes to someone in need.', tone: 'cyan' }
+            ],
+            closingTakeaway: 'Courage is not the absence of scars—it is holding your younger self by the hand and choosing to keep living warmly.'
           },
           {
             name: 'Souta Munakata',
-            role: 'The Closer',
+            role: 'The Closer & Spiritual Steward',
             description: "A mysterious young man who travels Japan as a 'Closer,' shutting doors that threaten the safety of the human world. He is a teacher-in-training with a deep sense of responsibility. During the story, he is cursed and transformed into a three-legged wooden chair, relying on Suzume to help him fulfill his duty.",
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkJb7HiZNRg5og-WOFj1kdoacn2WZuN9Z3qseWZxbuyjVpbhrLIjSPSOi2eZWn7sLb2jck7L4dwLTC-1BOz73C_1CIOOzYah-rbnomjLigUg&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkJb7HiZNRg5og-WOFj1kdoacn2WZuN9Z3qseWZxbuyjVpbhrLIjSPSOi2eZWn7sLb2jck7L4dwLTC-1BOz73C_1CIOOzYah-rbnomjLigUg&s=10',
+            highlights: [
+              { phrase: "'Closer,'", tone: 'indigo' },
+              { phrase: 'safety of the human world', tone: 'cyan' },
+              { phrase: 'teacher-in-training', tone: 'emerald' },
+              { phrase: 'deep sense of responsibility', tone: 'amber' },
+              { phrase: 'three-legged wooden chair', tone: 'rose' }
+            ],
+            signatureQuote: 'I return to you this land that we borrowed—we remember the voices that once lived here.',
+            personalityTraits: ['Duty-Bound', 'Calm & Thoughtful', 'Self-Sacrificing', 'Gentle Mentor'],
+            fullProfile: "Living in a modest Tokyo apartment stacked with textbooks for his teaching exam while quietly inheriting his grandfather's sacred duty as a Closer, Souta carries two worlds on his shoulders. Even after Daijin traps his soul inside Suzume's worn yellow chair, Souta refuses to surrender his responsibility—teaching Suzume the ancient prayers of remembrance until he learns that his own life is just as precious as the people he protects.",
+            profileHighlights: [
+              { phrase: 'teaching exam', tone: 'emerald' },
+              { phrase: 'sacred duty as a Closer', tone: 'indigo' },
+              { phrase: 'worn yellow chair', tone: 'amber' },
+              { phrase: 'ancient prayers of remembrance', tone: 'violet' },
+              { phrase: 'own life is just as precious', tone: 'rose' }
+            ],
+            roles: [
+              { title: 'Hereditary Closer of Doors', scope: 'Mythic Role', detail: 'Maintains the unseen spiritual balance between forgotten ruins and living cities across Japan.', tone: 'indigo' },
+              { title: 'Moral Compass & Guide', scope: 'Mentorship Role', detail: 'Teaches Suzume how to honor the human memories left behind in abandoned neighborhoods before locking each door.', tone: 'cyan' },
+              { title: 'Living Keystone Sacrifice', scope: 'Climax Role', detail: 'Willingly freezes himself into stone above Tokyo to save millions, forcing Suzume to fight for his right to live.', tone: 'rose' }
+            ],
+            strengths: 'Extraordinary composure under pressure, reverence for forgotten lives, and quiet selflessness.',
+            innerConflict: 'Over-identifying with duty to the point where he forgets that he deserves to live and be saved too.',
+            definingMoments: [
+              'Whispering the prayer of gratitude while locking the abandoned hot-spring door with Suzume.',
+              'Chasing Daijin across Japan as a three-legged wooden chair without losing his dignity or resolve.',
+              'Confessing inside the Ever-After that he truly wants to live longer—choosing life over silent martyrdom.'
+            ],
+            realLifeLessons: [
+              { title: 'Honor People & Places Quietly', detail: 'Most vital work happens unseen; Souta reminds us to care for communities even when nobody applauds.', tone: 'indigo' },
+              { title: 'Duty Should Never Erase Self-Worth', detail: 'Being responsible for others does not mean neglecting your own right to happiness and rest.', tone: 'rose' },
+              { title: 'Adapt Without Giving Up', detail: 'Turned into a three-legged chair, Souta still finds a way forward—proof that setbacks do not end your purpose.', tone: 'emerald' }
+            ],
+            closingTakeaway: 'True strength knows both how to shoulder responsibility for others and how to accept help when you cannot stand alone.'
           }
         ],
         criticalAnalysis: {
@@ -3366,21 +3778,101 @@
         wikipediaUrl: 'https://en.wikipedia.org/wiki/I_Want_to_Eat_Your_Pancreas_(film)',
         genre: ['Drama', 'Romance'],
         teaser: 'An aloof high school student finds the diary of his popular classmate and learns she is dying from a pancreatic disease.',
-        summary: 'An aloof high school student finds the diary of his popular classmate and learns she is dying from a pancreatic disease.',
-        fullPlot: '',
-        moral: 'Live every day to the fullest, for life is fragile and beautiful.',
+        summary: 'An aloof high school student finds the diary of his popular classmate and learns she is dying from a pancreatic disease, sparking a luminous friendship that transforms how both of them understand what it means to be alive.',
+        fullPlot: 'Guarded behind novels and quiet distance, Haruki Shiga stumbles upon a handwritten hospital journal titled "Living with Dying." Its owner, radiant classmate Sakura Yamauchi, invites him to fulfill her final bucket list—not because she wants pity, but because he treats her like an ordinary girl with a real tomorrow.',
+        summaryHighlights: [
+          { phrase: 'aloof high school student', tone: 'indigo' },
+          { phrase: 'pancreatic disease', tone: 'rose' },
+          { phrase: 'luminous friendship', tone: 'amber' },
+          { phrase: 'what it means to be alive', tone: 'emerald' },
+          { phrase: 'Haruki Shiga', tone: 'cyan' },
+          { phrase: '"Living with Dying."', tone: 'violet' },
+          { phrase: 'Sakura Yamauchi', tone: 'rose' },
+          { phrase: 'final bucket list', tone: 'amber' },
+          { phrase: 'ordinary girl with a real tomorrow', tone: 'emerald' }
+        ],
+        moral: 'Live every day to the fullest, for life is fragile and its meaning lives in the people we genuinely connect with.',
+        moralHighlights: [
+          { phrase: 'Live every day to the fullest', tone: 'amber' },
+          { phrase: 'life is fragile', tone: 'rose' },
+          { phrase: 'genuinely connect with', tone: 'emerald' }
+        ],
         characters: [
           {
             name: 'Haruki Shiga',
-            role: 'Protagonist',
+            role: 'Introverted Narrator & Loyal Listener',
             description: "An introverted and socially detached high school student who prefers books over people. He believes that others have no interest in him, so he has no interest in them. His life changes when he finds Sakura's 'Living with Dying' journal, forcing him to engage with the reality of human connection.",
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjUzF9ookHnecPPfp3i10_dZWsynMm06-5CjCeJ-PFiA2GLtiNWASabYTkJ8WwV6JAHZ4pwqzDwPCZ1mGaHXx9w8rqlSXmVLRfdByV6PVZ&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjUzF9ookHnecPPfp3i10_dZWsynMm06-5CjCeJ-PFiA2GLtiNWASabYTkJ8WwV6JAHZ4pwqzDwPCZ1mGaHXx9w8rqlSXmVLRfdByV6PVZ&s=10',
+            highlights: [
+              { phrase: 'prefers books over people', tone: 'indigo' },
+              { phrase: "'Living with Dying' journal", tone: 'rose' },
+              { phrase: 'reality of human connection', tone: 'emerald' }
+            ],
+            signatureQuote: "You weren't chosen by coincidence—every choice we both made brought us right here together.",
+            personalityTraits: ['Observant', 'Stoic', 'Quietly Honest', 'Deeply Loyal'],
+            fullProfile: "Haruki builds walls around himself by convincing his heart that nobody truly notices him. When Sakura pulls him into train trips, awkward cafes, and honest late-night conversations, his guarded silence becomes the very safe harbor Sakura needs. Through losing her, Haruki learns to stop hiding behind fiction and start risking real vulnerability with the living.",
+            profileHighlights: [
+              { phrase: 'builds walls around himself', tone: 'indigo' },
+              { phrase: 'safe harbor Sakura needs', tone: 'cyan' },
+              { phrase: 'stop hiding behind fiction', tone: 'amber' },
+              { phrase: 'risking real vulnerability', tone: 'rose' }
+            ],
+            roles: [
+              { title: 'Keeper of Sakura’s Secret', scope: 'Trust Role', detail: 'The sole classmate who knows her terminal diagnosis yet honors her wish to live normally without pity.', tone: 'indigo' },
+              { title: 'Emotional Counterweight', scope: 'Relational Role', detail: 'Balances Sakura’s bright energy with calm presence, giving her permission to drop her cheerful mask.', tone: 'cyan' },
+              { title: 'Bridge to Kyoko & Sakura’s Family', scope: 'Healing Role', detail: 'Carries Sakura’s final truth forward after her passing, mending broken friendships in her honor.', tone: 'emerald' }
+            ],
+            strengths: 'Genuine non-judgmental listening, reliability in crises, and quiet emotional depth.',
+            innerConflict: 'Fear of rejection and loss disguised as cool indifference toward classmates.',
+            definingMoments: [
+              'Reading "Living with Dying" in the hospital waiting room and keeping Sakura’s secret without hesitation.',
+              'Confessing to Sakura during Truth or Dare that her courage changed how he sees himself.',
+              'Weeping openly at Sakura’s home after reading her final message, finally dropping his lifelong armor.'
+            ],
+            realLifeLessons: [
+              { title: 'Presence Beats Perfect Words', detail: 'Haruki didn’t need dramatic speeches to heal Sakura—just showing up as himself was enough.', tone: 'cyan' },
+              { title: 'Don’t Wait Until Goodbye to Care', detail: 'Distance feels safe, yet opening up to even one true friend changes your entire life trajectory.', tone: 'rose' },
+              { title: 'Vulnerability Is Strength', detail: 'Letting others see your real feelings isn’t weakness; it is the doorway to being truly known.', tone: 'emerald' }
+            ],
+            closingTakeaway: 'We do not become whole by protecting ourselves from hurt—we become whole by letting someone matter.'
           },
           {
             name: 'Sakura Yamauchi',
-            role: 'Female Lead',
+            role: 'Radiant Female Lead & Teacher of Living',
             description: 'A cheerful and popular girl who suffers from a terminal pancreatic illness. Despite her grim prognosis, she remains vibrant and chooses to live her remaining days to the fullest. She seeks out Haruki’s companionship because he is the only person outside her family who knows her secret and treats her normally.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyIgIc88ZiIvCSPRK2Y__7CRgve5MQXLoqhJpJSuuzINoPax28tF6xohYYqxTVSTbmZf9R_-cXEQCgicaRBCzsOUAL5AIQX3Py-kKenxQL&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyIgIc88ZiIvCSPRK2Y__7CRgve5MQXLoqhJpJSuuzINoPax28tF6xohYYqxTVSTbmZf9R_-cXEQCgicaRBCzsOUAL5AIQX3Py-kKenxQL&s=10',
+            highlights: [
+              { phrase: 'terminal pancreatic illness', tone: 'rose' },
+              { phrase: 'live her remaining days to the fullest', tone: 'amber' },
+              { phrase: 'treats her normally', tone: 'emerald' }
+            ],
+            signatureQuote: "What gives life its value isn't how many days we have—it's the choices that bring our souls together today.",
+            personalityTraits: ['Radiant', 'Fearlessly Honest', 'Playful Tease', 'Secretly Vulnerable'],
+            fullProfile: "Behind her sunlit smile and spontaneous bucket-list adventures, Sakura privately wrestles with terrifying fear of disappearing too soon. Choosing Haruki—the quietest boy in class—as her confidant allows her to be both extraordinary and completely ordinary in her final months, leaving behind a legacy of joy that outlives her.",
+            profileHighlights: [
+              { phrase: 'sunlit smile', tone: 'amber' },
+              { phrase: 'terrifying fear of disappearing', tone: 'rose' },
+              { phrase: 'extraordinary and completely ordinary', tone: 'cyan' },
+              { phrase: 'legacy of joy', tone: 'emerald' }
+            ],
+            roles: [
+              { title: 'Catalyst of Awakening', scope: 'Transformative Role', detail: 'Pulls Haruki out of emotional isolation and teaches him how precious ordinary days truly are.', tone: 'amber' },
+              { title: 'Advocate for Normalcy', scope: 'Human Role', detail: 'Proves that people facing illness want real friendship and laughter—not constant sorrow or whispers.', tone: 'rose' },
+              { title: 'Author of Legacy', scope: 'Symbolic Role', detail: 'Leaves her diary behind as a gift of closure so Haruki and Kyoko can heal together.', tone: 'violet' }
+            ],
+            strengths: 'Infectious warmth, emotional honesty, and the refusal to surrender her joy to fear.',
+            innerConflict: 'Protecting everyone around her with cheerfulness while privately fearing being forgotten.',
+            definingMoments: [
+              'Inviting Haruki to eat sweet ramen in Fukuoka as if they were simply two ordinary teens exploring.',
+              'Admitting in the dark hotel room that she is terrified of dying, trusting Haruki with her unguarded tears.',
+              'Writing "I want to eat your pancreas" as her final testament of wanting her soul to live inside Haruki.'
+            ],
+            realLifeLessons: [
+              { title: 'Choose Every Day Deliberately', detail: 'You cannot control how long any season lasts, only how warmly and honestly you inhabit today.', tone: 'amber' },
+              { title: 'Tell People Why They Matter Now', detail: 'Sakura never postpones appreciation—she speaks love aloud while there is still time.', tone: 'rose' },
+              { title: 'Let Friends Carry Half the Weight', detail: 'Even the brightest people need a quiet space where they are allowed to cry.', tone: 'indigo' }
+            ],
+            closingTakeaway: 'A short life filled with genuine presence leaves deeper ripples than a long life spent sleepwalking.'
           }
         ],
         criticalAnalysis: {
@@ -3410,21 +3902,101 @@
         wikipediaUrl: 'https://en.wikipedia.org/wiki/The_Garden_of_Words',
         genre: ['Drama', 'Romance'],
         teaser: 'A 15-year-old boy training to be a shoemaker skips school on rainy days and meets a mysterious older woman in a Japanese garden.',
-        summary: 'A 15-year-old boy training to be a shoemaker skips school on rainy days and meets a mysterious older woman in a Japanese garden.',
-        fullPlot: '',
-        moral: 'Sometimes, a brief connection can give us the strength to keep walking.',
+        summary: 'A 15-year-old boy training to be a shoemaker skips school on rainy days and meets a mysterious older woman in a rain-drenched Tokyo garden, forming a quiet sanctuary that helps both of them learn how to walk forward again.',
+        fullPlot: 'Whenever morning rain falls over Shinjuku Gyoen, fifteen-year-old Takao Akizuki skips first period to sketch handmade shoes beneath a quiet pavilion. There he meets Yukari Yukino, a woman hiding from workplace cruelty behind beer, chocolate, and an ancient tanka poem—until the end of the rainy season forces their unspoken bond into the light.',
+        summaryHighlights: [
+          { phrase: 'training to be a shoemaker', tone: 'emerald' },
+          { phrase: 'rain-drenched Tokyo garden', tone: 'cyan' },
+          { phrase: 'quiet sanctuary', tone: 'indigo' },
+          { phrase: 'walk forward again', tone: 'amber' },
+          { phrase: 'Takao Akizuki', tone: 'cyan' },
+          { phrase: 'Yukari Yukino', tone: 'rose' },
+          { phrase: 'workplace cruelty', tone: 'violet' },
+          { phrase: 'ancient tanka poem', tone: 'amber' }
+        ],
+        moral: 'Sometimes, a brief and honest connection gives us the exact strength we need to start walking on our own.',
+        moralHighlights: [
+          { phrase: 'brief and honest connection', tone: 'cyan' },
+          { phrase: 'strength we need', tone: 'amber' },
+          { phrase: 'walking on our own', tone: 'emerald' }
+        ],
         characters: [
           {
             name: 'Takao Akizuki',
-            role: 'Student / Aspiring Shoemaker',
+            role: 'Student & Aspiring Shoemaker',
             description: 'A mature and hardworking 15-year-old high schooler who feels out of place among his peers. He skips morning classes on rainy days to design shoes in Shinjuku Gyoen National Garden. His passion for shoemaking is a metaphor for his desire to help people walk forward in life.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvSfJY6gPhuAoD_krTYcVI3TFL4PWNpooNgr3PCt0JB5h3H29PEmHRcQTtzmrNiPrs4uNoOUsGyWr5S83wbPn9ViW4-D6XsBmGo7FQqYpH&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvSfJY6gPhuAoD_krTYcVI3TFL4PWNpooNgr3PCt0JB5h3H29PEmHRcQTtzmrNiPrs4uNoOUsGyWr5S83wbPn9ViW4-D6XsBmGo7FQqYpH&s=10',
+            highlights: [
+              { phrase: 'hardworking 15-year-old', tone: 'amber' },
+              { phrase: 'Shinjuku Gyoen National Garden', tone: 'emerald' },
+              { phrase: 'help people walk forward', tone: 'cyan' }
+            ],
+            signatureQuote: "Even if the rain stops and you walk away, I'm going to craft shoes that carry you farther than yesterday.",
+            personalityTraits: ['Craft-Obsessed', 'Quietly Mature', 'Protective', 'Fiercely Honest'],
+            fullProfile: "Raised in a fractured household where he often cooks his own meals and works part-time jobs to afford leathercraft tools, Takao refuses to drift aimlessly like classmates around him. Designing shoes for Yukari becomes his truest expression of devotion—giving shape to his wish to restore dignity to someone who forgot how to stand tall.",
+            profileHighlights: [
+              { phrase: 'leathercraft tools', tone: 'amber' },
+              { phrase: 'Designing shoes for Yukari', tone: 'cyan' },
+              { phrase: 'restore dignity', tone: 'emerald' },
+              { phrase: 'forgot how to stand tall', tone: 'rose' }
+            ],
+            roles: [
+              { title: 'Artisan in the Making', scope: 'Identity Role', detail: 'Represents discipline, craftsmanship, and choosing purpose before society expects you to have answers.', tone: 'amber' },
+              { title: 'Silent Healer', scope: 'Relational Role', detail: 'By measuring Yukari’s foot and crafting shoes for her, he restores her belief in moving forward.', tone: 'emerald' },
+              { title: 'Confronter of Cowardice', scope: 'Moral Role', detail: 'Speaks raw truth on the apartment staircase, shattering Yukari’s numbness and his own illusions.', tone: 'rose' }
+            ],
+            strengths: 'Self-discipline beyond his years, deep respect for craftsmanship, and emotional honesty.',
+            innerConflict: 'Feeling older than his peers yet too young to rescue the people he loves from adult cruelty.',
+            definingMoments: [
+              'Measuring Yukari’s foot inside the gazebo—turning unspoken sympathy into tangible craft.',
+              'Standing up for Yukari against gossiping bullies at school without caring about the cost to himself.',
+              'Finishing the pair of shoes during winter as a silent promise that both of them are still walking.'
+            ],
+            realLifeLessons: [
+              { title: 'Build a Craft That Grounds You', detail: 'Having a skill you pour real hours into gives you an anchor when relationships or life feel chaotic.', tone: 'emerald' },
+              { title: 'Help People Practically', detail: 'Sometimes care is not vague advice—it is building something real that helps someone take their next step.', tone: 'cyan' },
+              { title: 'Grow Beyond Present Limitations', detail: 'Being young or overlooked does not stop you from pursuing serious mastery and kindness.', tone: 'amber' }
+            ],
+            closingTakeaway: 'Real devotion does not try to hold someone back in the rain—it equips them to walk well in the sun.'
           },
           {
             name: 'Yukari Yukino',
-            role: 'Literature Teacher',
+            role: 'Literature Teacher & Wounded Soul',
             description: 'A 27-year-old literature teacher who has become emotionally paralyzed by professional bullying and personal isolation. She has lost her sense of taste—except for chocolate and beer—and spends rainy mornings in the garden to avoid the pain of her reality.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIbS1zOmnpnPkUJlslhgA1KogTnAADPCkNfw&s'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIbS1zOmnpnPkUJlslhgA1KogTnAADPCkNfw&s',
+            highlights: [
+              { phrase: 'literature teacher', tone: 'violet' },
+              { phrase: 'emotionally paralyzed', tone: 'rose' },
+              { phrase: 'professional bullying', tone: 'amber' },
+              { phrase: 'spend rainy mornings in the garden', tone: 'cyan' }
+            ],
+            signatureQuote: "A faint clap of thunder, even if rain comes or not, I will stay here together with you.",
+            personalityTraits: ['Poetic', 'Gentle & Guarded', 'Burned Out', 'Yearning to Heal'],
+            fullProfile: "Unfairly targeted by jealous students and abandoned by spineless colleagues, Yukari retreats from school each morning unable to taste food or face the crowded train. In the quiet rain of Shinjuku Gyoen, Takao’s unjudging presence awakens her forgotten warmth—giving her the courage to resign with dignity, move forward, and walk again.",
+            profileHighlights: [
+              { phrase: 'retreats from school', tone: 'rose' },
+              { phrase: 'unable to taste food', tone: 'amber' },
+              { phrase: 'Takao’s unjudging presence', tone: 'cyan' },
+              { phrase: 'courage to resign with dignity', tone: 'emerald' }
+            ],
+            roles: [
+              { title: 'Wounded Literature Mentor', scope: 'Poetic Role', detail: 'Introduces the Man’yōshū tanka poem that frames their entire season of rain and longing.', tone: 'violet' },
+              { title: 'Mirror of Adult Burnout', scope: 'Real-World Role', detail: 'Shows how quietly workplace harassment and isolation can hollow out even kindhearted adults.', tone: 'rose' },
+              { title: 'Woman Reclaiming Agency', scope: 'Growth Role', detail: 'Breaks free from paralysis, chooses to relocate and teach anew in Shikoku with renewed self-respect.', tone: 'emerald' }
+            ],
+            strengths: 'Sensitivity to beauty and language, gentle warmth, and quiet gratitude.',
+            innerConflict: 'Shame over not being "strong enough" as an adult while desperately needing someone to notice her pain.',
+            definingMoments: [
+              'Reciting the ancient thunder-and-rain tanka poem as an invitation for Takao to reply.',
+              'Running barefoot down the apartment stairs in tears to embrace Takao after finally dropping her guarded mask.',
+              'Writing to Takao from her new classroom, proving she learned how to walk forward into daylight.'
+            ],
+            realLifeLessons: [
+              { title: 'Listen When Your Body Signals Burnout', detail: 'Losing joy and appetite are real distress signals—never normalize environments that break your spirit.', tone: 'rose' },
+              { title: 'Walking Away Can Be Courage', detail: 'Leaving a toxic workplace is not defeat; it is choosing to protect your future.', tone: 'emerald' },
+              { title: 'Kindness Crosses Every Generation', detail: 'Wisdom and comfort can arrive from the most unexpected friend if we stay open.', tone: 'cyan' }
+            ],
+            closingTakeaway: 'You are never too broken or too late in life to begin walking again toward a gentler horizon.'
           }
         ],
         criticalAnalysis: {
@@ -3454,21 +4026,102 @@
         wikipediaUrl: 'https://en.wikipedia.org/wiki/A_Silent_Voice_(film)',
         genre: ['Drama', 'Romance'],
         teaser: 'A young man who bullied a deaf classmate tries to make amends years later after meeting her again.',
-        summary: 'A young man who bullied a deaf classmate tries to make amends years later after meeting her again.',
-        fullPlot: '',
-        moral: 'Forgiveness, both for others and oneself, is the path to redemption.',
+        summary: 'A young man who once cruelly bullied a deaf classmate confronts years of crushing guilt and social anxiety, learning sign language to seek her out and discover whether forgiveness and self-acceptance are truly possible.',
+        fullPlot: 'Haunted since elementary school by the harm he inflicted on Shoko Nishimiya—and the years of isolation that followed—Shoya Ishida plans to end his life after returning Shoko’s childhood notebook. Instead, learning sign language reopens a tender, messy path toward friendship, forcing both Shoya and Shoko to confront self-hatred and truly listen.',
+        summaryHighlights: [
+          { phrase: 'cruelly bullied a deaf classmate', tone: 'rose' },
+          { phrase: 'crushing guilt and social anxiety', tone: 'indigo' },
+          { phrase: 'learning sign language', tone: 'cyan' },
+          { phrase: 'forgiveness and self-acceptance', tone: 'emerald' },
+          { phrase: 'Shoya Ishida', tone: 'amber' },
+          { phrase: 'Shoko Nishimiya', tone: 'rose' },
+          { phrase: 'self-hatred and truly listen', tone: 'violet' }
+        ],
+        moral: 'Forgiveness—both extending grace to others and finally forgiving ourselves—is the true path to redemption.',
+        moralHighlights: [
+          { phrase: 'Forgiveness', tone: 'emerald' },
+          { phrase: 'extending grace', tone: 'cyan' },
+          { phrase: 'forgiving ourselves', tone: 'amber' },
+          { phrase: 'redemption', tone: 'rose' }
+        ],
         characters: [
           {
             name: 'Shoya Ishida',
-            role: 'Redemption Seeker',
+            role: 'Redemption Seeker & Sign-Language Ally',
             description: 'A young man carrying the heavy burden of his elementary school days when he was a cruel bully. After being ostracized himself, he becomes socially anxious and suicidal. He spends his high school years trying to redeem himself by learning sign language and seeking out Shoko to apologize.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd9IugSfXH5tvuUP0rL3S2R3-9eniMsVr-Ka3CuYMLn1_BYL4OY34C0jAjMRBYum9uNqlK47dF5dRQA2Zv-idqHvjmwzZAF60iFjtgr4yT8g&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd9IugSfXH5tvuUP0rL3S2R3-9eniMsVr-Ka3CuYMLn1_BYL4OY34C0jAjMRBYum9uNqlK47dF5dRQA2Zv-idqHvjmwzZAF60iFjtgr4yT8g&s=10',
+            highlights: [
+              { phrase: 'heavy burden', tone: 'indigo' },
+              { phrase: 'socially anxious', tone: 'rose' },
+              { phrase: 'learning sign language', tone: 'cyan' },
+              { phrase: 'redeem himself', tone: 'emerald' }
+            ],
+            signatureQuote: "I want you to help me live—because looking straight at people today takes all the courage I have.",
+            personalityTraits: ['Remorseful', 'Self-Punishing', 'Dedicated', 'Protective'],
+            fullProfile: "Once a reckless boy chasing peer approval through cruelty, Shoya learns firsthand how loneliness feels when his friends abandon him and turn him into the next target. Marked visually by blue 'X's covering every classmate’s face, Shoya works tirelessly for years to repay his mother and make amends to Shoko—eventually realizing that real atonement means living honestly rather than erasing himself.",
+            profileHighlights: [
+              { phrase: "blue 'X's covering every classmate’s face", tone: 'indigo' },
+              { phrase: 'make amends to Shoko', tone: 'cyan' },
+              { phrase: 'real atonement', tone: 'emerald' },
+              { phrase: 'living honestly', tone: 'amber' }
+            ],
+            roles: [
+              { title: 'Penitent Former Bully', scope: 'Redemption Role', detail: 'Proves that genuine remorse is shown through patient action—learning sign language and repairing trust.', tone: 'cyan' },
+              { title: 'Portrait of Social Anxiety', scope: 'Psychological Role', detail: 'Illustrates the suffocating weight of shame when you believe you no longer deserve to be seen.', tone: 'indigo' },
+              { title: 'Protector Who Chooses Life', scope: 'Climax Role', detail: 'Saves Shoko from falling and finally tears the X’s from the world around him at the festival.', tone: 'emerald' }
+            ],
+            strengths: 'Relentless sincerity once committed, deep empathy forged through regret, and selfless bravery.',
+            innerConflict: 'Believing his childhood cruelty permanently disqualified him from having friends or joy.',
+            definingMoments: [
+              'Holding Shoko’s hand on the bridge and signing "Can you and I be friends?"',
+              'Throwing himself off the balcony edge to catch Shoko, risking everything to save her life.',
+              'Breaking down in tears at the school festival as every blue X peels away from the faces around him.'
+            ],
+            realLifeLessons: [
+              { title: 'Atonement Is Action, Not Excuses', detail: 'Shoya never blames peer pressure—he takes full accountability and works silently to do better.', tone: 'cyan' },
+              { title: 'Your Worst Mistake Isn’t Your Whole Future', detail: 'Guilt should push us toward repair and kindness, never toward hating ourselves.', tone: 'emerald' },
+              { title: 'Learn Someone Else’s Language', detail: 'Putting real effort into understanding how another person experiences the world builds unbreakable trust.', tone: 'amber' }
+            ],
+            closingTakeaway: 'True redemption begins the day you stop hiding behind shame and start looking people in the eye with honesty.'
           },
           {
             name: 'Shoko Nishimiya',
-            role: 'Deaf Protagonist',
+            role: 'Deaf Protagonist & Bridge of Empathy',
             description: 'A compassionate and resilient girl who was bullied in childhood due to her hearing impairment. She struggles with deep-seated feelings of self-hatred and worthlessness, believing her existence is a burden to those around her. Her journey is one of learning to love herself and accept help.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTduf3cc61Q1zWeRhXeUVnxa4zU2sTpLegMvXxoIPUYTrzieoSdiZEEQUQdlkovNJTElGQXkd_hIXxGCVsKf_NgliRTOsaQbfhZEVSeVq9y&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTduf3cc61Q1zWeRhXeUVnxa4zU2sTpLegMvXxoIPUYTrzieoSdiZEEQUQdlkovNJTElGQXkd_hIXxGCVsKf_NgliRTOsaQbfhZEVSeVq9y&s=10',
+            highlights: [
+              { phrase: 'compassionate and resilient', tone: 'emerald' },
+              { phrase: 'hearing impairment', tone: 'cyan' },
+              { phrase: 'self-hatred and worthlessness', tone: 'rose' },
+              { phrase: 'learning to love herself', tone: 'amber' }
+            ],
+            signatureQuote: "I'm sorry... I always make things harder for everyone just by being here.",
+            personalityTraits: ['Deeply Gentle', 'Over-Apologetic', 'Quietly Persistent', 'Caring'],
+            fullProfile: "After enduring broken hearing aids, cruel teasing, and guilt every time classmates felt inconvenienced, Shoko develops the heartbreaking reflex to apologize just for existing. Reconnecting with Shoya gives her a real friend who signs back—yet true healing only arrives when she stops blaming herself for others’ pain and embraces her right to live joyfully.",
+            profileHighlights: [
+              { phrase: 'apologize just for existing', tone: 'rose' },
+              { phrase: 'friend who signs back', tone: 'cyan' },
+              { phrase: 'stops blaming herself', tone: 'amber' },
+              { phrase: 'right to live joyfully', tone: 'emerald' }
+            ],
+            roles: [
+              { title: 'Heart of Quiet Grace', scope: 'Moral Role', detail: 'Models extraordinary gentleness even toward people who wounded her deeply.', tone: 'rose' },
+              { title: 'Mirror of Hidden Pain', scope: 'Emotional Role', detail: 'Shows how smiling and saying "I’m sorry" can disguise invisible despair.', tone: 'violet' },
+              { title: 'Survivor Learning Self-Worth', scope: 'Growth Role', detail: 'Accepts Shoya’s apology and begins advocating for her own happiness alongside her sister Yuzuru.', tone: 'emerald' }
+            ],
+            strengths: 'Unconditional gentleness, persistence in trying to communicate, and deep love for her family.',
+            innerConflict: 'Internalizing bullies’ cruelty until she believes she is the reason everyone around her hurts.',
+            definingMoments: [
+              'Offering her communication notebook with a trembling smile despite repeated rejection.',
+              'Confessing her feelings aloud to Shoya—even though misheard—choosing courage over silence.',
+              'Asking Shoya on the bridge to help her keep living, rebuilding their friendship as equals.'
+            ],
+            realLifeLessons: [
+              { title: 'Stop Apologizing for Taking Up Space', detail: 'Your needs and differences are not a burden; you deserve patience and belonging just as you are.', tone: 'rose' },
+              { title: 'Speak Up Before Pain Turns Inward', detail: 'Hiding hurt behind a polite smile prevents the people who love you from stepping in to help.', tone: 'amber' },
+              { title: 'Gentle Hearts Are Still Powerful', detail: 'Choosing kindness without becoming bitter is one of the rarest strengths a person can carry.', tone: 'emerald' }
+            ],
+            closingTakeaway: 'You were never meant to shrink yourself for anyone’s comfort—your voice and life matter deeply.'
           }
         ],
         criticalAnalysis: {
@@ -3498,21 +4151,102 @@
         wikipediaUrl: 'https://en.wikipedia.org/wiki/Your_Name',
         genre: ['Fantasy', 'Romance'],
         teaser: 'Two strangers find themselves linked in a bizarre way. When a connection forms, will distance be the only thing to keep them apart?',
-        summary: 'Two strangers find themselves linked in a bizarre way. When a connection forms, will distance be the only thing to keep them apart?',
-        fullPlot: '',
-        moral: 'Destiny is real, but it requires effort and memory to fulfill.',
+        summary: 'Two complete strangers—a city boy in Tokyo and a shrine maiden in rural Itomori—inexplicably begin swapping bodies in their dreams, weaving an unforgettable bond across three years of time to rewrite destiny beneath a falling comet.',
+        fullPlot: 'As Taki Tachibana and Mitsuha Miyamizu leave frantic phone notes and shape each other’s friendships from afar, the swaps suddenly stop. Driven by sketches from memory, Taki hikes into the mountains of Gifu only to uncover a devastating truth about Comet Tiamat—setting off a race through twilight (Kataware-doki) to save an entire town.',
+        summaryHighlights: [
+          { phrase: 'city boy in Tokyo', tone: 'cyan' },
+          { phrase: 'shrine maiden in rural Itomori', tone: 'rose' },
+          { phrase: 'swapping bodies in their dreams', tone: 'violet' },
+          { phrase: 'three years of time', tone: 'amber' },
+          { phrase: 'falling comet', tone: 'indigo' },
+          { phrase: 'Taki Tachibana', tone: 'cyan' },
+          { phrase: 'Mitsuha Miyamizu', tone: 'rose' },
+          { phrase: 'Kataware-doki', tone: 'amber' },
+          { phrase: 'save an entire town', tone: 'emerald' }
+        ],
+        moral: 'Destiny may weave our threads together, yet it takes relentless effort, memory, and love to keep them intact.',
+        moralHighlights: [
+          { phrase: 'Destiny', tone: 'violet' },
+          { phrase: 'relentless effort', tone: 'amber' },
+          { phrase: 'memory, and love', tone: 'rose' }
+        ],
         characters: [
           {
             name: 'Taki Tachibana',
-            role: 'Tokyo High Schooler',
+            role: 'Tokyo High Schooler & Time-Crossed Rescuer',
             description: 'A hardworking and impulsive high school boy living in the bustling city of Tokyo. He spends his days at school and his nights working at an Italian restaurant. When he starts swapping bodies with Mitsuha, he develops a protective and deep-rooted bond with a girl he has never physically met.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8JKCdjiJ0iXhi2WC7yOrE5q8yCyA66HZxH9QcwQNdK7snLkmoNU7iy4OzkiOVkg5HXtugGgX2jvrO8Ye30-B8-H419GBJojRP_ZvTKI2u&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8JKCdjiJ0iXhi2WC7yOrE5q8yCyA66HZxH9QcwQNdK7snLkmoNU7iy4OzkiOVkg5HXtugGgX2jvrO8Ye30-B8-H419GBJojRP_ZvTKI2u&s=10',
+            highlights: [
+              { phrase: 'bustling city of Tokyo', tone: 'cyan' },
+              { phrase: 'swapping bodies with Mitsuha', tone: 'violet' },
+              { phrase: 'protective and deep-rooted bond', tone: 'rose' }
+            ],
+            signatureQuote: "Even if our names fade from memory, I know I've been searching for you my entire life.",
+            personalityTraits: ['Driven', 'Short-Tempered yet Caring', 'Visual Artist', 'Unstoppable Seeker'],
+            fullProfile: "Balancing crowded shifts at an Italian restaurant with architectural dreams, Taki starts out impatient and defensive—until walking in Mitsuha’s shoes softens him. When the swaps cease, he refuses to shrug it off as a dream; armed only with charcoal sketches of a town he’s never visited, he tracks down Itomori and risks everything to turn grief back into life.",
+            profileHighlights: [
+              { phrase: 'architectural dreams', tone: 'cyan' },
+              { phrase: 'walking in Mitsuha’s shoes', tone: 'emerald' },
+              { phrase: 'charcoal sketches', tone: 'amber' },
+              { phrase: 'turn grief back into life', tone: 'rose' }
+            ],
+            roles: [
+              { title: 'Bridge Between Worlds', scope: 'Protagonist Role', detail: 'Steps out of fast-paced modern Tokyo to rescue a rural community about to be erased from history.', tone: 'cyan' },
+              { title: 'Keeper of Fading Memory', scope: 'Romantic Role', detail: 'Refuses to surrender to amnesia, letting his sketches and heart guide him for years afterward.', tone: 'rose' },
+              { title: 'Partner in Musubi', scope: 'Symbolic Role', detail: 'Writes "I love you" on Mitsuha’s palm so she remembers courage instead of merely his name.', tone: 'amber' }
+            ],
+            strengths: 'Determination against impossible odds, visual attentiveness, and fierce loyalty.',
+            innerConflict: 'Waking up with tears and an ache for someone whose name keeps slipping past his fingertips.',
+            definingMoments: [
+              'Hiking across rural Gifu with only hand-drawn sketches of Itomori’s lake and rooftops.',
+              'Drinking Mitsuha’s kuchikamizake in the mountain shrine to cross time and reconnect at twilight.',
+              'Turning around on the sunny Tokyo staircase years later to finally ask: "Have we met?"'
+            ],
+            realLifeLessons: [
+              { title: 'Empathy Begins by Living Another Perspective', detail: 'Stepping inside someone else’s daily challenges replaces judgment with genuine admiration.', tone: 'emerald' },
+              { title: 'Follow the Pulses That Won’t Fade', detail: 'Do not dismiss deep intuition or meaningful sketches just because others think they are impractical.', tone: 'cyan' },
+              { title: 'Love Fuels Action, Not Just Words', detail: 'Writing "I love you" gave Mitsuha strength precisely when her courage could have faltered.', tone: 'rose' }
+            ],
+            closingTakeaway: 'No distance of miles or years can erase a connection written directly onto the heart.'
           },
           {
             name: 'Mitsuha Miyamizu',
-            role: 'Shrine Maiden',
+            role: 'Itomori Shrine Maiden & Town Protector',
             description: "A teenage girl living in the rural town of Itomori. As part of a traditional family, she serves as a shrine maiden, though she longs for the life of a boy in Tokyo. She is responsible and deeply connected to her family's heritage, which plays a crucial role in the supernatural events of the film.",
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4CkuUsXgYLlB420EJvf8b9pZSE-fbob-2kjRSO97t17M8LvlqBYfZPJWR-Ig1_o0yNqlSNDb3iQIcY9BXGO-KyoL7DjfT7pdu8u_kCOCl&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4CkuUsXgYLlB420EJvf8b9pZSE-fbob-2kjRSO97t17M8LvlqBYfZPJWR-Ig1_o0yNqlSNDb3iQIcY9BXGO-KyoL7DjfT7pdu8u_kCOCl&s=10',
+            highlights: [
+              { phrase: 'rural town of Itomori', tone: 'emerald' },
+              { phrase: 'shrine maiden', tone: 'rose' },
+              { phrase: "family's heritage", tone: 'amber' },
+              { phrase: 'supernatural events', tone: 'violet' }
+            ],
+            signatureQuote: "Please don't let me forget... who is this person I was meant to never lose?",
+            personalityTraits: ['Dutiful', 'Spirited', 'Tradition-Rooted', 'Brave Under Fire'],
+            fullProfile: "Chafing against small-town gossip and her estranged father’s political rigidity, Mitsuha wishes on a star to become a handsome Tokyo boy—never imagining her prayer will become the thread saving 500 lives. Armed with the philosophy of Musubi from her grandmother, Mitsuha transforms from a frustrated teen into a fearless leader racing to evacuate Itomori.",
+            profileHighlights: [
+              { phrase: 'thread saving 500 lives', tone: 'emerald' },
+              { phrase: 'philosophy of Musubi', tone: 'violet' },
+              { phrase: 'fearless leader', tone: 'amber' },
+              { phrase: 'evacuate Itomori', tone: 'rose' }
+            ],
+            roles: [
+              { title: 'Guardian of Sacred Tradition', scope: 'Cultural Role', detail: 'Preserves braided cord-making (kumihimo) and shrine rituals that literally bind time together.', tone: 'amber' },
+              { title: 'Courageous Evacuation Leader', scope: 'Heroic Role', detail: 'Sprints through falling comet fragments and confronts her mayor father to save every citizen.', tone: 'rose' },
+              { title: 'Seeker Across Tokyo', scope: 'Emotional Role', detail: 'Travels alone to Tokyo to hand Taki her braided red cord three years before he even knows her name.', tone: 'cyan' }
+            ],
+            strengths: 'Grace under ridicule, deep respect for roots paired with ambition, and unbreakable grit.',
+            innerConflict: 'Feeling trapped between honoring ancestral duty and longing for personal freedom in the city.',
+            definingMoments: [
+              'Tying her red braided cord around Taki’s wrist on the Tokyo train, creating their anchor across time.',
+              'Opening her hand mid-sprint to find "I love you" written there, rising back up after falling hard.',
+              'Persuading her stubborn father in the town hall to order the emergency evacuation before impact.'
+            ],
+            realLifeLessons: [
+              { title: 'Your Roots Can Become Your Superpower', detail: 'What feels "old-fashioned" today—heritage, patience, family craft—often holds the wisdom that saves tomorrow.', tone: 'amber' },
+              { title: 'Stand Up When Others Doubt You', detail: 'Mitsuha changed history because she kept running toward the town hall even when nobody believed her.', tone: 'rose' },
+              { title: 'Small Gifts Carry Huge Meaning', detail: 'A simple braided ribbon became a lifeline across three years—never underestimate small tokens of care.', tone: 'violet' }
+            ],
+            closingTakeaway: 'When tradition meets fearless heart, even fate written in the stars can be rewritten.'
           }
         ],
         criticalAnalysis: {
@@ -3532,7 +4266,7 @@
       {
         id: 'a6',
         title: 'Weathering with You',
-        image: 'https://m.gettywallpapers.com/wp-content/uploads/2021/09/Weathering-With-You-Background-Images.png',
+        image: 'https://m.gettywallpapers.com/wp/content/uploads/2021/09/Weathering-With-You-Background-Images.png',
         mediaUrl: 'https://www.bilibili.tv/en/video/4786598062067200?bstar_from=bstar-web.homepage.recommend.all',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
@@ -3542,21 +4276,99 @@
         wikipediaUrl: 'https://en.wikipedia.org/wiki/Weathering_with_You',
         genre: ['Fantasy', 'Drama'],
         teaser: 'A high-school boy who has run away to Tokyo befriends a girl who appears to be able to manipulate the weather.',
-        summary: 'A high-school boy who has run away to Tokyo befriends a girl who appears to be able to manipulate the weather.',
-        fullPlot: '',
-        moral: "Sometimes the world's balance matters less than the person you love.",
+        summary: 'A teenage runaway struggling to survive in rain-soaked Tokyo meets an extraordinary orphan girl who can part the storm clouds with a prayer—leading to a fierce, unforgettable choice between saving the weather or saving the one person who made his world bright.',
+        fullPlot: 'Hungry and alone at sixteen, Hodaka Morishima finds work at a quirky occult magazine and warmth beside Hina Amano and her little brother Nagi. Together they launch a small "100% Sunshine" wish service, until they discover that every sunlit sky costs Hina part of her life—forcing Hodaka to defy police, adults, and fate itself.',
+        summaryHighlights: [
+          { phrase: 'rain-soaked Tokyo', tone: 'cyan' },
+          { phrase: 'part the storm clouds with a prayer', tone: 'amber' },
+          { phrase: 'saving the weather or saving the one person', tone: 'rose' },
+          { phrase: 'Hodaka Morishima', tone: 'indigo' },
+          { phrase: 'Hina Amano', tone: 'amber' },
+          { phrase: '"100% Sunshine" wish service', tone: 'emerald' },
+          { phrase: 'costs Hina part of her life', tone: 'rose' }
+        ],
+        moral: "Sometimes the world's cold demand for sacrifice matters far less than refusing to abandon the person you love.",
+        moralHighlights: [
+          { phrase: 'cold demand for sacrifice', tone: 'cyan' },
+          { phrase: 'refusing to abandon', tone: 'rose' },
+          { phrase: 'person you love', tone: 'amber' }
+        ],
         characters: [
           {
             name: 'Hodaka Morishima',
-            role: 'Runaway Teenager',
+            role: 'Runaway Teenager & Defiant Protector',
             description: 'A 16-year-old high school student who runs away from his isolated island home to the rain-soaked streets of Tokyo. He is determined to find a sense of freedom and belonging, eventually finding it with Hina and a small publishing company. His love for Hina drives him to challenge the laws of nature itself.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkL8svqXCyX9peFJkQgPmBWQeRVNIvOqd0iruYOU8o_OPFwLlDlI_TV2zYitbFrRlMkyjHIpYQGFRfC-Y4vFFq4eABGioqbW4FA4c2HguD7g&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkL8svqXCyX9peFJkQgPmBWQeRVNIvOqd0iruYOU8o_OPFwLlDlI_TV2zYitbFrRlMkyjHIpYQGFRfC-Y4vFFq4eABGioqbW4FA4c2HguD7g&s=10',
+            highlights: [
+              { phrase: 'isolated island home', tone: 'indigo' },
+              { phrase: 'freedom and belonging', tone: 'emerald' },
+              { phrase: 'challenge the laws of nature', tone: 'rose' }
+            ],
+            signatureQuote: "Who cares if we don't get any more sunshine—I want you more than any blue sky!",
+            personalityTraits: ['Fiercely Loyal', 'Stubbornly Hopeful', 'Protective', 'Unapologetically Honest'],
+            fullProfile: "Running away toward a ray of sunlight he once spotted on a storm-tossed ferry, Hodaka discovers how unforgiving a big city can be to an underage kid with no ID. Only when Hina hands him a warm fast-food burger does Tokyo finally feel human—igniting a fierce devotion that drives him to sprint down elevated train tracks to bring her home from the clouds.",
+            profileHighlights: [
+              { phrase: 'warm fast-food burger', tone: 'amber' },
+              { phrase: 'fierce devotion', tone: 'rose' },
+              { phrase: 'sprint down elevated train tracks', tone: 'cyan' },
+              { phrase: 'bring her home from the clouds', tone: 'violet' }
+            ],
+            roles: [
+              { title: 'Seeker of Agency', scope: 'Coming-of-Age Role', detail: 'Refuses to stay trapped in despair, fighting for a place where he chooses who he becomes.', tone: 'indigo' },
+              { title: 'Business & Life Partner to Hina', scope: 'Support Role', detail: 'Turns Hina’s lonely gift into a joyful service while noticing the toll it quietly takes on her body.', tone: 'amber' },
+              { title: 'Rebel Against Unfair Sacrifice', scope: 'Climax Role', detail: 'Rejects a world expecting a sixteen-year-old girl to vanish for everyone else’s sunny weather.', tone: 'rose' }
+            ],
+            strengths: 'Refusal to give up on people he loves, resourcefulness, and bold loyalty.',
+            innerConflict: 'Clashing with rigid adult authorities while carrying fear that he isn’t strong enough to protect Hina and Nagi.',
+            definingMoments: [
+              'Receiving Hina’s simple meal on a rainy night—the first kindness that saved his spirit in Tokyo.',
+              'Escaping custody and sprinting along flooded Yoyogi tracks toward the abandoned shrine gate.',
+              'Reaching into the sky above Tokyo to grab Hina’s hand, choosing her life over eternal clear weather.'
+            ],
+            realLifeLessons: [
+              { title: 'Never Forget One Small Kindness', detail: 'A single warm gesture when someone is at rock bottom can change their entire future.', tone: 'amber' },
+              { title: 'Question Unfair Sacrifices', detail: 'No individual—especially young people—should quietly sacrifice their wellbeing just to keep others comfortable.', tone: 'rose' },
+              { title: 'Stand by Those Who Stood by You', detail: 'True loyalty shows up not when skies are clear, but in the hardest storm.', tone: 'cyan' }
+            ],
+            closingTakeaway: 'Love is choosing someone wholeheartedly, even when the rest of the world calls your choice crazy.'
           },
           {
             name: 'Hina Amano',
-            role: 'The Sunshine Girl',
+            role: 'The 100% Sunshine Girl & Devoted Sister',
             description: 'A kind and resilient young girl living alone with her younger brother in Tokyo. She possesses the supernatural ability to stop the rain and bring out the sun through prayer. Despite the physical toll her powers take on her, she uses them to bring happiness to others until the cost becomes too great to ignore.',
-            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS67Vz5hpqaOf-r51CBaKFkX-PxGrUZ49VfUTBFrk631sMAPbCTXwWw6_nm34gSnH3I0vlcRsEYE3QqfGQ7941LZBQaw6nXo7WJEeiMkL5ouQ&s=10'
+            imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS67Vz5hpqaOf-r51CBaKFkX-PxGrUZ49VfUTBFrk631sMAPbCTXwWw6_nm34gSnH3I0vlcRsEYE3QqfGQ7941LZBQaw6nXo7WJEeiMkL5ouQ&s=10',
+            highlights: [
+              { phrase: 'resilient young girl', tone: 'emerald' },
+              { phrase: 'stop the rain and bring out the sun', tone: 'amber' },
+              { phrase: 'bring happiness to others', tone: 'cyan' },
+              { phrase: 'cost becomes too great', tone: 'rose' }
+            ],
+            signatureQuote: "Look—it's about to clear up! Even a little sunshine makes people smile.",
+            personalityTraits: ['Warmhearted', 'Older-Sister Brave', 'Selfless', 'Secretly Exhausted'],
+            fullProfile: "After losing her mother and quietly supporting little brother Nagi on her own while pretending to be older than she is, Hina steps beneath a rooftop torii gate and gains the power to summon sunshine. Loving how happy clear skies make brides, fathers, and festival crowds, she keeps clearing the clouds even as her body slowly turns transparent.",
+            profileHighlights: [
+              { phrase: 'supporting little brother Nagi', tone: 'emerald' },
+              { phrase: 'summon sunshine', tone: 'amber' },
+              { phrase: 'body slowly turns transparent', tone: 'rose' }
+            ],
+            roles: [
+              { title: 'Guardian Elder Sister', scope: 'Family Role', detail: 'Holds her tiny two-person household together with homemade meals, poise, and fierce love for Nagi.', tone: 'emerald' },
+              { title: 'Bringer of Sunlit Hope', scope: 'Supernatural Role', detail: 'Uses her gift to grant strangers’ simplest, sweetest wishes across rainy Tokyo.', tone: 'amber' },
+              { title: 'Symbol of Burnout & Worth', scope: 'Emotional Role', detail: 'Learns through Hodaka that she deserves to be saved and loved rather than used up.', tone: 'rose' }
+            ],
+            strengths: 'Emotional maturity, joyful generosity, and tenderness toward both Nagi and Hodaka.',
+            innerConflict: 'Trying to play the invincible caretaker while silently disappearing beneath the weight of everyone’s wishes.',
+            definingMoments: [
+              'Cooking delicious home-style meals from potato chips and simple ingredients to welcome Hodaka.',
+              'Clearing the rain at Meiji Park so an elderly grandfather can walk through sunlight with his granddaughter.',
+              'Letting Hodaka pull her out of the sky—accepting that her own life is worth fighting for.'
+            ],
+            realLifeLessons: [
+              { title: 'You Cannot Pour From an Empty Cup', detail: 'Making everyone else smile while hurting yourself is unsustainable—protect your own health first.', tone: 'rose' },
+              { title: 'Accepting Rescue Takes Courage Too', detail: 'Caretakers often struggle most to let someone else catch them when they fall.', tone: 'indigo' },
+              { title: 'Make Ordinary Moments Bright', detail: 'Warmth, homemade food, and encouragement turn dark days into memories people treasure forever.', tone: 'amber' }
+            ],
+            closingTakeaway: 'You are worthy of sunshine yourself—not just meant to bring clear skies to everyone else.'
           }
         ],
         criticalAnalysis: {
@@ -3703,6 +4515,21 @@
     const wikiModalTitle = document.getElementById('wikiModalTitle');
     const wikiFrameStage = document.getElementById('wikiFrameStage');
     const wikiModalClose = document.getElementById('wikiModalClose');
+    const characterModalBackdrop = document.getElementById('characterModalBackdrop');
+    const characterModalKicker = document.getElementById('characterModalKicker');
+    const characterModalTitle = document.getElementById('characterModalTitle');
+    const characterModalBody = document.getElementById('characterModalBody');
+    const characterModalBackBtn = document.getElementById('characterModalBackBtn');
+    const characterModalClose = document.getElementById('characterModalClose');
+
+    function syncModalBodyOverflow() {
+      const anyOpen =
+        animeModalBackdrop.classList.contains('open') ||
+        watchModalBackdrop.classList.contains('open') ||
+        wikiModalBackdrop.classList.contains('open') ||
+        characterModalBackdrop.classList.contains('open');
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
 
     let currentGenre = 'All';
     let currentSearch = '';
@@ -3947,14 +4774,14 @@
       animeModalBody.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;margin-bottom:2rem">
           <div style="width:150px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);flex-shrink:0;background:#090b12">
-            <img src="${film.image}" alt="${film.title}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" />
+            <img src="${film.image}" alt="${escapeHtml(film.title)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" />
           </div>
           <div style="flex:1;min-width:220px">
-            <h2 id="animeModalTitle" style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.65rem">${film.title}</h2>
-            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Director &amp; Writer:</strong> ${film.creator}</p>
-            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Producers:</strong> ${film.producers}</p>
-            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Themes:</strong> ${film.theme}</p>
-            <p style="font-size:0.86rem;color:var(--text-secondary);font-family:var(--font-mono)"><strong style="font-family:var(--font-sans);color:#fff">IMDb:</strong> ${film.imdbRating} / 10 · ${film.genre.join(' · ')}</p>
+            <h2 id="animeModalTitle" style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.65rem">${escapeHtml(film.title)}</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Director &amp; Writer:</strong> ${escapeHtml(film.creator)}</p>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Producers:</strong> ${escapeHtml(film.producers)}</p>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Themes:</strong> ${escapeHtml(film.theme)}</p>
+            <p style="font-size:0.86rem;color:var(--text-secondary);font-family:var(--font-mono)"><strong style="font-family:var(--font-sans);color:#fff">IMDb:</strong> ${escapeHtml(film.imdbRating)} / 10 · ${escapeHtml(film.genre.join(' · '))}</p>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-top:0.85rem">
               ${film.mediaUrl ? `<button type="button" class="watch-anime-btn" id="modalWatchAnimeBtn">${ICONS.play}<span>Watch Anime</span></button>` : ''}
               ${film.wikipediaUrl ? `<button type="button" class="wiki-popup-btn" id="modalWikiBtn">Wikipedia ↗</button>` : ''}
@@ -3965,13 +4792,15 @@
         <div style="display:flex;flex-direction:column;gap:1.75rem">
           <div>
             <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.1)">Summary</h3>
-            <p style="font-size:0.92rem;line-height:1.7;color:var(--text-secondary)">${film.summary}</p>
-            ${film.fullPlot ? `<p style="font-size:0.92rem;line-height:1.7;color:var(--text-secondary);margin-top:0.6rem">${film.fullPlot}</p>` : ''}
+            <div class="anime-summary-card">
+              <p style="font-size:0.94rem;line-height:1.75;color:rgba(241,245,249,0.92)">${highlightRichText(film.summary, film.summaryHighlights)}</p>
+              ${film.fullPlot ? `<p style="font-size:0.91rem;line-height:1.75;color:rgba(226,232,240,0.88);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.09)">${highlightRichText(film.fullPlot, film.summaryHighlights)}</p>` : ''}
+            </div>
           </div>
 
           <div>
             <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.1)">Core Moral</h3>
-            <div style="padding:1rem 1.2rem;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-size:0.92rem;line-height:1.65;color:#fff">${film.moral}</div>
+            <div class="anime-moral-card">${highlightRichText(film.moral, film.moralHighlights)}</div>
           </div>
 
           <div>
@@ -3979,31 +4808,40 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:1rem">
               <div>
                 <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:0.55rem">Character Motivations</div>
-                ${ca.characterMotivations.map(m => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#fff">${m.topic}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${m.explanation}</div></div>`).join('')}
+                ${ca.characterMotivations.map(m => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#fff">${escapeHtml(m.topic)}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${escapeHtml(m.explanation)}</div></div>`).join('')}
               </div>
               <div>
                 <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:0.55rem">Narrative Events</div>
-                ${ca.narrativeEvents.map(n => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#fff">${n.event}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${n.explanation}</div></div>`).join('')}
+                ${ca.narrativeEvents.map(n => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#fff">${escapeHtml(n.event)}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${escapeHtml(n.explanation)}</div></div>`).join('')}
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.86rem;line-height:1.65;color:var(--text-secondary)">
-              <div style="padding:0.85rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)"><strong style="color:#fff">Writer's Message:</strong> ${ca.writersMessage}</div>
-              <div style="padding:0.85rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)"><strong style="color:#fff">Real-Life Relation:</strong> ${ca.realLifeRelation}</div>
-              <div style="padding:0.85rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)"><strong style="color:#fff">Importance to Us:</strong> ${ca.importanceToUs}</div>
+              <div style="padding:0.85rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)"><strong style="color:#fda4af">Writer's Message:</strong> ${escapeHtml(ca.writersMessage)}</div>
+              <div style="padding:0.85rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)"><strong style="color:#7dd3fc">Real-Life Relation:</strong> ${escapeHtml(ca.realLifeRelation)}</div>
+              <div style="padding:0.85rem 1.05rem;border-radius:12px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)"><strong style="color:#a7f3d0">Importance to Us:</strong> ${escapeHtml(ca.importanceToUs)}</div>
             </div>
           </div>
 
           <div>
-            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.1)">Characters</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:space-between;gap:0.5rem">
+              <span>Characters</span>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:500;color:var(--text-muted)">Click any character for full profile</span>
+            </h3>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
-              ${film.characters.map(c => `
-                <div style="display:flex;gap:0.9rem;align-items:flex-start;padding:1rem;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08)">
-                  <img src="${c.imageUrl || ''}" alt="${c.name}" referrerpolicy="no-referrer" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0" onerror="this.style.display='none'" />
-                  <div>
-                    <div style="font-size:0.92rem;font-weight:600;color:#fff">${c.name}</div>
-                    <div style="font-size:0.74rem;font-weight:600;color:var(--text-muted);margin-bottom:0.35rem">${c.role}</div>
-                    <div style="font-size:0.82rem;line-height:1.55;color:var(--text-secondary)">${c.description}</div>
+              ${film.characters.map((c, idx) => `
+                <div class="char-preview-card" data-char-index="${idx}" tabindex="0" role="button" aria-label="View full profile for ${escapeHtml(c.name)}">
+                  <div style="display:flex;gap:0.9rem;align-items:flex-start">
+                    <img src="${c.imageUrl || ''}" alt="${escapeHtml(c.name)}" referrerpolicy="no-referrer" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.25);flex-shrink:0" onerror="this.style.display='none'" />
+                    <div style="min-width:0">
+                      <div style="font-size:0.96rem;font-weight:700;color:#fff">${escapeHtml(c.name)}</div>
+                      <div style="font-size:0.74rem;font-weight:600;color:#fda4af;margin-bottom:0.4rem">${escapeHtml(c.role)}</div>
+                      <div style="font-size:0.83rem;line-height:1.6;color:var(--text-secondary)">${highlightRichText(c.description, c.highlights)}</div>
+                    </div>
                   </div>
+                  <button type="button" class="char-details-cta" data-char-index="${idx}">
+                    <span>Click for details, roles &amp; real-life lessons</span>
+                    <span>↗</span>
+                  </button>
                 </div>
               `).join('')}
             </div>
@@ -4011,16 +4849,159 @@
         </div>
       `;
       animeModalBackdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      syncModalBodyOverflow();
       document.getElementById('modalWatchAnimeBtn')?.addEventListener('click', () => openWatchAnimeModal(film.id));
       document.getElementById('modalWikiBtn')?.addEventListener('click', () => openWikiModal(film));
+      animeModalBody.querySelectorAll('.char-preview-card').forEach(card => {
+        const openChar = () => openCharacterModal(film.id, Number(card.dataset.charIndex));
+        card.addEventListener('click', openChar);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openChar();
+          }
+        });
+      });
     }
+
+    function openCharacterModal(filmId, charIndex) {
+      const film = animeData.find(a => a.id === filmId);
+      const c = film && film.characters && film.characters[charIndex];
+      if (!film || !c) return;
+
+      const toneColors = {
+        rose: '#fda4af',
+        cyan: '#7dd3fc',
+        amber: '#fde68a',
+        indigo: '#c7d2fe',
+        emerald: '#6ee7b7',
+        violet: '#e9d5ff'
+      };
+
+      characterModalKicker.textContent = `${film.title} · Character Dossier`;
+      characterModalTitle.textContent = c.name;
+
+      characterModalBody.innerHTML = `
+        <div class="char-hero-banner">
+          <img src="${c.imageUrl || ''}" alt="${escapeHtml(c.name)}" class="char-portrait-lg" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+          <div style="flex:1;min-width:210px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.45rem">
+              <span class="char-role-badge">${escapeHtml(c.role)}</span>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">From ${escapeHtml(film.title)}</span>
+            </div>
+            <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.03em;color:#fff;margin-bottom:0.35rem">${escapeHtml(c.name)}</h2>
+            ${Array.isArray(c.personalityTraits) && c.personalityTraits.length ? `
+              <div class="char-traits-row">
+                ${c.personalityTraits.map(t => `<span class="char-trait-chip">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          ${c.signatureQuote ? `<blockquote class="char-quote-box">&ldquo;${escapeHtml(c.signatureQuote)}&rdquo;</blockquote>` : ''}
+
+          <div>
+            <h4 class="char-section-heading"><span>Character Summary &amp; Full Profile</span></h4>
+            <div class="anime-summary-card">
+              <p style="font-size:0.93rem;line-height:1.75;color:rgba(241,245,249,0.92)">${highlightRichText(c.description, c.highlights)}</p>
+              ${c.fullProfile ? `<p style="font-size:0.91rem;line-height:1.75;color:rgba(226,232,240,0.88);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.09)">${highlightRichText(c.fullProfile, c.profileHighlights || c.highlights)}</p>` : ''}
+            </div>
+          </div>
+
+          ${Array.isArray(c.roles) && c.roles.length ? `
+            <div>
+              <h4 class="char-section-heading"><span>All Roles &amp; Story Functions</span></h4>
+              <div class="char-roles-grid">
+                ${c.roles.map(r => `
+                  <div class="char-role-card">
+                    <span class="char-role-scope" style="color:${toneColors[r.tone] || '#fda4af'}">${escapeHtml(r.scope)}</span>
+                    <div style="font-family:var(--font-display);font-size:0.98rem;font-weight:700;color:#fff">${escapeHtml(r.title)}</div>
+                    <p style="font-size:0.83rem;line-height:1.58;color:var(--text-secondary)">${highlightRichText(r.detail, c.highlights)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem">
+            <div style="padding:1rem 1.1rem;border-radius:14px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2)">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:#7dd3fc;margin-bottom:0.4rem">Core Strengths</div>
+              <p style="font-size:0.86rem;line-height:1.62;color:var(--text-secondary)">${escapeHtml(c.strengths || '')}</p>
+            </div>
+            <div style="padding:1rem 1.1rem;border-radius:14px;background:rgba(251,113,133,0.06);border:1px solid rgba(251,113,133,0.2)">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:#fda4af;margin-bottom:0.4rem">Inner Struggle &amp; Growth</div>
+              <p style="font-size:0.86rem;line-height:1.62;color:var(--text-secondary)">${escapeHtml(c.innerConflict || '')}</p>
+            </div>
+          </div>
+
+          ${Array.isArray(c.definingMoments) && c.definingMoments.length ? `
+            <div>
+              <h4 class="char-section-heading"><span>Key Defining Moments</span></h4>
+              <div class="char-moments-list">
+                ${c.definingMoments.map((m, i) => `
+                  <div class="char-moment-item">
+                    <span class="char-moment-num">0${i + 1}</span>
+                    <p style="font-size:0.87rem;line-height:1.62;color:var(--text-secondary)">${highlightRichText(m, c.profileHighlights || c.highlights)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${Array.isArray(c.realLifeLessons) && c.realLifeLessons.length ? `
+            <div>
+              <h4 class="char-section-heading"><span>Real-Life Lessons &amp; Takeaways</span></h4>
+              <div class="char-lessons-list">
+                ${c.realLifeLessons.map(l => `
+                  <div class="char-lesson-card">
+                    <div style="font-family:var(--font-display);font-size:0.96rem;font-weight:700;color:${toneColors[l.tone] || '#a7f3d0'}">${escapeHtml(l.title)}</div>
+                    <p style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${highlightRichText(l.detail, c.highlights)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${c.closingTakeaway ? `
+            <div class="anime-moral-card">
+              <strong style="color:#fde68a">Heart of ${escapeHtml(c.name)}&rsquo;s Journey:</strong> ${highlightRichText(c.closingTakeaway, [
+                { phrase: 'choosing to keep living warmly', tone: 'emerald' },
+                { phrase: 'accept help when you cannot stand alone', tone: 'cyan' },
+                { phrase: 'letting someone matter', tone: 'rose' },
+                { phrase: 'sleepwalking', tone: 'amber' },
+                { phrase: 'walk well in the sun', tone: 'emerald' },
+                { phrase: 'gentler horizon', tone: 'cyan' },
+                { phrase: 'looking people in the eye with honesty', tone: 'amber' },
+                { phrase: 'your voice and life matter deeply', tone: 'rose' },
+                { phrase: 'written directly onto the heart', tone: 'rose' },
+                { phrase: 'fate written in the stars', tone: 'violet' },
+                { phrase: 'choosing someone wholeheartedly', tone: 'rose' },
+                { phrase: 'worthy of sunshine yourself', tone: 'amber' }
+              ])}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      characterModalBackdrop.classList.add('open');
+      characterModalBackdrop.querySelector('.modal-card').scrollTop = 0;
+      syncModalBodyOverflow();
+    }
+
+    function closeCharacterModal() {
+      characterModalBackdrop.classList.remove('open');
+      syncModalBodyOverflow();
+    }
+    characterModalClose?.addEventListener('click', closeCharacterModal);
+    characterModalBackBtn?.addEventListener('click', closeCharacterModal);
+    characterModalBackdrop?.addEventListener('click', e => {
+      if (e.target === characterModalBackdrop) closeCharacterModal();
+    });
 
     function closeAnimeModal() {
       animeModalBackdrop.classList.remove('open');
-      if (!watchModalBackdrop.classList.contains('open') && !wikiModalBackdrop.classList.contains('open')) {
-        document.body.style.overflow = '';
-      }
+      syncModalBodyOverflow();
     }
     animeModalClose.addEventListener('click', closeAnimeModal);
     animeModalBackdrop.addEventListener('click', e => { if (e.target === animeModalBackdrop) closeAnimeModal(); });
@@ -4064,13 +5045,13 @@
       }
 
       watchModalBackdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      syncModalBodyOverflow();
     }
 
     function closeWatchModal() {
       watchModalBackdrop.classList.remove('open');
       watchPlayerStage.innerHTML = '';
-      document.body.style.overflow = animeModalBackdrop.classList.contains('open') ? 'hidden' : '';
+      syncModalBodyOverflow();
     }
     watchModalClose.addEventListener('click', closeWatchModal);
     watchModalBackdrop.addEventListener('click', e => { if (e.target === watchModalBackdrop) closeWatchModal(); });
@@ -4085,13 +5066,13 @@
       iframe.referrerPolicy = 'no-referrer';
       wikiFrameStage.appendChild(iframe);
       wikiModalBackdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      syncModalBodyOverflow();
     }
 
     function closeWikiModal() {
       wikiModalBackdrop.classList.remove('open');
       wikiFrameStage.innerHTML = '';
-      document.body.style.overflow = animeModalBackdrop.classList.contains('open') ? 'hidden' : '';
+      syncModalBodyOverflow();
     }
     wikiModalClose.addEventListener('click', closeWikiModal);
     wikiModalBackdrop.addEventListener('click', e => { if (e.target === wikiModalBackdrop) closeWikiModal(); });
@@ -5775,7 +6756,9 @@
 
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        if (watchModalBackdrop.classList.contains('open')) {
+        if (characterModalBackdrop.classList.contains('open')) {
+          closeCharacterModal();
+        } else if (watchModalBackdrop.classList.contains('open')) {
           closeWatchModal();
         } else if (wikiModalBackdrop.classList.contains('open')) {
           closeWikiModal();
