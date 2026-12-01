@@ -5631,6 +5631,8 @@
         </div>
       `;
       animeModalBackdrop.classList.add('open');
+      const animeModalCard = animeModalBackdrop.querySelector('.modal-card');
+      if (animeModalCard) animeModalCard.scrollTop = 0;
       syncModalBodyOverflow();
       document.getElementById('modalWatchAnimeBtn')?.addEventListener('click', () => openWatchAnimeModal(film.id));
       document.getElementById('modalWikiBtn')?.addEventListener('click', () => openWikiModal(film));
@@ -5782,6 +5784,8 @@
     });
 
     function closeAnimeModal() {
+      const animeModalCard = animeModalBackdrop.querySelector('.modal-card');
+      if (animeModalCard) animeModalCard.scrollTop = 0;
       animeModalBackdrop.classList.remove('open');
       syncModalBodyOverflow();
     }
