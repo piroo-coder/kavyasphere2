@@ -1670,9 +1670,73 @@
       gap: 0.55rem;
     }
 
-    .dossier-subbox.demon-slayer {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(15, 23, 42, 0.55));
-      border-color: rgba(251, 113, 133, 0.25);
+    .dossier-subbox.demon-slayer,
+    .dossier-subbox.aim-love {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(15, 23, 42, 0.72));
+      border-color: rgba(251, 113, 133, 0.32);
+    }
+
+    .dossier-subbox.aim-love {
+      min-height: 155px;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(19, 13, 28, 0.72));
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .subbox-bg-video-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .subbox-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      opacity: 0.62;
+      filter: saturate(1.15);
+    }
+
+    .dossier-subbox.aim-love .subbox-bg-video {
+      object-position: center center;
+      opacity: 0.68;
+    }
+
+    .subbox-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(12, 8, 16, 0.78) 0%,
+        rgba(24, 10, 20, 0.48) 52%,
+        rgba(10, 12, 22, 0.82) 100%
+      );
+    }
+
+    .dossier-subbox.aim-love .subbox-bg-scrim {
+      background: linear-gradient(
+        135deg,
+        rgba(14, 8, 18, 0.72) 0%,
+        rgba(36, 12, 26, 0.42) 52%,
+        rgba(12, 10, 22, 0.78) 100%
+      );
+    }
+
+    .dossier-subbox.demon-slayer .subbox-label,
+    .dossier-subbox.demon-slayer .subbox-title,
+    .dossier-subbox.demon-slayer .subbox-copy,
+    .dossier-subbox.aim-love .subbox-label,
+    .dossier-subbox.aim-love .subbox-title,
+    .dossier-subbox.aim-love .subbox-copy {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
     }
 
     .subbox-label {
@@ -2664,6 +2728,19 @@
             <div class="dossier-lower-body">
               <div class="dossier-highlight-grid">
                 <div class="dossier-subbox demon-slayer">
+                  <div class="subbox-bg-video-layer" aria-hidden="true">
+                    <video
+                      class="subbox-bg-video"
+                      id="demonSlayerBgVideo"
+                      src="https://motionbgs.com/media/10326/muzan-kibutsuji-blood-veil.960x540.mp4"
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      preload="auto"
+                    ></video>
+                    <div class="subbox-bg-scrim"></div>
+                  </div>
                   <div class="subbox-label">Favourite Anime</div>
                   <div class="subbox-title">Demon Slayer</div>
                   <p class="subbox-copy">
@@ -2671,7 +2748,20 @@
                   </p>
                 </div>
 
-                <div class="dossier-subbox">
+                <div class="dossier-subbox aim-love">
+                  <div class="subbox-bg-video-layer" aria-hidden="true">
+                    <video
+                      class="subbox-bg-video"
+                      id="aimLoveBgVideo"
+                      src="https://motionbgs.com/media/4442/heart-love.960x540.mp4"
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      preload="auto"
+                    ></video>
+                    <div class="subbox-bg-scrim"></div>
+                  </div>
                   <div class="subbox-label">Aim</div>
                   <div class="subbox-title" style="font-size:1.18rem;line-height:1.45">
                     wanna be a good person and spread love <span style="color:#fb7185">&lt;3</span>
@@ -3513,21 +3603,22 @@
     ];
 
     const shortsData = [
-      { id: 'sh1', title: 'Multiverse Explorer 01', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/_wHs0P8Pk04' },
-      { id: 'sh2', title: 'Multiverse Explorer 02', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/0Ra8W_ppRhA' },
-      { id: 'sh3', title: 'Multiverse Explorer 03', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/UoeLg6pzgEw' },
-      { id: 'sh4', title: 'Multiverse Explorer 04', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/EdhaSFvY42s' },
-      { id: 'sh5', title: 'Multiverse Explorer 05', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/DDswrlId7_I' },
-      { id: 'sh6', title: 'Multiverse Explorer 06', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/XbXRxPulY5o' },
-      { id: 'sh7', title: 'Multiverse Explorer 07', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/PlpSDr_5Roc' },
-      { id: 'sh8', title: 'Multiverse Explorer 08', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/CdyaALQHMj8' },
-      { id: 'sh9', title: 'Multiverse Explorer 09', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/WZiw_ICBf7c' },
-      { id: 'sh10', title: 'Multiverse Explorer 10', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/5F3aj-m-OVQ' },
-      { id: 'sh11', title: 'Multiverse Explorer 11', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/bPyKxKlmYpk' },
-      { id: 'sh12', title: 'Multiverse Explorer 12', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/lbvv1sVBHJw' },
-      { id: 'sh13', title: 'Multiverse Explorer 13', creator: 'RojXO Creator', mediaUrl: 'https://www.youtube.com/shorts/9d1N4c5tHxQ' },
+      { id: 'sh1', title: 'Multiverse Explorer 01', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/_wHs0P8Pk04' },
+      { id: 'sh2', title: 'Multiverse Explorer 02', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/0Ra8W_ppRhA' },
+      { id: 'sh3', title: 'Multiverse Explorer 03', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/UoeLg6pzgEw' },
+      { id: 'sh4', title: 'Multiverse Explorer 04', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/EdhaSFvY42s' },
+      { id: 'sh5', title: 'Multiverse Explorer 05', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/DDswrlId7_I' },
+      { id: 'sh6', title: 'Multiverse Explorer 06', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/XbXRxPulY5o' },
+      { id: 'sh7', title: 'Multiverse Explorer 07', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/PlpSDr_5Roc' },
+      { id: 'sh8', title: 'Multiverse Explorer 08', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/CdyaALQHMj8' },
+      { id: 'sh9', title: 'Multiverse Explorer 09', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/WZiw_ICBf7c' },
+      { id: 'sh10', title: 'Multiverse Explorer 10', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/5F3aj-m-OVQ' },
+      { id: 'sh11', title: 'Multiverse Explorer 11', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/bPyKxKlmYpk' },
+      { id: 'sh12', title: 'Multiverse Explorer 12', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/lbvv1sVBHJw' },
+      { id: 'sh13', title: 'Multiverse Explorer 13', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/9d1N4c5tHxQ' },
       { id: 'sh14', title: 'I Want to Eat Your Pancreas Special', creator: 'Anime Archive', mediaUrl: 'https://www.youtube.com/shorts/CyjfAZxLdt8' },
-      { id: 'sh15', title: 'Garden of Words Moments', creator: 'Anime Archive', mediaUrl: 'https://www.youtube.com/shorts/nm0kCdfOT8Y' }
+      { id: 'sh15', title: 'Garden of Words Moments', creator: 'Anime Archive', mediaUrl: 'https://www.youtube.com/shorts/nm0kCdfOT8Y' },
+      { id: 'sh16', title: 'Multiverse Explorer 14', creator: 'KavyaSphere', mediaUrl: 'https://www.youtube.com/shorts/wXpvE2QLgio' }
     ].map(item => ({ ...item, thumbnailUrl: ytThumb(item.mediaUrl) }));
 
     // ==================== YOUTUBE API LOADER (Preloaded + Sync Ready Check) ====================
@@ -5409,11 +5500,13 @@
       }
 
       if (page === 'about') {
-        const dossierVid = document.getElementById('dossierBgVideo');
-        if (dossierVid) {
-          dossierVid.muted = true;
-          dossierVid.play?.().catch(() => {});
-        }
+        ['dossierBgVideo', 'demonSlayerBgVideo', 'aimLoveBgVideo'].forEach(vidId => {
+          const vidEl = document.getElementById(vidId);
+          if (vidEl) {
+            vidEl.muted = true;
+            vidEl.play?.().catch(() => {});
+          }
+        });
       }
 
       if (page !== 'songs' && activeSongId) {
