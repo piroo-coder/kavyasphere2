@@ -61,6 +61,20 @@
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    img, video {
+      -webkit-user-drag: none;
+      user-drag: none;
     }
 
     ::selection {
@@ -1535,6 +1549,8 @@
     }
 
     .dossier-main-panel {
+      position: relative;
+      overflow: hidden;
       border-radius: 26px;
       padding: 2.25rem 2.5rem;
       display: flex;
@@ -1543,7 +1559,36 @@
       gap: 2rem;
     }
 
+    .dossier-bg-video-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .dossier-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.55;
+      filter: saturate(1.12);
+    }
+
+    .dossier-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(8, 11, 20, 0.72), rgba(8, 11, 20, 0.52) 50%, rgba(12, 14, 24, 0.76));
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+    }
+
     .dossier-header-row {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
@@ -1572,14 +1617,18 @@
     }
 
     .dossier-quote {
+      position: relative;
+      z-index: 1;
       font-size: 1.25rem;
       line-height: 1.65;
-      color: rgba(245, 247, 251, 0.88);
+      color: rgba(245, 247, 251, 0.92);
       font-weight: 400;
       max-width: 44ch;
     }
 
     .dossier-highlight-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 1rem;
@@ -2523,6 +2572,19 @@
 
           <!-- Right: Structured Manifesto, Favourite Anime (Demon Slayer) & Aim -->
           <div class="dossier-main-panel glass-box">
+            <div class="dossier-bg-video-layer" aria-hidden="true">
+              <video
+                class="dossier-bg-video"
+                id="dossierBgVideo"
+                src="https://motionbgs.com/media/10537/winter-loneliness.960x540.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="dossier-bg-scrim"></div>
+            </div>
             <div class="dossier-header-row">
               <div>
                 <p class="kicker" style="margin-bottom:0.45rem">Personal Studio &amp; Manifesto</p>
@@ -5283,6 +5345,14 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      if (page === 'about') {
+        const dossierVid = document.getElementById('dossierBgVideo');
+        if (dossierVid) {
+          dossierVid.muted = true;
+          dossierVid.play?.().catch(() => {});
+        }
+      }
+
       if (page !== 'songs' && activeSongId) {
         destroySongPlayer();
         activeSongId = null;
@@ -5571,6 +5641,53 @@
         if (slide) toggleActiveShortPlayback(slide);
       }
     });
+
+    // ==================== SITE PROTECTION (DISABLE RIGHT-CLICK & INSPECT SHORTCUTS) ====================
+    (function initSiteProtection() {
+      const isEditableTarget = target => {
+        const tag = target && target.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      };
+
+      document.addEventListener('contextmenu', e => {
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
+
+      document.addEventListener('dragstart', e => {
+        e.preventDefault();
+      }, true);
+
+      document.addEventListener('selectstart', e => {
+        if (!isEditableTarget(e.target)) e.preventDefault();
+      }, true);
+
+      document.addEventListener('copy', e => {
+        if (!isEditableTarget(e.target)) e.preventDefault();
+      }, true);
+
+      document.addEventListener('cut', e => {
+        if (!isEditableTarget(e.target)) e.preventDefault();
+      }, true);
+
+      window.addEventListener('keydown', e => {
+        const key = (e.key || '').toUpperCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const blockInspect =
+          e.key === 'F12' ||
+          e.keyCode === 123 ||
+          (mod && e.shiftKey && ['I', 'J', 'C', 'K', 'S'].includes(key)) ||
+          (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) ||
+          (mod && ['U', 'S'].includes(key));
+
+        if (blockInspect) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation?.();
+          showToast('Inspect and right-click are disabled');
+        }
+      }, true);
+    })();
 
     // ==================== INIT ====================
     loadYouTubeAPI();
