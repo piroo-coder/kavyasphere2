@@ -513,6 +513,8 @@
     }
 
     .toolbar-row {
+      position: relative;
+      z-index: 25;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -584,11 +586,12 @@
 
     .search-wrap {
       position: relative;
-      width: 240px;
+      width: 272px;
       min-width: 0;
+      z-index: 40;
     }
 
-    .search-wrap svg {
+    .search-wrap .search-icon {
       position: absolute;
       left: 0.85rem;
       top: 50%;
@@ -597,12 +600,17 @@
       height: 15px;
       color: var(--text-muted);
       pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    .search-wrap:focus-within .search-icon {
+      color: #fda4af;
     }
 
     .search-field {
       width: 100%;
       height: 40px;
-      padding: 0 0.85rem 0 2.35rem;
+      padding: 0 2.25rem 0 2.35rem;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(18px);
@@ -612,14 +620,268 @@
       color: #fff;
       font-size: 0.84rem;
       outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
     }
 
     .search-field::placeholder { color: rgba(210, 220, 240, 0.48); }
 
     .search-field:focus {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(251, 113, 133, 0.48);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 0 3px rgba(251, 113, 133, 0.12);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.52rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, transform 0.15s;
+    }
+
+    .search-clear-btn.show { display: inline-flex; }
+    .search-clear-btn:hover {
+      background: rgba(251, 113, 133, 0.26);
+      border-color: rgba(251, 113, 133, 0.48);
+      color: #fff;
+    }
+
+    /* ---------- GLASSY SEARCH SUGGESTIONS DROPDOWN ---------- */
+    .search-suggestions {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(430px, calc(100vw - 2rem));
+      border-radius: 20px;
+      background: rgba(11, 15, 28, 0.84);
+      background-image: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.14),
+        rgba(255, 255, 255, 0.035) 48%,
+        rgba(129, 140, 248, 0.08)
+      );
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 30px 70px -16px rgba(0, 0, 0, 0.92),
+        0 0 42px -12px rgba(129, 140, 248, 0.28);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.985);
+      transform-origin: top right;
+      transition:
+        opacity 0.2s var(--ease-out),
+        transform 0.22s var(--ease-out),
+        visibility 0.2s;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .search-suggestions.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .search-sug-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .search-sug-hint {
+      color: rgba(210, 220, 242, 0.45);
+      font-size: 0.62rem;
+    }
+
+    .search-sug-list {
+      max-height: min(390px, 58vh);
+      overflow-y: auto;
+      padding: 0.42rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+    }
+
+    .search-sug-item {
+      position: relative;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 13px;
+      padding: 0.56rem 0.72rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      color: #fff;
+      transition:
+        background 0.16s var(--ease-out),
+        border-color 0.16s var(--ease-out),
+        transform 0.16s var(--ease-out),
+        box-shadow 0.16s var(--ease-out);
+    }
+
+    .search-sug-item:hover,
+    .search-sug-item.active {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.16), rgba(129, 140, 248, 0.14));
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transform: translateX(2px);
+    }
+
+    .search-sug-thumb {
+      width: 44px;
+      height: 36px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-sug-thumb.is-char {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+    }
+
+    .search-sug-thumb.is-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(145deg, rgba(129, 140, 248, 0.22), rgba(56, 189, 248, 0.12));
+      border-color: rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+    }
+
+    .search-sug-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .search-sug-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+    }
+
+    .search-sug-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: rgba(248, 250, 252, 0.95);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .search-sug-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-sug-right {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-shrink: 0;
+    }
+
+    .search-sug-badge {
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(226, 232, 240, 0.85);
+    }
+
+    .search-sug-badge.film {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(251, 113, 133, 0.38);
+      color: #fecdd3;
+    }
+
+    .search-sug-badge.character {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.36);
+      color: #bae6fd;
+    }
+
+    .search-sug-badge.director {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: rgba(129, 140, 248, 0.38);
+      color: #c7d2fe;
+    }
+
+    .search-sug-badge.theme {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.34);
+      color: #a7f3d0;
+    }
+
+    .search-hl {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.34), rgba(251, 191, 36, 0.24));
+      color: #fff;
+      border-radius: 4px;
+      padding: 0 1.5px;
+      font-weight: 700;
+      border-bottom: 1.5px solid rgba(253, 230, 138, 0.88);
+      text-shadow: 0 0 12px rgba(251, 113, 133, 0.45);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .search-sug-empty {
+      padding: 1.35rem 1rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .anime-grid {
@@ -2714,6 +2976,8 @@
       .controls-right { flex-direction: column; align-items: stretch; gap: 0.65rem; }
       .filter-segmented { width: 100%; }
       .search-wrap { width: 100%; }
+      .search-suggestions { left: 0; right: 0; width: 100%; transform-origin: top center; }
+      .search-sug-hint { display: none; }
       .dossier-main-panel { padding: 0; border-radius: 22px; }
       .dossier-hero-stage { padding: 0.9rem 1rem; gap: 0.45rem; }
       .dossier-header-row {
@@ -2838,12 +3102,29 @@
           <h2 class="section-heading">Film Archive</h2>
           <div class="controls-right">
             <div class="filter-segmented" id="genreFilterBar" role="tablist" aria-label="Filter by genre"></div>
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="search-wrap" id="searchWrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" class="search-field" id="animeSearch" placeholder="Search titles or directors..." />
+              <input
+                type="text"
+                class="search-field"
+                id="animeSearch"
+                placeholder="Search titles, directors, characters..."
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="searchSuggestions"
+              />
+              <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+              <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions"></div>
             </div>
           </div>
         </div>
@@ -4503,7 +4784,10 @@
     const spotlightBanner = document.getElementById('spotlightBanner');
     const animeGrid = document.getElementById('animeGrid');
     const genreFilterBar = document.getElementById('genreFilterBar');
+    const searchWrap = document.getElementById('searchWrap');
     const animeSearch = document.getElementById('animeSearch');
+    const searchClearBtn = document.getElementById('searchClearBtn');
+    const searchSuggestions = document.getElementById('searchSuggestions');
     const animeModalBackdrop = document.getElementById('animeModalBackdrop');
     const animeModalBody = document.getElementById('animeModalBody');
     const animeModalClose = document.getElementById('animeModalClose');
@@ -4704,20 +4988,517 @@
       renderAnimeGrid();
     });
 
+    function normalizeSearchFold(str) {
+      const chars = [];
+      const origIndexes = [];
+      const src = String(str || '');
+      for (let i = 0; i < src.length; i++) {
+        const folded = src[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        for (let k = 0; k < folded.length; k++) {
+          chars.push(folded[k]);
+          origIndexes.push(i);
+        }
+      }
+      return { norm: chars.join(''), origIndexes };
+    }
+
+    function computeClosestMatch(text, rawQuery) {
+      const source = String(text || '');
+      const { norm: textNorm, origIndexes } = normalizeSearchFold(source);
+      const { norm: qRaw } = normalizeSearchFold(String(rawQuery || '').trim());
+      if (!qRaw || !textNorm) return null;
+
+      const mapIndices = (normIdxList) => {
+        const set = new Set();
+        normIdxList.forEach(idx => {
+          if (origIndexes[idx] !== undefined) set.add(origIndexes[idx]);
+        });
+        return Array.from(set).sort((a, b) => a - b);
+      };
+
+      const isWordBoundary = (idx) => idx === 0 || /[\s\-·/:,'"&()]/.test(textNorm[idx - 1]);
+
+      // 1. Exact match
+      if (textNorm === qRaw) {
+        return {
+          score: 10000 - textNorm.length,
+          indices: mapIndices(Array.from({ length: textNorm.length }, (_, i) => i))
+        };
+      }
+
+      // 2. Direct prefix match
+      if (textNorm.startsWith(qRaw)) {
+        return {
+          score: 8800 - textNorm.length * 2,
+          indices: mapIndices(Array.from({ length: qRaw.length }, (_, i) => i))
+        };
+      }
+
+      // 3. Contiguous substring match (word-start prioritized)
+      let subIdx = textNorm.indexOf(qRaw);
+      if (subIdx !== -1) {
+        let bestSub = subIdx;
+        let scan = subIdx;
+        while (scan !== -1) {
+          if (isWordBoundary(scan)) {
+            bestSub = scan;
+            break;
+          }
+          scan = textNorm.indexOf(qRaw, scan + 1);
+        }
+        const atBoundary = isWordBoundary(bestSub);
+        const indices = Array.from({ length: qRaw.length }, (_, k) => bestSub + k);
+        return {
+          score: (atBoundary ? 7600 : 6200) - bestSub * 14 - textNorm.length,
+          indices: mapIndices(indices)
+        };
+      }
+
+      // 4. Compacted ordered subsequence (tightest cluster of matching letters in order)
+      const qCompact = qRaw.replace(/\s+/g, '');
+      if (qCompact.length >= 1) {
+        const starts = [];
+        for (let i = 0; i < textNorm.length; i++) {
+          if (textNorm[i] === qCompact[0]) starts.push(i);
+        }
+
+        let bestSeqScore = -Infinity;
+        let bestSeqIndices = null;
+
+        for (const startPos of starts) {
+          const picked = [startPos];
+          let cursor = startPos + 1;
+          let ok = true;
+          for (let qi = 1; qi < qCompact.length; qi++) {
+            const ch = qCompact[qi];
+            let found = -1;
+            // Prefer immediate or word-boundary next character when searching closely
+            let firstFound = -1;
+            for (let ti = cursor; ti < textNorm.length; ti++) {
+              if (textNorm[ti] === ch) {
+                if (firstFound === -1) firstFound = ti;
+                if (ti === cursor || isWordBoundary(ti)) {
+                  found = ti;
+                  break;
+                }
+              }
+            }
+            if (found === -1) found = firstFound;
+            if (found === -1) { ok = false; break; }
+            picked.push(found);
+            cursor = found + 1;
+          }
+          if (!ok) continue;
+
+          let score = 4600;
+          const span = picked[picked.length - 1] - picked[0] + 1;
+          score -= (span - qCompact.length) * 32;
+          score -= picked[0] * 12;
+          for (let k = 0; k < picked.length; k++) {
+            if (isWordBoundary(picked[k])) score += 210;
+            if (k > 0 && picked[k] === picked[k - 1] + 1) score += 280;
+          }
+          if (score > bestSeqScore) {
+            bestSeqScore = score;
+            bestSeqIndices = picked;
+          }
+        }
+
+        if (bestSeqIndices) {
+          return {
+            score: Math.max(1800, bestSeqScore - textNorm.length),
+            indices: mapIndices(bestSeqIndices)
+          };
+        }
+      }
+
+      // 5. Close-letter / 1-to-2 typo tolerance across words or full title
+      if (qCompact.length >= 3) {
+        const wordMatches = [];
+        const wordRegex = /[a-z0-9]+/g;
+        let wm;
+        while ((wm = wordRegex.exec(textNorm)) !== null) {
+          wordMatches.push({ word: wm[0], offset: wm.index });
+        }
+        wordMatches.push({ word: textNorm.replace(/\s+/g, ''), offset: 0, isFull: true });
+
+        let bestTypo = null;
+        for (const entry of wordMatches) {
+          const target = entry.word;
+          if (Math.abs(target.length - qCompact.length) > 3 && !target.startsWith(qCompact[0])) continue;
+
+          // LCS / edit alignment for closest letter overlap + edit distance
+          const n = qCompact.length;
+          const m = target.length;
+          const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+          for (let i = 1; i <= n; i++) {
+            for (let j = 1; j <= m; j++) {
+              if (qCompact[i - 1] === target[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;
+              else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+          }
+          const lcs = dp[n][m];
+          const minNeeded = Math.max(2, Math.ceil(qCompact.length * 0.6));
+          if (lcs < minNeeded) continue;
+
+          // Trace matched target indices
+          const matchedTargetPos = [];
+          let i = n, j = m;
+          while (i > 0 && j > 0) {
+            if (qCompact[i - 1] === target[j - 1]) {
+              matchedTargetPos.push(j - 1);
+              i--; j--;
+            } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+              i--;
+            } else {
+              j--;
+            }
+          }
+          matchedTargetPos.reverse();
+
+          // Levenshtein distance against prefix slice of target matching query length
+          const cmpLen = Math.min(m, n + 1);
+          const sliceTarget = entry.isFull ? target : target.slice(0, cmpLen);
+          const editDp = Array.from({ length: n + 1 }, (_, r) =>
+            Array.from({ length: sliceTarget.length + 1 }, (_, c) => (r === 0 ? c : c === 0 ? r : 0))
+          );
+          for (let r = 1; r <= n; r++) {
+            for (let c = 1; c <= sliceTarget.length; c++) {
+              const cost = qCompact[r - 1] === sliceTarget[c - 1] ? 0 : 1;
+              editDp[r][c] = Math.min(
+                editDp[r - 1][c] + 1,
+                editDp[r][c - 1] + 1,
+                editDp[r - 1][c - 1] + cost
+              );
+            }
+          }
+          const dist = editDp[n][sliceTarget.length];
+          const maxAllowedDist = qCompact.length <= 4 ? 1 : 2;
+          if (dist > maxAllowedDist && lcs < qCompact.length - 1) continue;
+
+          const startBonus = target[0] === qCompact[0] ? 320 : 0;
+          const score = 1500 + lcs * 240 - dist * 280 + startBonus - entry.offset * 8;
+          if (!bestTypo || score > bestTypo.score) {
+            let mappedPos = matchedTargetPos;
+            if (entry.isFull) {
+              const compactToOrig = [];
+              for (let p = 0; p < textNorm.length; p++) {
+                if (!/\s/.test(textNorm[p])) compactToOrig.push(p);
+              }
+              mappedPos = matchedTargetPos.map(pos => compactToOrig[pos]).filter(v => v !== undefined);
+            } else {
+              mappedPos = matchedTargetPos.map(pos => entry.offset + pos);
+            }
+            bestTypo = { score, indices: mapIndices(mappedPos) };
+          }
+        }
+        if (bestTypo && bestTypo.indices.length) return bestTypo;
+      }
+
+      return null;
+    }
+
+    function renderHighlightedIndices(text, indices = []) {
+      const source = String(text || '');
+      if (!source) return '';
+      if (!Array.isArray(indices) || !indices.length) return escapeHtml(source);
+      const hitSet = new Set(indices);
+      let out = '';
+      let buffer = '';
+      let bufferIsHit = hitSet.has(0);
+
+      for (let i = 0; i < source.length; i++) {
+        const isHit = hitSet.has(i);
+        if (isHit === bufferIsHit) {
+          buffer += source[i];
+        } else {
+          out += bufferIsHit ? `<mark class="search-hl">${escapeHtml(buffer)}</mark>` : escapeHtml(buffer);
+          buffer = source[i];
+          bufferIsHit = isHit;
+        }
+      }
+      if (buffer) {
+        out += bufferIsHit ? `<mark class="search-hl">${escapeHtml(buffer)}</mark>` : escapeHtml(buffer);
+      }
+      return out;
+    }
+
+    const searchCatalog = (() => {
+      const items = [];
+      const seenDirectors = new Set();
+      const seenThemes = new Set();
+
+      animeData.forEach(film => {
+        items.push({
+          kind: 'film',
+          badge: 'Film',
+          filmId: film.id,
+          label: film.title,
+          subtitle: `${film.creator} · ${film.genre.join(' / ')}`,
+          image: film.image,
+          value: film.title
+        });
+
+        if (Array.isArray(film.characters)) {
+          film.characters.forEach((char, idx) => {
+            items.push({
+              kind: 'character',
+              badge: 'Character',
+              filmId: film.id,
+              charIndex: idx,
+              label: char.name,
+              subtitle: `${film.title} · ${char.role}`,
+              image: char.imageUrl,
+              value: char.name
+            });
+          });
+        }
+
+        if (film.creator && !seenDirectors.has(film.creator)) {
+          seenDirectors.add(film.creator);
+          const directedCount = animeData.filter(f => f.creator === film.creator).length;
+          items.push({
+            kind: 'director',
+            badge: 'Director',
+            label: film.creator,
+            subtitle: `${directedCount} ${directedCount === 1 ? 'film' : 'films'} in archive`,
+            value: film.creator
+          });
+        }
+
+        String(film.theme || '')
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean)
+          .forEach(t => {
+            if (!seenThemes.has(t.toLowerCase())) {
+              seenThemes.add(t.toLowerCase());
+              items.push({
+                kind: 'theme',
+                badge: 'Theme',
+                label: t,
+                subtitle: `Explore films exploring ${t}`,
+                value: t
+              });
+            }
+          });
+      });
+
+      return items;
+    })();
+
+    let activeSuggestionIndex = -1;
+    let currentSuggestions = [];
+
+    function closeSearchSuggestions() {
+      searchSuggestions.classList.remove('open');
+      animeSearch.setAttribute('aria-expanded', 'false');
+      activeSuggestionIndex = -1;
+    }
+
+    function updateActiveSuggestionVisual() {
+      const rows = searchSuggestions.querySelectorAll('.search-sug-item');
+      rows.forEach((row, idx) => {
+        const isActive = idx === activeSuggestionIndex;
+        row.classList.toggle('active', isActive);
+        row.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) row.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function selectSearchSuggestion(item) {
+      if (!item) return;
+      closeSearchSuggestions();
+      if (item.kind === 'film') {
+        animeSearch.value = item.label;
+        currentSearch = item.label.trim().toLowerCase();
+        searchClearBtn.classList.add('show');
+        renderAnimeGrid();
+        openAnimeModal(item.filmId);
+      } else if (item.kind === 'character') {
+        openCharacterModal(item.filmId, item.charIndex);
+      } else {
+        animeSearch.value = item.value;
+        currentSearch = item.value.trim().toLowerCase();
+        searchClearBtn.classList.add('show');
+        renderAnimeGrid();
+      }
+    }
+
+    function renderSearchSuggestions(rawQuery) {
+      const q = String(rawQuery || '').trim();
+      searchClearBtn.classList.toggle('show', q.length > 0);
+      if (!q) {
+        currentSuggestions = [];
+        closeSearchSuggestions();
+        return;
+      }
+
+      const ranked = [];
+      for (const item of searchCatalog) {
+        const labelMatch = computeClosestMatch(item.label, q);
+        const subMatch = computeClosestMatch(item.subtitle, q);
+
+        const labelScore = labelMatch ? labelMatch.score * 1.15 : -Infinity;
+        const subScore = subMatch ? subMatch.score * 0.72 : -Infinity;
+        const kindBoost = item.kind === 'film' ? 180 : item.kind === 'character' ? 110 : item.kind === 'director' ? 75 : 20;
+
+        if (!labelMatch && !subMatch) continue;
+
+        const bestScore = Math.max(labelScore, subScore) + kindBoost;
+        ranked.push({
+          ...item,
+          score: bestScore,
+          labelIndices: labelMatch ? labelMatch.indices : [],
+          subIndices: subMatch ? subMatch.indices : []
+        });
+      }
+
+      ranked.sort((a, b) => b.score - a.score || a.label.length - b.label.length);
+      currentSuggestions = ranked.slice(0, 8);
+      activeSuggestionIndex = currentSuggestions.length ? 0 : -1;
+
+      if (!currentSuggestions.length) {
+        searchSuggestions.innerHTML = `
+          <div class="search-sug-head">
+            <span>Closest Matches</span>
+            <span>0 Found</span>
+          </div>
+          <div class="search-sug-empty">
+            No close matches for &ldquo;<strong style="color:#fff">${escapeHtml(q)}</strong>&rdquo;. Try a film title, director, or character name.
+          </div>
+        `;
+      } else {
+        searchSuggestions.innerHTML = `
+          <div class="search-sug-head">
+            <span>Closest Matches · ${currentSuggestions.length}</span>
+            <span class="search-sug-hint">↑↓ Navigate · ↵ Open</span>
+          </div>
+          <div class="search-sug-list">
+            ${currentSuggestions.map((item, idx) => {
+              const thumbHtml = item.image
+                ? `<div class="search-sug-thumb ${item.kind === 'character' ? 'is-char' : ''}">
+                     <img src="${item.image}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+                   </div>`
+                : `<div class="search-sug-thumb is-icon">
+                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                       ${item.kind === 'director'
+                         ? '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
+                         : '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>'}
+                     </svg>
+                   </div>`;
+              return `
+                <button type="button" class="search-sug-item ${idx === 0 ? 'active' : ''}" data-sug-idx="${idx}" role="option" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                  ${thumbHtml}
+                  <div class="search-sug-text">
+                    <div class="search-sug-title">${renderHighlightedIndices(item.label, item.labelIndices)}</div>
+                    <div class="search-sug-sub">${renderHighlightedIndices(item.subtitle, item.subIndices)}</div>
+                  </div>
+                  <div class="search-sug-right">
+                    <span class="search-sug-badge ${item.kind}">${item.badge}</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        searchSuggestions.querySelectorAll('.search-sug-item').forEach(btn => {
+          btn.addEventListener('mouseenter', () => {
+            activeSuggestionIndex = Number(btn.dataset.sugIdx);
+            updateActiveSuggestionVisual();
+          });
+          btn.addEventListener('mousedown', e => {
+            e.preventDefault();
+          });
+          btn.addEventListener('click', () => {
+            selectSearchSuggestion(currentSuggestions[Number(btn.dataset.sugIdx)]);
+          });
+        });
+      }
+
+      searchSuggestions.classList.add('open');
+      animeSearch.setAttribute('aria-expanded', 'true');
+    }
+
     animeSearch.addEventListener('input', e => {
-      currentSearch = e.target.value.trim().toLowerCase();
+      const val = e.target.value;
+      currentSearch = val.trim().toLowerCase();
       renderAnimeGrid();
+      renderSearchSuggestions(val);
     });
 
+    animeSearch.addEventListener('focus', () => {
+      if (animeSearch.value.trim()) {
+        renderSearchSuggestions(animeSearch.value);
+      }
+    });
+
+    animeSearch.addEventListener('keydown', e => {
+      if (!searchSuggestions.classList.contains('open')) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!currentSuggestions.length) return;
+        activeSuggestionIndex = (activeSuggestionIndex + 1) % currentSuggestions.length;
+        updateActiveSuggestionVisual();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!currentSuggestions.length) return;
+        activeSuggestionIndex = (activeSuggestionIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+        updateActiveSuggestionVisual();
+      } else if (e.key === 'Enter') {
+        if (activeSuggestionIndex >= 0 && currentSuggestions[activeSuggestionIndex]) {
+          e.preventDefault();
+          selectSearchSuggestion(currentSuggestions[activeSuggestionIndex]);
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSearchSuggestions();
+      }
+    });
+
+    searchClearBtn?.addEventListener('click', () => {
+      animeSearch.value = '';
+      currentSearch = '';
+      searchClearBtn.classList.remove('show');
+      closeSearchSuggestions();
+      renderAnimeGrid();
+      animeSearch.focus();
+    });
+
+    document.addEventListener('click', e => {
+      if (searchWrap && !searchWrap.contains(e.target)) {
+        closeSearchSuggestions();
+      }
+    });
+
+    function getFilmSearchScore(film, q) {
+      if (!q) return 0;
+      const fields = [
+        { text: film.title, weight: 1.2 },
+        { text: film.creator, weight: 0.95 },
+        { text: film.theme, weight: 0.85 },
+        { text: film.genre.join(' '), weight: 0.8 },
+        ...(film.characters || []).map(c => ({ text: c.name, weight: 0.9 }))
+      ];
+      let best = -Infinity;
+      for (const f of fields) {
+        const m = computeClosestMatch(f.text, q);
+        if (m) best = Math.max(best, m.score * f.weight);
+      }
+      return best;
+    }
+
     function renderAnimeGrid() {
-      const list = animeData.filter(film => {
-        const matchGenre = currentGenre === 'All' || film.genre.includes(currentGenre);
-        const matchQuery = !currentSearch ||
-          film.title.toLowerCase().includes(currentSearch) ||
-          film.creator.toLowerCase().includes(currentSearch) ||
-          film.theme.toLowerCase().includes(currentSearch);
-        return matchGenre && matchQuery;
-      });
+      const scored = animeData
+        .filter(film => currentGenre === 'All' || film.genre.includes(currentGenre))
+        .map(film => ({ film, score: getFilmSearchScore(film, currentSearch) }))
+        .filter(entry => !currentSearch || entry.score > -Infinity);
+
+      if (currentSearch) {
+        scored.sort((a, b) => b.score - a.score);
+      }
+      const list = scored.map(entry => entry.film);
 
       if (!list.length) {
         animeGrid.innerHTML = `
@@ -4729,6 +5510,8 @@
           currentGenre = 'All';
           currentSearch = '';
           animeSearch.value = '';
+          searchClearBtn.classList.remove('show');
+          closeSearchSuggestions();
           genreFilterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.genre === 'All'));
           renderAnimeGrid();
         });
