@@ -1810,6 +1810,126 @@
       cursor: pointer;
     }
 
+    .modal-backdrop.sub-popup {
+      z-index: 110;
+    }
+
+    .watch-modal-card,
+    .wiki-modal-card {
+      max-width: 980px;
+      padding: 1.25rem 1.35rem 1.35rem;
+    }
+
+    .popup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .popup-head .modal-close-btn {
+      position: static;
+      float: none;
+      flex-shrink: 0;
+    }
+
+    .watch-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .watch-stage iframe,
+    .watch-stage video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #000;
+    }
+
+    .wiki-stage {
+      width: 100%;
+      height: min(74dvh, 680px);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .wiki-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .watch-anime-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.1rem;
+      border-radius: 11px;
+      border: 1px solid rgba(251, 113, 133, 0.52);
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.14));
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-out), background 0.2s, border-color 0.2s;
+    }
+
+    .watch-anime-btn:hover {
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.4), rgba(225, 29, 72, 0.22));
+      border-color: rgba(251, 113, 133, 0.78);
+      transform: translateY(-1px);
+    }
+
+    .wiki-popup-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.56rem 1rem;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .wiki-popup-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .card-watch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(251, 113, 133, 0.14);
+      color: #ffe4e6;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .card-watch-link:hover {
+      background: rgba(251, 113, 133, 0.28);
+      border-color: rgba(251, 113, 133, 0.75);
+      color: #fff;
+    }
+
     .toast-pill {
       position: fixed;
       bottom: 1.75rem;
@@ -2258,6 +2378,41 @@
     </div>
   </div>
 
+  <!-- Watch Anime Same-Page Player Popup -->
+  <div class="modal-backdrop sub-popup" id="watchModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="watchModalTitle">
+    <div class="modal-card watch-modal-card">
+      <div class="popup-head">
+        <div style="min-width:0">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-rose);margin-bottom:0.18rem">Now Playing</div>
+          <h3 id="watchModalTitle" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="watchModalClose" aria-label="Close player">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="watch-stage" id="watchPlayerStage"></div>
+    </div>
+  </div>
+
+  <!-- Wikipedia Same-Tab Popup -->
+  <div class="modal-backdrop sub-popup" id="wikiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="wikiModalTitle">
+    <div class="modal-card wiki-modal-card">
+      <div class="popup-head">
+        <h3 id="wikiModalTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Wikipedia</h3>
+        <button type="button" class="modal-close-btn" id="wikiModalClose" aria-label="Close Wikipedia">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="wiki-stage" id="wikiFrameStage"></div>
+    </div>
+  </div>
+
   <!-- Share Modal -->
   <div class="modal-backdrop" id="shareModalBackdrop" role="dialog" aria-modal="true" aria-label="Share short">
     <div class="modal-card" style="max-width:430px;padding:1.65rem">
@@ -2352,6 +2507,7 @@
         id: 'a1',
         title: 'Suzume',
         image: 'https://wallpapers.com/images/hd/suzume-anime-movie-poster-69doru0ca93nyhwn.jpg',
+        mediaUrl: 'https://www.bilibili.tv/en/video/4788517072279040',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
         producers: 'Koichiro Ito, Genki Kawamura',
@@ -2395,6 +2551,7 @@
         id: 'a2',
         title: 'I Want to Eat Your Pancreas',
         image: 'https://wallpapercave.com/wp/wp5496669.jpg',
+        mediaUrl: 'https://app.videas.fr/embed/media/69469d2b-d21b-4636-94d2-b6613c005089/',
         creator: "Shin'ichirō Ushijima",
         writers: "Shin'ichirō Ushijima",
         producers: 'Keisuke Konishi',
@@ -2438,6 +2595,7 @@
         id: 'a3',
         title: 'The Garden of Words',
         image: 'https://wallpaperaccess.com/full/970464.jpg',
+        mediaUrl: 'https://vimeo.com/855974784?fl=pl&fe=sh',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
         producers: 'Noritaka Kawaguchi',
@@ -2481,6 +2639,7 @@
         id: 'a4',
         title: 'A Silent Voice',
         image: 'https://wallpapercave.com/wp/wp5165277.jpg',
+        mediaUrl: 'https://www.dropbox.com/scl/fi/wo0nqqg27jckoym42v8hc/a-silent-voice.mp4?rlkey=nl6cmtjct02abzjtebje4ouy2&st=z3n2evlg&dl=0',
         creator: 'Naoko Yamada',
         writers: 'Reiko Yoshida',
         producers: 'Kyoto Animation',
@@ -2524,6 +2683,7 @@
         id: 'a5',
         title: 'Your Name',
         image: 'https://4kwallpapers.com/images/walls/thumbs_3t/14943.jpg',
+        mediaUrl: 'https://www.bilibili.tv/en/video/2045110370?bstar_from=bstar-web.ugc-video-detail.related-recommend.all',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
         producers: 'Genki Kawamura',
@@ -2567,6 +2727,7 @@
         id: 'a6',
         title: 'Weathering with You',
         image: 'https://m.gettywallpapers.com/wp-content/uploads/2021/09/Weathering-With-You-Background-Images.png',
+        mediaUrl: 'https://www.bilibili.tv/en/video/4786598062067200?bstar_from=bstar-web.homepage.recommend.all',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
         producers: 'Genki Kawamura',
@@ -2727,6 +2888,14 @@
     const animeModalBackdrop = document.getElementById('animeModalBackdrop');
     const animeModalBody = document.getElementById('animeModalBody');
     const animeModalClose = document.getElementById('animeModalClose');
+    const watchModalBackdrop = document.getElementById('watchModalBackdrop');
+    const watchModalTitle = document.getElementById('watchModalTitle');
+    const watchPlayerStage = document.getElementById('watchPlayerStage');
+    const watchModalClose = document.getElementById('watchModalClose');
+    const wikiModalBackdrop = document.getElementById('wikiModalBackdrop');
+    const wikiModalTitle = document.getElementById('wikiModalTitle');
+    const wikiFrameStage = document.getElementById('wikiFrameStage');
+    const wikiModalClose = document.getElementById('wikiModalClose');
 
     let currentGenre = 'All';
     let currentSearch = '';
@@ -2948,16 +3117,28 @@
           <p class="film-teaser">${film.teaser}</p>
           <div class="film-foot">
             <span>Inspect essay &amp; cast</span>
-            <span>↗</span>
+            ${film.mediaUrl
+              ? `<button type="button" class="card-watch-link" data-watch-id="${film.id}">▶ Watch Anime</button>`
+              : `<span>↗</span>`}
           </div>
         </article>
       `).join('');
 
       animeGrid.querySelectorAll('.film-card').forEach(card => {
         const open = () => openAnimeModal(card.dataset.filmId);
-        card.addEventListener('click', open);
+        card.addEventListener('click', e => {
+          if (e.target.closest('[data-watch-id]')) return;
+          open();
+        });
         card.addEventListener('keydown', e => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+      });
+
+      animeGrid.querySelectorAll('[data-watch-id]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          openWatchAnimeModal(btn.dataset.watchId);
         });
       });
     }
@@ -2977,7 +3158,10 @@
             <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Producers:</strong> ${film.producers}</p>
             <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Themes:</strong> ${film.theme}</p>
             <p style="font-size:0.86rem;color:var(--text-secondary);font-family:var(--font-mono)"><strong style="font-family:var(--font-sans);color:#fff">IMDb:</strong> ${film.imdbRating} / 10 · ${film.genre.join(' · ')}</p>
-            ${film.wikipediaUrl ? `<a href="${film.wikipediaUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:0.75rem;font-size:0.8rem;font-weight:600;color:#fb7185">Wikipedia ↗</a>` : ''}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-top:0.85rem">
+              ${film.mediaUrl ? `<button type="button" class="watch-anime-btn" id="modalWatchAnimeBtn">${ICONS.play}<span>Watch Anime</span></button>` : ''}
+              ${film.wikipediaUrl ? `<button type="button" class="wiki-popup-btn" id="modalWikiBtn">Wikipedia ↗</button>` : ''}
+            </div>
           </div>
         </div>
 
@@ -3031,14 +3215,89 @@
       `;
       animeModalBackdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.getElementById('modalWatchAnimeBtn')?.addEventListener('click', () => openWatchAnimeModal(film.id));
+      document.getElementById('modalWikiBtn')?.addEventListener('click', () => openWikiModal(film));
     }
 
     function closeAnimeModal() {
       animeModalBackdrop.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!watchModalBackdrop.classList.contains('open') && !wikiModalBackdrop.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
     }
     animeModalClose.addEventListener('click', closeAnimeModal);
     animeModalBackdrop.addEventListener('click', e => { if (e.target === animeModalBackdrop) closeAnimeModal(); });
+
+    function openWatchAnimeModal(id) {
+      const film = animeData.find(a => a.id === id);
+      if (!film || !film.mediaUrl) return;
+      const url = film.mediaUrl;
+      watchModalTitle.textContent = film.title;
+      watchPlayerStage.innerHTML = '';
+
+      if (url.includes('dropbox.com')) {
+        const rawUrl = url.includes('dl=')
+          ? url.replace(/([?&])dl=[01]/, '$1raw=1')
+          : `${url}${url.includes('?') ? '&' : '?'}raw=1`;
+        const video = document.createElement('video');
+        video.src = rawUrl;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        watchPlayerStage.appendChild(video);
+      } else {
+        let embedSrc = url;
+        if (url.includes('dailymotion.com/video/')) {
+          const dmId = url.split('dailymotion.com/video/')[1].split('?')[0].split('_')[0];
+          embedSrc = `https://www.dailymotion.com/embed/video/${dmId}?autoplay=1`;
+        } else if (url.includes('vimeo.com/')) {
+          const vmMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+          if (vmMatch) embedSrc = `https://player.vimeo.com/video/${vmMatch[1]}?autoplay=1`;
+        } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+          const ytId = extractYoutubeId(url);
+          if (ytId) embedSrc = buildDirectEmbedUrl(ytId, true, false, false, 1);
+        }
+        const iframe = document.createElement('iframe');
+        iframe.src = embedSrc;
+        iframe.title = film.title;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        watchPlayerStage.appendChild(iframe);
+      }
+
+      watchModalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWatchModal() {
+      watchModalBackdrop.classList.remove('open');
+      watchPlayerStage.innerHTML = '';
+      document.body.style.overflow = animeModalBackdrop.classList.contains('open') ? 'hidden' : '';
+    }
+    watchModalClose.addEventListener('click', closeWatchModal);
+    watchModalBackdrop.addEventListener('click', e => { if (e.target === watchModalBackdrop) closeWatchModal(); });
+
+    function openWikiModal(film) {
+      if (!film || !film.wikipediaUrl) return;
+      wikiModalTitle.textContent = `Wikipedia · ${film.title}`;
+      wikiFrameStage.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.src = film.wikipediaUrl;
+      iframe.title = `Wikipedia — ${film.title}`;
+      iframe.referrerPolicy = 'no-referrer';
+      wikiFrameStage.appendChild(iframe);
+      wikiModalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWikiModal() {
+      wikiModalBackdrop.classList.remove('open');
+      wikiFrameStage.innerHTML = '';
+      document.body.style.overflow = animeModalBackdrop.classList.contains('open') ? 'hidden' : '';
+    }
+    wikiModalClose.addEventListener('click', closeWikiModal);
+    wikiModalBackdrop.addEventListener('click', e => { if (e.target === wikiModalBackdrop) closeWikiModal(); });
 
     // ==================== SHORTS (Phone & PC + Synced Ambient & Pause) ====================
     const shortsFeed = document.getElementById('shortsFeed');
@@ -4463,8 +4722,14 @@
 
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        closeAnimeModal();
-        shareModalBackdrop.classList.remove('open');
+        if (watchModalBackdrop.classList.contains('open')) {
+          closeWatchModal();
+        } else if (wikiModalBackdrop.classList.contains('open')) {
+          closeWikiModal();
+        } else {
+          closeAnimeModal();
+          shareModalBackdrop.classList.remove('open');
+        }
       }
       if (currentPage !== 'shorts') return;
       const tag = e.target && e.target.tagName;
