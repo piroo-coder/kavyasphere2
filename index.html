@@ -1909,24 +1909,27 @@
       border-color: rgba(255, 255, 255, 0.35);
     }
 
-    .card-watch-link {
+    .card-details-btn {
+      width: 100%;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.34rem 0.72rem;
-      border-radius: 9px;
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      background: rgba(251, 113, 133, 0.14);
-      color: #ffe4e6;
-      font-size: 0.74rem;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.52rem 0.88rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
 
-    .card-watch-link:hover {
-      background: rgba(251, 113, 133, 0.28);
-      border-color: rgba(251, 113, 133, 0.75);
+    .card-details-btn:hover,
+    .film-card:hover .card-details-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
       color: #fff;
     }
 
@@ -3116,29 +3119,19 @@
           <div class="film-meta">${film.genre.join(' · ')} · ${film.theme.split(',')[0]}</div>
           <p class="film-teaser">${film.teaser}</p>
           <div class="film-foot">
-            <span>Inspect essay &amp; cast</span>
-            ${film.mediaUrl
-              ? `<button type="button" class="card-watch-link" data-watch-id="${film.id}">▶ Watch Anime</button>`
-              : `<span>↗</span>`}
+            <button type="button" class="card-details-btn" data-details-id="${film.id}">
+              <span>Click for details</span>
+              <span>↗</span>
+            </button>
           </div>
         </article>
       `).join('');
 
       animeGrid.querySelectorAll('.film-card').forEach(card => {
         const open = () => openAnimeModal(card.dataset.filmId);
-        card.addEventListener('click', e => {
-          if (e.target.closest('[data-watch-id]')) return;
-          open();
-        });
+        card.addEventListener('click', open);
         card.addEventListener('keydown', e => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-        });
-      });
-
-      animeGrid.querySelectorAll('[data-watch-id]').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          openWatchAnimeModal(btn.dataset.watchId);
         });
       });
     }
