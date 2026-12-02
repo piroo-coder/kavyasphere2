@@ -2060,6 +2060,7 @@
       display: flex;
       align-items: center;
       gap: 1.15rem;
+      min-height: 128px;
       padding: 1.25rem 1.35rem;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.032);
@@ -2076,9 +2077,10 @@
       top: 18%;
       bottom: 18%;
       width: 3px;
+      z-index: 2;
       border-radius: 0 4px 4px 0;
       background: var(--hobby-accent, #93c5fd);
-      opacity: 0.75;
+      opacity: 0.82;
     }
 
     .hobby-tile:hover {
@@ -2087,7 +2089,24 @@
       border-color: var(--border-strong);
     }
 
+    .hobby-tile .subbox-bg-video {
+      object-position: center center;
+      opacity: 0.56;
+      filter: saturate(1.12);
+    }
+
+    .hobby-tile .subbox-bg-scrim {
+      background: linear-gradient(
+        120deg,
+        rgba(8, 10, 18, 0.82) 0%,
+        rgba(12, 16, 28, 0.48) 55%,
+        rgba(8, 10, 18, 0.78) 100%
+      );
+    }
+
     .hobby-badge {
+      position: relative;
+      z-index: 1;
       width: 56px;
       height: 56px;
       border-radius: 16px;
@@ -2096,16 +2115,21 @@
       align-items: center;
       justify-content: center;
       background: var(--hobby-bg, rgba(147, 197, 253, 0.1));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--hobby-border, rgba(147, 197, 253, 0.24));
       box-shadow: var(--glass-specular);
     }
 
     .hobby-body {
+      position: relative;
+      z-index: 1;
       min-width: 0;
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 0.3rem;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
     }
 
     .hobby-meta-row {
@@ -2134,32 +2158,169 @@
       color: var(--text-secondary);
     }
 
+    @keyframes studyGlowPulse {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(1) translateZ(0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.04) translateZ(0);
+      }
+    }
+
+    @keyframes studyDotPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.7);
+      }
+      50% {
+        transform: scale(1.2);
+        box-shadow: 0 0 12px 4px rgba(251, 113, 133, 0.45);
+      }
+    }
+
     .study-footnote {
-      padding: 1rem 1.35rem;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px dashed rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(320px, 44vw, 520px);
+      padding: 2rem 2.35rem;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.16), rgba(17, 12, 28, 0.85) 55%, rgba(99, 102, 241, 0.18));
+      border: 1.5px solid rgba(251, 113, 133, 0.58);
+      box-shadow:
+        0 0 54px rgba(244, 63, 94, 0.26),
+        0 0 90px rgba(168, 85, 247, 0.16),
+        0 24px 55px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.32s var(--ease-out), border-color 0.32s, box-shadow 0.32s;
+    }
+
+    .study-footnote:hover {
+      transform: translateY(-3px);
+      border-color: rgba(253, 164, 175, 0.84);
+      box-shadow:
+        0 0 68px rgba(244, 63, 94, 0.36),
+        0 0 110px rgba(168, 85, 247, 0.24),
+        0 28px 65px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .study-footnote::before {
+      content: '';
+      position: absolute;
+      inset: -14%;
+      z-index: 1;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.36), transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.32), transparent 46%),
+        radial-gradient(circle at 52% 50%, rgba(251, 191, 36, 0.14), transparent 55%);
+      animation: studyGlowPulse 6s ease-in-out infinite;
+    }
+
+    .study-footnote::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 28%,
+        transparent 52%,
+        rgba(251, 113, 133, 0.12) 100%
+      );
+    }
+
+    .study-footnote .subbox-bg-video-layer {
+      z-index: 0;
+    }
+
+    .study-footnote .subbox-bg-video {
+      object-position: center center;
+      opacity: 0.94;
+      filter: contrast(1.08) saturate(1.22) brightness(1.03);
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    .study-footnote .subbox-bg-scrim {
+      background: linear-gradient(
+        to top,
+        rgba(6, 7, 14, 0.88) 0%,
+        rgba(14, 8, 22, 0.34) 45%,
+        rgba(8, 10, 18, 0.18) 100%
+      );
+    }
+
+    .study-footnote-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .study-footnote-text {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 500;
-      color: rgba(245, 247, 251, 0.88);
-      letter-spacing: -0.01em;
+    .study-footnote-tag {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(15, 10, 24, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #fecdd3;
     }
 
-    .study-footnote-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
+    .study-footnote-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fb7185;
+      animation: studyDotPulse 2.2s ease-in-out infinite;
+    }
+
+    .study-footnote-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-width: 680px;
+    }
+
+    .study-footnote-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      background: linear-gradient(120deg, #ffffff 12%, #fde68a 52%, #fda4af 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 24px rgba(251, 113, 133, 0.38));
     }
 
     /* ---------- MODALS & TOAST ---------- */
@@ -2998,6 +3159,8 @@
       .dossier-lower-body { padding: 1.05rem; }
       .hobbies-showcase { padding: 1.25rem; }
       .hobbies-mosaic { grid-template-columns: 1fr; }
+      .study-footnote { min-height: 240px; padding: 1.35rem 1.35rem; border-radius: 18px; }
+      .study-footnote-text { font-size: clamp(1.35rem, 5.5vw, 1.8rem); }
       .songs-grid { grid-template-columns: 1fr; }
       .modal-card { padding: 1.25rem; border-radius: 20px; }
     }
@@ -3234,7 +3397,7 @@
                 <video
                   class="dossier-bg-video"
                   id="dossierBgVideo"
-                  src="https://motionbgs.com/media/10537/winter-loneliness.960x540.mp4"
+                  src="https://media.desktophut.com/previews/Hata-Motohiro-player.mp4"
                   autoplay
                   loop
                   muted
@@ -3287,7 +3450,7 @@
                     <video
                       class="subbox-bg-video"
                       id="aimLoveBgVideo"
-                      src="https://motionbgs.com/media/4442/heart-love.960x540.mp4"
+                      src="https://media.desktophut.com/previews/phrolova-wuthering-waves-live-wallpaper-player.mp4"
                       autoplay
                       loop
                       muted
@@ -3318,6 +3481,19 @@
 
           <div class="hobbies-mosaic">
             <div class="hobby-tile" style="--hobby-accent:#93c5fd;--hobby-bg:rgba(147,197,253,0.1);--hobby-border:rgba(147,197,253,0.24)">
+              <div class="subbox-bg-video-layer" aria-hidden="true">
+                <video
+                  class="subbox-bg-video"
+                  id="chessBgVideo"
+                  src="https://motionbgs.com/media/8350/chess-game.960x540.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+                <div class="subbox-bg-scrim"></div>
+              </div>
               <div class="hobby-badge">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="6" y1="12" x2="10" y2="12"></line>
@@ -3337,6 +3513,19 @@
             </div>
 
             <div class="hobby-tile" style="--hobby-accent:#6ee7b7;--hobby-bg:rgba(110,231,183,0.1);--hobby-border:rgba(110,231,183,0.24)">
+              <div class="subbox-bg-video-layer" aria-hidden="true">
+                <video
+                  class="subbox-bg-video"
+                  id="codingBgVideo"
+                  src="https://motionbgs.com/media/5602/hacker-code.960x540.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+                <div class="subbox-bg-scrim"></div>
+              </div>
               <div class="hobby-badge">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="16 18 22 12 16 6"></polyline>
@@ -3353,6 +3542,19 @@
             </div>
 
             <div class="hobby-tile" style="--hobby-accent:#fda4af;--hobby-bg:rgba(253,164,175,0.1);--hobby-border:rgba(253,164,175,0.24)">
+              <div class="subbox-bg-video-layer" aria-hidden="true">
+                <video
+                  class="subbox-bg-video"
+                  id="dancingBgVideo"
+                  src="https://media.desktophut.com/previews/neko-chan-daisuki-toko-toko-live-wallpaper-kyoc-player.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+                <div class="subbox-bg-scrim"></div>
+              </div>
               <div class="hobby-badge">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
@@ -3368,6 +3570,19 @@
             </div>
 
             <div class="hobby-tile" style="--hobby-accent:#c4b5fd;--hobby-bg:rgba(196,181,253,0.1);--hobby-border:rgba(196,181,253,0.24)">
+              <div class="subbox-bg-video-layer" aria-hidden="true">
+                <video
+                  class="subbox-bg-video"
+                  id="singingBgVideo"
+                  src="https://media.desktophut.com/previews/Anime-Girl-Playing-Guitar-While-Its-Raining-Outside-HD-Live-Wallpaper-For-PC-player.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+                <div class="subbox-bg-scrim"></div>
+              </div>
               <div class="hobby-badge">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M9 18V5l12-2v13"></path>
@@ -3386,8 +3601,25 @@
           </div>
 
           <div class="study-footnote">
-            <span class="study-footnote-text">but study i dont feel like doing</span>
-            <span class="study-footnote-tag">Honest Note</span>
+            <div class="subbox-bg-video-layer" aria-hidden="true">
+              <video
+                class="subbox-bg-video"
+                id="studyBgVideo"
+                src="https://media.desktophut.com/previews/reze-say-cheese-live-wallpaper-lozo-player.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="subbox-bg-scrim"></div>
+            </div>
+            <div class="study-footnote-top">
+              <span class="study-footnote-tag"><span class="study-footnote-dot"></span>Honest Note</span>
+            </div>
+            <div class="study-footnote-body">
+              <span class="study-footnote-text">but study i dont feel like doing</span>
+            </div>
           </div>
         </div>
       </div>
@@ -7298,7 +7530,7 @@
       }
 
       if (page === 'about') {
-        ['dossierBgVideo', 'demonSlayerBgVideo', 'aimLoveBgVideo'].forEach(vidId => {
+        ['dossierBgVideo', 'demonSlayerBgVideo', 'aimLoveBgVideo', 'chessBgVideo', 'codingBgVideo', 'dancingBgVideo', 'singingBgVideo', 'studyBgVideo'].forEach(vidId => {
           const vidEl = document.getElementById(vidId);
           if (vidEl) {
             vidEl.muted = true;
