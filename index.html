@@ -15,6 +15,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://media.desktophut.com" />
+  <link rel="preconnect" href="https://media.desktophut.com" />
+  <link rel="dns-prefetch" href="https://motionbgs.com" />
+  <link rel="preconnect" href="https://motionbgs.com" />
+  <link rel="dns-prefetch" href="https://i.ytimg.com" />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.youtube.com" />
+  <link rel="dns-prefetch" href="https://encrypted-tbn0.gstatic.com" />
+  <link rel="dns-prefetch" href="https://imgs.search.brave.com" />
+  <link rel="dns-prefetch" href="https://cdn.anisearch.com" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
@@ -313,16 +323,17 @@
       padding: 2rem 2rem 3.25rem;
       align-items: center;
       overflow: hidden;
+      contain: layout paint style;
     }
 
     .spotlight-slide-bg {
       position: absolute;
-      inset: -20%;
+      inset: -16%;
       z-index: 0;
       pointer-events: none;
       opacity: 0.22;
-      filter: blur(55px) saturate(180%);
-      transform: scale(1.1);
+      filter: blur(34px) saturate(165%);
+      transform: scale(1.06) translateZ(0);
     }
 
     .spotlight-slide-bg img {
@@ -893,16 +904,17 @@
     .film-card {
       border-radius: 22px;
       padding: 0.9rem 0.9rem 1.05rem;
-      background-color: var(--bg-glass-solid);
+      background-color: rgba(15, 19, 32, 0.72);
       background-image: var(--bg-elevated);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
       border: 1px solid var(--border-hairline);
       box-shadow: var(--glass-specular), 0 24px 48px -24px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       min-width: 0;
       cursor: pointer;
+      contain: layout style;
       transition: transform 0.25s var(--ease-out), border-color 0.25s, background-color 0.25s;
     }
 
@@ -1820,6 +1832,13 @@
       justify-content: space-between;
     }
 
+    .dossier-main-panel.glass-box,
+    .hobbies-showcase.glass-box {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background-color: rgba(13, 17, 29, 0.88);
+    }
+
     .dossier-hero-stage {
       position: relative;
       width: 100%;
@@ -1831,7 +1850,8 @@
       justify-content: space-between;
       gap: 1rem;
       border-bottom: 1px solid var(--border-hairline);
-      background: #070910;
+      background: radial-gradient(ellipse at 30% 25%, rgba(99, 102, 241, 0.22), transparent 55%), #070910;
+      contain: layout paint style;
     }
 
     .dossier-bg-video-layer {
@@ -1848,8 +1868,15 @@
       object-fit: cover;
       object-position: center;
       display: block;
+      opacity: 0;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: opacity;
+      transition: opacity 0.4s ease;
+    }
+
+    .dossier-bg-video.is-ready {
       opacity: 0.78;
-      filter: saturate(1.12);
     }
 
     .dossier-bg-scrim {
@@ -1935,6 +1962,7 @@
     .dossier-subbox.aim-love {
       position: relative;
       overflow: hidden;
+      contain: layout paint style;
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(15, 23, 42, 0.72));
       border-color: rgba(251, 113, 133, 0.32);
     }
@@ -1960,12 +1988,22 @@
       object-fit: cover;
       object-position: center 35%;
       display: block;
+      opacity: 0;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: opacity;
+      transition: opacity 0.4s ease;
+    }
+
+    .subbox-bg-video.is-ready {
       opacity: 0.62;
-      filter: saturate(1.15);
     }
 
     .dossier-subbox.aim-love .subbox-bg-video {
       object-position: center center;
+    }
+
+    .dossier-subbox.aim-love .subbox-bg-video.is-ready {
       opacity: 0.68;
     }
 
@@ -2063,10 +2101,11 @@
       min-height: 128px;
       padding: 1.25rem 1.35rem;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.032);
+      background: rgba(12, 16, 28, 0.72);
       border: 1px solid var(--border-hairline);
       box-shadow: var(--glass-specular);
       overflow: hidden;
+      contain: layout paint style;
       transition: transform 0.24s var(--ease-out), background 0.24s, border-color 0.24s;
     }
 
@@ -2085,14 +2124,16 @@
 
     .hobby-tile:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(20, 26, 44, 0.8);
       border-color: var(--border-strong);
     }
 
     .hobby-tile .subbox-bg-video {
       object-position: center center;
+    }
+
+    .hobby-tile .subbox-bg-video.is-ready {
       opacity: 0.56;
-      filter: saturate(1.12);
     }
 
     .hobby-tile .subbox-bg-scrim {
@@ -2114,9 +2155,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--hobby-bg, rgba(147, 197, 253, 0.1));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(12, 16, 28, 0.78);
       border: 1px solid var(--hobby-border, rgba(147, 197, 253, 0.24));
       box-shadow: var(--glass-specular);
     }
@@ -2160,29 +2199,26 @@
 
     @keyframes studyGlowPulse {
       0%, 100% {
-        opacity: 0.72;
-        transform: scale(1) translateZ(0);
+        opacity: 0.55;
       }
       50% {
-        opacity: 1;
-        transform: scale(1.04) translateZ(0);
+        opacity: 0.88;
       }
     }
 
     @keyframes studyDotPulse {
       0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.7);
+        opacity: 0.75;
       }
       50% {
-        transform: scale(1.2);
-        box-shadow: 0 0 12px 4px rgba(251, 113, 133, 0.45);
+        opacity: 1;
       }
     }
 
     .study-footnote {
       position: relative;
       overflow: hidden;
+      contain: layout paint style;
       min-height: clamp(320px, 44vw, 520px);
       padding: 2rem 2.35rem;
       border-radius: 22px;
@@ -2213,14 +2249,14 @@
     .study-footnote::before {
       content: '';
       position: absolute;
-      inset: -14%;
+      inset: 0;
       z-index: 1;
       pointer-events: none;
-      mix-blend-mode: screen;
       background:
-        radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.36), transparent 46%),
-        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.32), transparent 46%),
-        radial-gradient(circle at 52% 50%, rgba(251, 191, 36, 0.14), transparent 55%);
+        radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.28), transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.24), transparent 46%),
+        radial-gradient(circle at 52% 50%, rgba(251, 191, 36, 0.1), transparent 55%);
+      will-change: opacity;
       animation: studyGlowPulse 6s ease-in-out infinite;
     }
 
@@ -2246,10 +2282,11 @@
 
     .study-footnote .subbox-bg-video {
       object-position: center center;
+      filter: contrast(1.05) saturate(1.16);
+    }
+
+    .study-footnote .subbox-bg-video.is-ready {
       opacity: 0.94;
-      filter: contrast(1.08) saturate(1.22) brightness(1.03);
-      transform: translateZ(0);
-      backface-visibility: hidden;
     }
 
     .study-footnote .subbox-bg-scrim {
@@ -2278,9 +2315,7 @@
       gap: 0.5rem;
       padding: 0.42rem 0.9rem;
       border-radius: 10px;
-      background: rgba(15, 10, 24, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 10, 24, 0.84);
       border: 1px solid rgba(251, 113, 133, 0.45);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
       font-family: var(--font-mono);
@@ -2296,6 +2331,7 @@
       height: 7px;
       border-radius: 50%;
       background: #fb7185;
+      box-shadow: 0 0 8px rgba(251, 113, 133, 0.75);
       animation: studyDotPulse 2.2s ease-in-out infinite;
     }
 
@@ -3371,6 +3407,7 @@
             <img
               src="https://imgs.search.brave.com/7C6aRlkHK-SGjAOetqQHmpiGQEPelDcBBgjndyDNCkY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzFiLzVm/L2U1LzFiNWZlNTBk/M2RhNWRjZGUzYjI3/YjNiYjBlZWJkNjg1/LmpwZw"
               alt="Kavya"
+              decoding="async"
               referrerpolicy="no-referrer"
               onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(155deg,#181c2e,#0a0b12)';"
             />
@@ -3397,12 +3434,11 @@
                 <video
                   class="dossier-bg-video"
                   id="dossierBgVideo"
-                  src="https://media.desktophut.com/previews/Hata-Motohiro-player.mp4"
-                  autoplay
+                  data-src="https://media.desktophut.com/previews/Hata-Motohiro-player.mp4"
                   loop
                   muted
                   playsinline
-                  preload="auto"
+                  preload="none"
                 ></video>
                 <div class="dossier-bg-scrim"></div>
               </div>
@@ -3429,12 +3465,11 @@
                     <video
                       class="subbox-bg-video"
                       id="demonSlayerBgVideo"
-                      src="https://motionbgs.com/media/10326/muzan-kibutsuji-blood-veil.960x540.mp4"
-                      autoplay
+                      data-src="https://motionbgs.com/media/10326/muzan-kibutsuji-blood-veil.960x540.mp4"
                       loop
                       muted
                       playsinline
-                      preload="auto"
+                      preload="none"
                     ></video>
                     <div class="subbox-bg-scrim"></div>
                   </div>
@@ -3450,12 +3485,11 @@
                     <video
                       class="subbox-bg-video"
                       id="aimLoveBgVideo"
-                      src="https://media.desktophut.com/previews/phrolova-wuthering-waves-live-wallpaper-player.mp4"
-                      autoplay
+                      data-src="https://media.desktophut.com/previews/phrolova-wuthering-waves-live-wallpaper-player.mp4"
                       loop
                       muted
                       playsinline
-                      preload="auto"
+                      preload="none"
                     ></video>
                     <div class="subbox-bg-scrim"></div>
                   </div>
@@ -3485,12 +3519,11 @@
                 <video
                   class="subbox-bg-video"
                   id="chessBgVideo"
-                  src="https://motionbgs.com/media/8350/chess-game.960x540.mp4"
-                  autoplay
+                  data-src="https://motionbgs.com/media/8350/chess-game.960x540.mp4"
                   loop
                   muted
                   playsinline
-                  preload="auto"
+                  preload="none"
                 ></video>
                 <div class="subbox-bg-scrim"></div>
               </div>
@@ -3517,12 +3550,11 @@
                 <video
                   class="subbox-bg-video"
                   id="codingBgVideo"
-                  src="https://motionbgs.com/media/5602/hacker-code.960x540.mp4"
-                  autoplay
+                  data-src="https://motionbgs.com/media/5602/hacker-code.960x540.mp4"
                   loop
                   muted
                   playsinline
-                  preload="auto"
+                  preload="none"
                 ></video>
                 <div class="subbox-bg-scrim"></div>
               </div>
@@ -3546,12 +3578,11 @@
                 <video
                   class="subbox-bg-video"
                   id="dancingBgVideo"
-                  src="https://media.desktophut.com/previews/neko-chan-daisuki-toko-toko-live-wallpaper-kyoc-player.mp4"
-                  autoplay
+                  data-src="https://media.desktophut.com/previews/neko-chan-daisuki-toko-toko-live-wallpaper-kyoc-player.mp4"
                   loop
                   muted
                   playsinline
-                  preload="auto"
+                  preload="none"
                 ></video>
                 <div class="subbox-bg-scrim"></div>
               </div>
@@ -3574,12 +3605,11 @@
                 <video
                   class="subbox-bg-video"
                   id="singingBgVideo"
-                  src="https://media.desktophut.com/previews/Anime-Girl-Playing-Guitar-While-Its-Raining-Outside-HD-Live-Wallpaper-For-PC-player.mp4"
-                  autoplay
+                  data-src="https://media.desktophut.com/previews/Anime-Girl-Playing-Guitar-While-Its-Raining-Outside-HD-Live-Wallpaper-For-PC-player.mp4"
                   loop
                   muted
                   playsinline
-                  preload="auto"
+                  preload="none"
                 ></video>
                 <div class="subbox-bg-scrim"></div>
               </div>
@@ -3605,12 +3635,11 @@
               <video
                 class="subbox-bg-video"
                 id="studyBgVideo"
-                src="https://media.desktophut.com/previews/reze-say-cheese-live-wallpaper-lozo-player.mp4"
-                autoplay
+                data-src="https://media.desktophut.com/previews/reze-say-cheese-live-wallpaper-lozo-player.mp4"
                 loop
                 muted
                 playsinline
-                preload="auto"
+                preload="none"
               ></video>
               <div class="subbox-bg-scrim"></div>
             </div>
@@ -5082,11 +5111,12 @@
     let spotlightHovered = false;
     let spotlightTransitioning = false;
 
-    function buildSpotlightSlide(film) {
+    function buildSpotlightSlide(film, idx) {
+      const eager = idx === 0;
       return `
         <div class="spotlight-slide">
           <div class="spotlight-slide-bg" aria-hidden="true">
-            <img src="${film.image}" alt="" decoding="async" fetchpriority="high" />
+            <img src="${film.image}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />
           </div>
           <div class="spotlight-copy">
             <div class="kicker">Featured Cinema Study</div>
@@ -5098,7 +5128,7 @@
             </div>
           </div>
           <div class="spotlight-visual">
-            <img src="${film.image}" alt="${film.title}" decoding="async" fetchpriority="high"
+            <img src="${film.image}" alt="${film.title}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" ${eager ? 'fetchpriority="high"' : ''}
                  onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#171b2b,#0a0c14)'" />
             <div class="spotlight-visual-badge">★ ${film.imdbRating} IMDb</div>
           </div>
@@ -5111,7 +5141,7 @@
       spotlightBanner.innerHTML = `
         <div class="spotlight-viewport">
           <div class="spotlight-track" id="spotlightTrack">
-            ${slides.map(buildSpotlightSlide).join('')}
+            ${slides.map((f, i) => buildSpotlightSlide(f, i)).join('')}
           </div>
         </div>
         <div class="spotlight-controls">
@@ -5816,7 +5846,7 @@
       animeModalBody.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;margin-bottom:2rem">
           <div style="width:min(100%,260px);aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);flex-shrink:0;background:#090b12">
-            <img src="${film.coverImage || film.image}" alt="${escapeHtml(film.title)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" />
+            <img src="${film.coverImage || film.image}" alt="${escapeHtml(film.title)}" decoding="async" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" />
           </div>
           <div style="flex:1;min-width:220px">
             <h2 id="animeModalTitle" style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.65rem">${escapeHtml(film.title)}</h2>
@@ -5873,7 +5903,7 @@
               ${film.characters.map((c, idx) => `
                 <div class="char-preview-card" data-char-index="${idx}" tabindex="0" role="button" aria-label="View full profile for ${escapeHtml(c.name)}">
                   <div style="display:flex;gap:0.9rem;align-items:flex-start">
-                    <img src="${c.imageUrl || ''}" alt="${escapeHtml(c.name)}" referrerpolicy="no-referrer" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.25);flex-shrink:0" onerror="this.style.display='none'" />
+                    <img src="${c.imageUrl || ''}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.25);flex-shrink:0" onerror="this.style.display='none'" />
                     <div style="min-width:0">
                       <div style="font-size:0.96rem;font-weight:700;color:#fff">${escapeHtml(c.name)}</div>
                       <div style="font-size:0.74rem;font-weight:600;color:#fda4af;margin-bottom:0.4rem">${escapeHtml(c.role)}</div>
@@ -6222,11 +6252,11 @@
       if (shortsRendered) return;
       shortsRendered = true;
 
-      let html = shortsData.map(short => `
+      let html = shortsData.map((short, idx) => `
         <div class="short-slide" data-short-id="${short.id}" data-thumb="${short.thumbnailUrl}" data-title="${short.title}">
           <div class="short-ambient-layer">
             <div class="short-ambient-thumb">
-              <img src="${short.thumbnailUrl}" alt="" referrerpolicy="no-referrer" />
+              <img src="${short.thumbnailUrl}" alt="" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" />
             </div>
             <div class="short-ambient-video-wrap"></div>
             <div class="short-ambient-scrim"></div>
@@ -6234,7 +6264,7 @@
 
           <div class="short-frame">
             <div class="short-main-video-wrap">
-              <img src="${short.thumbnailUrl}" alt="${short.title}" class="short-poster-idle" referrerpolicy="no-referrer" />
+              <img src="${short.thumbnailUrl}" alt="${short.title}" class="short-poster-idle" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" />
             </div>
 
             <button type="button" class="short-tap-stage" aria-label="Pause or play short"></button>
@@ -7526,17 +7556,13 @@
         headerCta.textContent = 'Shorts Feed';
         headerCta.dataset.nav = 'shorts';
         destroyActiveShortPlayers();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
       if (page === 'about') {
-        ['dossierBgVideo', 'demonSlayerBgVideo', 'aimLoveBgVideo', 'chessBgVideo', 'codingBgVideo', 'dancingBgVideo', 'singingBgVideo', 'studyBgVideo'].forEach(vidId => {
-          const vidEl = document.getElementById(vidId);
-          if (vidEl) {
-            vidEl.muted = true;
-            vidEl.play?.().catch(() => {});
-          }
-        });
+        aboutVideoManager.activate();
+      } else {
+        aboutVideoManager.deactivate();
       }
 
       if (page !== 'songs' && activeSongId) {
@@ -7549,8 +7575,247 @@
       }
     }
 
+    // ==================== ABOUT LIVE WALLPAPER PERFORMANCE & AUTO-RECOVERY ====================
+    const aboutVideoManager = (() => {
+      const VIDEO_IDS = [
+        'dossierBgVideo',
+        'demonSlayerBgVideo',
+        'aimLoveBgVideo',
+        'chessBgVideo',
+        'codingBgVideo',
+        'dancingBgVideo',
+        'singingBgVideo',
+        'studyBgVideo'
+      ];
+      const MAX_ACTIVE_SLOTS = 5;
+      let initialized = false;
+      let active = false;
+      let observer = null;
+      let watchdogTimer = null;
+      let hydrateStep = 0;
+      const visibleSet = new Set();
+      const pendingTimers = new Map();
+
+      function setupVideo(vid) {
+        if (!vid || vid._ksSetup) return;
+        vid._ksSetup = true;
+        vid._recoveries = 0;
+        vid._stallTicks = 0;
+        vid._lastTime = -1;
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.playsInline = true;
+        vid.loop = true;
+
+        const markReady = () => {
+          vid.classList.add('is-ready');
+        };
+        if (vid.readyState >= 2) markReady();
+        vid.addEventListener('loadeddata', markReady);
+        vid.addEventListener('canplay', markReady);
+        vid.addEventListener('playing', () => {
+          markReady();
+          vid._stallTicks = 0;
+        });
+
+        vid.addEventListener('ended', () => {
+          if (!active || document.hidden || !visibleSet.has(vid.id)) return;
+          try {
+            vid.currentTime = 0;
+            vid.play?.().catch(() => {});
+          } catch {}
+        });
+
+        vid.addEventListener('timeupdate', () => {
+          if (vid.duration && vid.duration > 0.4 && vid.duration < 10 && (vid.duration - vid.currentTime) <= 0.05) {
+            try { vid.currentTime = 0.01; } catch {}
+          }
+        });
+
+        vid.addEventListener('pause', () => {
+          if (!active || document.hidden || !visibleSet.has(vid.id)) return;
+          requestAnimationFrame(() => {
+            if (active && !document.hidden && visibleSet.has(vid.id) && vid.paused) {
+              vid.muted = true;
+              vid.play?.().catch(() => {});
+            }
+          });
+        });
+
+        vid.addEventListener('error', () => {
+          if (!active || vid._recoveries >= 2 || !vid.dataset.src) return;
+          vid._recoveries += 1;
+          setTimeout(() => {
+            if (!active) return;
+            vid.src = vid.dataset.src;
+            vid.load();
+            vid.play?.().catch(() => {});
+          }, 900 * vid._recoveries);
+        });
+      }
+
+      function hydrateAndPlay(vid, staggerMs = 0) {
+        if (!vid) return;
+        setupVideo(vid);
+        const start = () => {
+          pendingTimers.delete(vid.id);
+          if (!active || document.hidden) return;
+          if (!vid.getAttribute('src') && vid.dataset.src) {
+            vid.preload = 'auto';
+            vid.src = vid.dataset.src;
+          }
+          vid.muted = true;
+          if (vid.readyState >= 2) vid.classList.add('is-ready');
+          vid.play?.().catch(() => {});
+        };
+        if (vid.getAttribute('src')) {
+          start();
+        } else {
+          clearTimeout(pendingTimers.get(vid.id));
+          pendingTimers.set(vid.id, setTimeout(start, staggerMs));
+        }
+      }
+
+      function pauseVideo(vid) {
+        if (!vid) return;
+        clearTimeout(pendingTimers.get(vid.id));
+        pendingTimers.delete(vid.id);
+        try { vid.pause(); } catch {}
+      }
+
+      function syncPlaybackSlots() {
+        if (!active || document.hidden) return;
+        const prioritized = VIDEO_IDS.filter(id => visibleSet.has(id));
+        const activeIds = new Set(prioritized.slice(0, MAX_ACTIVE_SLOTS));
+        let stagger = 0;
+        VIDEO_IDS.forEach(id => {
+          const vid = document.getElementById(id);
+          if (!vid) return;
+          if (activeIds.has(id)) {
+            const delay = vid.getAttribute('src') ? 0 : stagger;
+            if (!vid.getAttribute('src')) stagger += 85;
+            hydrateAndPlay(vid, delay);
+          } else {
+            pauseVideo(vid);
+          }
+        });
+      }
+
+      function init() {
+        if (initialized) return;
+        initialized = true;
+        VIDEO_IDS.forEach(id => setupVideo(document.getElementById(id)));
+
+        if ('IntersectionObserver' in window) {
+          observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              const id = entry.target.id;
+              if (!id) return;
+              if (entry.isIntersecting) visibleSet.add(id);
+              else visibleSet.delete(id);
+            });
+            if (active && !document.hidden) syncPlaybackSlots();
+          }, { rootMargin: '140px 0px', threshold: 0.01 });
+
+          VIDEO_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+          });
+        } else {
+          VIDEO_IDS.forEach(id => visibleSet.add(id));
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            VIDEO_IDS.forEach(id => pauseVideo(document.getElementById(id)));
+          } else if (active) {
+            syncPlaybackSlots();
+          }
+        });
+      }
+
+      function runWatchdog() {
+        if (!active || document.hidden) return;
+        VIDEO_IDS.forEach(id => {
+          if (!visibleSet.has(id)) return;
+          const vid = document.getElementById(id);
+          if (!vid || !vid.getAttribute('src')) return;
+          if (vid.paused) {
+            vid._stallTicks = 0;
+            vid.muted = true;
+            vid.play?.().catch(() => {});
+            return;
+          }
+          if (vid.readyState >= 2) {
+            if (Math.abs(vid.currentTime - vid._lastTime) < 0.001) {
+              vid._stallTicks += 1;
+              if (vid._stallTicks === 2) {
+                try {
+                  if (vid.duration && vid.duration > 0.2) {
+                    vid.currentTime = (vid.currentTime + 0.04) % vid.duration;
+                  }
+                  vid.play?.().catch(() => {});
+                } catch {}
+              } else if (vid._stallTicks >= 4 && vid._recoveries < 2 && vid.dataset.src) {
+                vid._stallTicks = 0;
+                vid._recoveries += 1;
+                vid.load();
+                vid.play?.().catch(() => {});
+              }
+            } else {
+              vid._stallTicks = 0;
+              vid._lastTime = vid.currentTime;
+            }
+          }
+        });
+      }
+
+      return {
+        prewarmHero() {
+          init();
+          const hero = document.getElementById('dossierBgVideo');
+          if (hero && !hero.getAttribute('src') && hero.dataset.src) {
+            hero.preload = 'metadata';
+            hero.src = hero.dataset.src;
+          }
+        },
+        activate() {
+          init();
+          active = true;
+          hydrateStep = 0;
+          // Immediately ensure top hero & visible tiles evaluate even before observer ticks
+          requestAnimationFrame(() => {
+            if (!active) return;
+            VIDEO_IDS.forEach(id => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              const rect = el.getBoundingClientRect();
+              if (rect.width > 0 && rect.height > 0 && rect.bottom >= -140 && rect.top <= (window.innerHeight + 140)) {
+                visibleSet.add(id);
+              }
+            });
+            syncPlaybackSlots();
+          });
+          clearInterval(watchdogTimer);
+          watchdogTimer = setInterval(runWatchdog, 1600);
+        },
+        deactivate() {
+          active = false;
+          clearInterval(watchdogTimer);
+          watchdogTimer = null;
+          pendingTimers.forEach(t => clearTimeout(t));
+          pendingTimers.clear();
+          VIDEO_IDS.forEach(id => pauseVideo(document.getElementById(id)));
+        }
+      };
+    })();
+
     document.querySelectorAll('[data-nav]').forEach(el => {
       el.addEventListener('click', () => navigateTo(el.dataset.nav));
+      if (el.dataset.nav === 'about') {
+        el.addEventListener('pointerenter', () => aboutVideoManager.prewarmHero(), { passive: true, once: true });
+        el.addEventListener('touchstart', () => aboutVideoManager.prewarmHero(), { passive: true, once: true });
+      }
     });
 
     document.getElementById('watchDmcaLink')?.addEventListener('click', () => {
@@ -7948,20 +8213,6 @@
     renderSpotlight();
     renderAnimeGrid();
     renderSongsGrid();
-
-    // Pre-warm music thumbnails and player backgrounds for instant rendering
-    (() => {
-      const urls = new Set();
-      songsData.forEach(song => {
-        if (song.thumbnailUrl) urls.add(song.thumbnailUrl);
-        if (song.audioBackgroundUrl) urls.add(song.audioBackgroundUrl);
-      });
-      urls.forEach(src => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = src;
-      });
-    })();
   </script>
 </body>
 </html>
