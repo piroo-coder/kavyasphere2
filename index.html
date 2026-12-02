@@ -16,6 +16,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/thumbs/a1.webp" />
+  <link rel="preload" as="image" href="/thumbs/a2.webp" />
+  <link rel="preload" as="image" href="/thumbs/a3.webp" />
+  <link rel="preload" as="image" href="/thumbs/a4.webp" />
+  <link rel="preload" as="image" href="/thumbs/a5.webp" />
+  <link rel="preload" as="image" href="/thumbs/a6.webp" />
+  <link rel="preload" as="image" href="/thumbs/s1.webp" />
+  <link rel="preload" as="image" href="/thumbs/s2.webp" />
+  <link rel="preload" as="image" href="/thumbs/s3.webp" />
 
   <style>
     :root {
@@ -3917,7 +3926,7 @@
       {
         id: 'a1',
         title: 'Suzume',
-        image: 'https://wallpapers.com/images/hd/suzume-anime-movie-poster-69doru0ca93nyhwn.jpg',
+        image: '/thumbs/a1.webp',
         mediaUrl: 'https://www.bilibili.tv/en/video/4788517072279040',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
@@ -4048,7 +4057,7 @@
       {
         id: 'a2',
         title: 'I Want to Eat Your Pancreas',
-        image: 'https://wallpapercave.com/wp/wp5496669.jpg',
+        image: '/thumbs/a2.webp',
         mediaUrl: 'https://app.videas.fr/embed/media/69469d2b-d21b-4636-94d2-b6613c005089/',
         creator: "Shin'ichirō Ushijima",
         writers: "Shin'ichirō Ushijima",
@@ -4172,7 +4181,7 @@
       {
         id: 'a3',
         title: 'The Garden of Words',
-        image: 'https://wallpaperaccess.com/full/970464.jpg',
+        image: '/thumbs/a3.webp',
         mediaUrl: 'https://vimeo.com/855974784?fl=pl&fe=sh',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
@@ -4296,7 +4305,7 @@
       {
         id: 'a4',
         title: 'A Silent Voice',
-        image: 'https://wallpapercave.com/wp/wp5165277.jpg',
+        image: '/thumbs/a4.webp',
         mediaUrl: 'https://www.dropbox.com/scl/fi/wo0nqqg27jckoym42v8hc/a-silent-voice.mp4?rlkey=nl6cmtjct02abzjtebje4ouy2&st=z3n2evlg&dl=0',
         creator: 'Naoko Yamada',
         writers: 'Reiko Yoshida',
@@ -4421,7 +4430,7 @@
       {
         id: 'a5',
         title: 'Your Name',
-        image: 'https://4kwallpapers.com/images/walls/thumbs_3t/14943.jpg',
+        image: '/thumbs/a5.webp',
         mediaUrl: 'https://www.bilibili.tv/en/video/2045110370?bstar_from=bstar-web.ugc-video-detail.related-recommend.all',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
@@ -4546,7 +4555,7 @@
       {
         id: 'a6',
         title: 'Weathering with You',
-        image: 'https://wallpapercave.com/wp/wp9111767.jpg',
+        image: '/thumbs/a6.webp',
         mediaUrl: 'https://www.bilibili.tv/en/video/4786598062067200?bstar_from=bstar-web.homepage.recommend.all',
         creator: 'Makoto Shinkai',
         writers: 'Makoto Shinkai',
@@ -4673,8 +4682,8 @@
         title: 'Suzume Theme Song',
         creator: 'Radwimps',
         genre: ['J-Pop', 'Soundtrack'],
-        thumbnailUrl: 'https://wallpapercave.com/wp/wp12664354.jpg',
-        audioBackgroundUrl: 'https://images5.alphacoders.com/131/thumb-1920-1311599.jpg',
+        thumbnailUrl: '/thumbs/s1.webp',
+        audioBackgroundUrl: '/thumbs/s1-bg.webp',
         mediaUrl: 'https://www.youtube.com/watch?v=m3w1mUXtCj0'
       },
       {
@@ -4682,8 +4691,8 @@
         title: 'Fir Bhi Tumko Chahunga',
         creator: 'Arijit Singh',
         genre: ['Bollywood', 'Romantic'],
-        thumbnailUrl: 'https://wallpapers.com/images/hd/a-silent-voice-crying-couple-2hrblheq4u5w4q8c.jpg',
-        audioBackgroundUrl: 'https://wallpapercat.com/w/full/0/2/d/874883-1920x1080-desktop-1080p-a-silent-voice-anime-wallpaper-photo.jpg',
+        thumbnailUrl: '/thumbs/s2.webp',
+        audioBackgroundUrl: '/thumbs/s2-bg.webp',
         mediaUrl: 'https://www.youtube.com/watch?v=jQdDpRTVe9k'
       },
       {
@@ -4691,8 +4700,8 @@
         title: 'Zara Zara Behekta Hai',
         creator: 'Bombay Jayashri',
         genre: ['Bollywood', 'Romantic'],
-        thumbnailUrl: 'https://wallpapercave.com/wp/wp9190577.jpg',
-        audioBackgroundUrl: 'https://wallpaperaccess.com/full/970464.jpg',
+        thumbnailUrl: '/thumbs/s3.webp',
+        audioBackgroundUrl: '/thumbs/s3-bg.webp',
         mediaUrl: 'https://www.youtube.com/watch?v=NeXbmEnpSz0'
       }
     ];
@@ -4826,7 +4835,7 @@
       return `
         <div class="spotlight-slide">
           <div class="spotlight-slide-bg" aria-hidden="true">
-            <img src="${film.image}" alt="" referrerpolicy="no-referrer" />
+            <img src="${film.image}" alt="" decoding="async" fetchpriority="high" />
           </div>
           <div class="spotlight-copy">
             <div class="kicker">Featured Cinema Study</div>
@@ -4838,7 +4847,7 @@
             </div>
           </div>
           <div class="spotlight-visual">
-            <img src="${film.image}" alt="${film.title}" referrerpolicy="no-referrer"
+            <img src="${film.image}" alt="${film.title}" decoding="async" fetchpriority="high"
                  onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#171b2b,#0a0c14)'" />
             <div class="spotlight-visual-badge">★ ${film.imdbRating} IMDb</div>
           </div>
@@ -5520,7 +5529,7 @@
       animeGrid.innerHTML = list.map(film => `
         <article class="film-card" data-film-id="${film.id}" tabindex="0" role="button" aria-label="View details for ${film.title}">
           <div class="film-poster">
-            <img src="${film.image}" alt="${film.title}" referrerpolicy="no-referrer" loading="lazy"
+            <img src="${film.image}" alt="${film.title}" loading="eager" decoding="async" fetchpriority="high"
                  onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#171b2b,#090b12)'" />
             <div class="film-poster-scrim"></div>
             <div class="film-poster-bar">
@@ -6844,7 +6853,7 @@
                 </button>
               ` : `
                 <button type="button" class="song-cover-btn" data-play-song="${song.id}" aria-label="Play ${song.title} inline">
-                  <img src="${song.thumbnailUrl}" alt="${song.title}" referrerpolicy="no-referrer" loading="lazy" />
+                  <img src="${song.thumbnailUrl}" alt="${song.title}" loading="eager" decoding="async" fetchpriority="high" />
                   <div class="song-cover-scrim"></div>
                   <div class="song-play-circle">${ICONS.play}</div>
                 </button>
@@ -7366,55 +7375,43 @@
       setDmcaStatus('sending', `Sending your DMCA takedown notice directly to ${DMCA_CONTACT_EMAIL}...`);
 
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DMCA_CONTACT_EMAIL)}`, {
+        const res = await fetch('/api/mail/send', {
           method: 'POST',
+          keepalive: true,
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           body: JSON.stringify({
+            kind: 'dmca',
             name,
             email,
-            _replyto: email,
-            _subject: `DMCA Takedown Notice: ${target} — KavyaSphere`,
-            _template: 'table',
-            _captcha: 'false',
-            target_content: target,
-            copyrighted_work_details: work,
-            sworn_statement: 'Confirmed under penalty of perjury',
-            submitted_date: new Date().toISOString(),
-            notice_text: notice
+            target,
+            work,
+            notice
           })
         });
 
         const payload = await res.json().catch(() => ({}));
-        const delivered = res.ok && (payload.success === true || payload.success === 'true');
-
-        if (delivered) {
+        if (res.ok && payload.ok) {
           setDmcaStatus('sent', `Delivered directly to ${DMCA_CONTACT_EMAIL}. Kavya will review your notice and remove verified content within 24–48 hours.`);
           showToast('DMCA notice sent directly to Kavya');
           dmcaTakedownForm.reset();
         } else {
-          const msg = typeof payload.message === 'string' && payload.message.trim()
-            ? payload.message.trim()
-            : 'Direct mail relay could not confirm delivery yet.';
-          const needsActivation = /activat|confirm/i.test(msg);
-          setDmcaStatus(
-            'error',
-            needsActivation
-              ? `First-time mail relay activation was sent to ${DMCA_CONTACT_EMAIL}. Once confirmed by the owner, future forms deliver automatically. You can also send immediately via Open Email App below.`
-              : `${msg} Please use Open Email App or Copy Notice Text to send directly to ${DMCA_CONTACT_EMAIL}.`
-          );
+          const msg = typeof payload.error === 'string' && payload.error.trim()
+            ? payload.error.trim()
+            : 'Please check your notice details and try again.';
+          setDmcaStatus('error', `${msg} You can also send immediately via Open Email App below.`);
           if (openDmcaMailtoBtn) openDmcaMailtoBtn.style.display = 'inline-flex';
-          showToast('Use Open Email App backup if needed');
+          showToast('Check notice details');
         }
       } catch (err) {
         setDmcaStatus(
           'error',
-          `Direct delivery was blocked by network or browser privacy settings. Click Open Email App or Copy Notice Text to send directly to ${DMCA_CONTACT_EMAIL}.`
+          `Could not reach the delivery endpoint. Click Open Email App or Copy Notice Text to send directly to ${DMCA_CONTACT_EMAIL}.`
         );
         if (openDmcaMailtoBtn) openDmcaMailtoBtn.style.display = 'inline-flex';
-        showToast('Network blocked relay — email backup ready');
+        showToast('Use Open Email App backup if needed');
       } finally {
         if (dmcaSubmitBtn) {
           dmcaSubmitBtn.disabled = false;
@@ -7476,57 +7473,42 @@
       setFbStatus('sending', 'Sending your review and suggestions directly to Kavya...');
 
       try {
-        const bodyData = {
-          name,
-          category,
-          rating,
-          suggestions_description: details,
-          _subject: `KavyaSphere ${category} (${rating}) from ${name}`,
-          _template: 'table',
-          _captcha: 'false',
-          submitted_date: new Date().toISOString(),
-          full_message: summary
-        };
-        if (email) {
-          bodyData.email = email;
-          bodyData._replyto = email;
-        }
-
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DMCA_CONTACT_EMAIL)}`, {
+        const res = await fetch('/api/mail/send', {
           method: 'POST',
+          keepalive: true,
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify(bodyData)
+          body: JSON.stringify({
+            kind: 'review',
+            name,
+            email,
+            category,
+            rating,
+            details,
+            summary
+          })
         });
 
         const payload = await res.json().catch(() => ({}));
-        const delivered = res.ok && (payload.success === true || payload.success === 'true');
-
-        if (delivered) {
+        if (res.ok && payload.ok) {
           setFbStatus('sent', 'Thank you! Your review and suggestions have been sent directly to Kavya.');
           showToast('Review & suggestions sent to Kavya');
           feedbackForm.reset();
         } else {
-          const msg = typeof payload.message === 'string' && payload.message.trim()
-            ? payload.message.trim()
-            : 'Direct relay could not confirm delivery yet.';
-          const needsActivation = /activat|confirm/i.test(msg);
-          setFbStatus(
-            'error',
-            needsActivation
-              ? 'First-time mail relay activation was triggered for the site owner. Once confirmed by Kavya, suggestions will deliver automatically.'
-              : `${msg} You can copy your message below or try again shortly.`
-          );
-          showToast('Could not confirm delivery yet');
+          const msg = typeof payload.error === 'string' && payload.error.trim()
+            ? payload.error.trim()
+            : 'Please check your review fields and try again.';
+          setFbStatus('error', msg);
+          showToast('Check review details');
         }
       } catch (err) {
         setFbStatus(
           'error',
-          'Direct delivery was blocked by network or browser privacy settings. Please copy your message below or try again later.'
+          'Could not reach the delivery endpoint. Please copy your message below or try again shortly.'
         );
-        showToast('Network blocked delivery');
+        showToast('Could not reach delivery endpoint');
       } finally {
         if (fbSubmitBtn) {
           fbSubmitBtn.disabled = false;
@@ -7622,6 +7604,20 @@
     renderSpotlight();
     renderAnimeGrid();
     renderSongsGrid();
+
+    // Pre-warm music thumbnails and player backgrounds for instant rendering
+    (() => {
+      const urls = new Set();
+      songsData.forEach(song => {
+        if (song.thumbnailUrl) urls.add(song.thumbnailUrl);
+        if (song.audioBackgroundUrl) urls.add(song.audioBackgroundUrl);
+      });
+      urls.forEach(src => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    })();
   </script>
 </body>
 </html>
