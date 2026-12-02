@@ -36,11 +36,19 @@
       --border-hairline: rgba(255, 255, 255, 0.15);
       --border-strong: rgba(255, 255, 255, 0.3);
       --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-      --text-primary: #f5f7fb;
-      --text-secondary: rgba(229, 235, 247, 0.78);
-      --text-muted: rgba(198, 208, 230, 0.58);
+      --text-primary: #eaf1ff;
+      --text-secondary: rgba(214, 228, 250, 0.84);
+      --text-muted: rgba(168, 188, 226, 0.68);
       --accent-rose: #fb7185;
       --accent-indigo: #818cf8;
+      --accent-sky: #7dd3fc;
+      --accent-mint: #6ee7b7;
+      --accent-amber: #fde68a;
+      --accent-violet: #c4b5fd;
+      --grad-brand: linear-gradient(125deg, #f0f9ff 10%, #bae6fd 54%, #fda4af 100%);
+      --grad-heading: linear-gradient(122deg, #f0f9ff 8%, #93c5fd 52%, #e9d5ff 96%);
+      --grad-rose-gold: linear-gradient(120deg, #fff1f2 12%, #fde68a 54%, #fda4af 94%);
+      --grad-mint-sky: linear-gradient(120deg, #ecfdf5 10%, #6ee7b7 56%, #7dd3fc 96%);
       --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -173,7 +181,11 @@
       font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .nav-center {
@@ -189,7 +201,7 @@
     .nav-item {
       background: transparent;
       border: 1px solid transparent;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(199, 210, 254, 0.72);
       font-family: var(--font-sans);
       font-size: 0.85rem;
       font-weight: 500;
@@ -202,36 +214,37 @@
     }
 
     .nav-item:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
+      color: #bae6fd;
+      background: rgba(125, 211, 252, 0.08);
     }
 
     .nav-item.active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.16), rgba(251, 113, 133, 0.12));
+      border-color: rgba(186, 230, 253, 0.26);
       box-shadow: var(--glass-specular);
     }
 
     .nav-action {
       padding: 0.5rem 1.05rem;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.16), rgba(129, 140, 248, 0.14));
       box-shadow: var(--glass-specular);
-      color: #fff;
+      color: #ffe4e6;
       font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
     }
 
     .nav-action:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.26);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.26), rgba(129, 140, 248, 0.22));
+      border-color: rgba(253, 164, 175, 0.52);
+      color: #fff1f2;
       transform: translateY(-1px);
     }
 
@@ -357,10 +370,10 @@
     .kicker {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.62);
+      color: var(--accent-sky);
     }
 
     .hero-headline {
@@ -370,13 +383,17 @@
       letter-spacing: -0.03em;
       line-height: 1.12;
       text-wrap: balance;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-heading);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-desc {
       font-size: 0.94rem;
       line-height: 1.6;
-      color: var(--text-secondary);
+      color: rgba(219, 234, 254, 0.86);
       max-width: 54ch;
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -386,7 +403,7 @@
 
     .spotlight-meta {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: #a5b4fc;
       font-family: var(--font-mono);
       white-space: nowrap;
       overflow: hidden;
@@ -403,21 +420,22 @@
     .btn-primary-glass {
       padding: 0.72rem 1.4rem;
       border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+      border: 1px solid rgba(186, 230, 253, 0.34);
+      background: linear-gradient(145deg, rgba(125, 211, 252, 0.22), rgba(129, 140, 248, 0.12));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.7);
-      color: #fff;
+      color: #e0f2fe;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s var(--ease-out), border-color 0.2s;
+      transition: background 0.2s, transform 0.2s var(--ease-out), border-color 0.2s, color 0.2s;
     }
 
     .btn-primary-glass:hover {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.13));
-      border-color: rgba(255, 255, 255, 0.45);
+      background: linear-gradient(145deg, rgba(125, 211, 252, 0.34), rgba(251, 113, 133, 0.2));
+      border-color: rgba(253, 164, 175, 0.5);
+      color: #fff1f2;
       transform: translateY(-1px);
     }
 
@@ -545,9 +563,13 @@
     .section-heading {
       font-family: var(--font-display);
       font-size: 1.35rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .controls-right {
@@ -576,7 +598,7 @@
     .filter-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--text-muted);
+      color: rgba(186, 204, 240, 0.72);
       font-size: 0.79rem;
       font-weight: 500;
       padding: 0.45rem 0.9rem;
@@ -587,11 +609,11 @@
       transition: all 0.2s;
     }
 
-    .filter-btn:hover { color: #fff; }
+    .filter-btn:hover { color: #bae6fd; }
     .filter-btn.active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.22);
+      color: #e0f2fe;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.2), rgba(251, 113, 133, 0.14));
+      border-color: rgba(186, 230, 253, 0.3);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
@@ -964,26 +986,30 @@
       gap: 0.5rem;
       padding: 0.42rem 0.7rem;
       border-radius: 11px;
-      background: rgba(10, 13, 24, 0.55);
+      background: rgba(10, 13, 24, 0.62);
       backdrop-filter: blur(14px) saturate(160%);
       -webkit-backdrop-filter: blur(14px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.92);
+      color: #bae6fd;
     }
 
     .film-title {
       font-family: var(--font-display);
       font-size: 1.22rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-heading);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 0.3rem;
     }
 
     .film-meta {
       font-size: 0.76rem;
-      color: var(--text-muted);
+      color: #a5b4fc;
       margin-bottom: 0.55rem;
       white-space: nowrap;
       overflow: hidden;
@@ -993,7 +1019,7 @@
     .film-teaser {
       font-size: 0.86rem;
       line-height: 1.5;
-      color: var(--text-secondary);
+      color: rgba(214, 228, 250, 0.82);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1010,7 +1036,7 @@
       align-items: center;
       font-size: 0.78rem;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
+      color: #bae6fd;
     }
 
     /* ---------- SHORTS (Phone & PC + Synced Ambient Video) ---------- */
@@ -1346,6 +1372,7 @@
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.88rem;
+      color: #fecdd3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1355,7 +1382,7 @@
       font-size: 0.86rem;
       font-weight: 500;
       line-height: 1.4;
-      color: rgba(255, 255, 255, 0.94);
+      color: #e0f2fe;
       margin-bottom: 0.55rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1371,9 +1398,9 @@
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.22);
       font-size: 0.7rem;
-      color: rgba(255, 255, 255, 0.9);
+      color: #bae6fd;
       max-width: 190px;
     }
 
@@ -1407,7 +1434,7 @@
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
+      color: #e0f2fe;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1416,15 +1443,16 @@
     }
 
     .short-action-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .short-action-btn.liked { background: #e11d48; border-color: #fb7185; }
-    .short-action-btn.comment-active { background: #6366f1; border-color: #818cf8; }
+    .short-action-btn.liked { background: #e11d48; border-color: #fb7185; color: #fff1f2; }
+    .short-action-btn.comment-active { background: #6366f1; border-color: #818cf8; color: #eef2ff; }
 
     .short-action-label {
       font-family: var(--font-mono);
       font-size: 0.66rem;
       font-weight: 600;
-      color: #fff;
+      color: #c7d2fe;
     }
+    .short-action-label.short-like-count { color: #fecdd3; }
 
     .comment-form {
       display: none;
@@ -1518,10 +1546,10 @@
       z-index: 35;
       background: rgba(10, 12, 20, 0.76);
       backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.28);
       padding: 0.5rem 1rem;
       border-radius: 12px;
-      color: #fff;
+      color: #e0f2fe;
       font-size: 0.84rem;
       max-width: 82%;
       white-space: nowrap;
@@ -1565,9 +1593,9 @@
       margin-top: 1.5rem;
       padding: 0.7rem 1.45rem;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      color: #bae6fd;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
@@ -1625,7 +1653,7 @@
       border-radius: 999px;
       background: rgba(251, 113, 133, 0.16);
       border: 1px solid rgba(251, 113, 133, 0.55);
-      color: #fff;
+      color: #fecdd3;
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
@@ -1636,9 +1664,9 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: #bae6fd;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1647,9 +1675,9 @@
     .np-btn.primary {
       width: 42px;
       height: 42px;
-      background: #fff;
+      background: linear-gradient(135deg, #bae6fd 0%, #c7d2fe 55%, #fecdd3 100%);
       color: #06070b;
-      border-color: #fff;
+      border-color: rgba(186, 230, 253, 0.7);
     }
 
     .songs-grid {
@@ -1704,7 +1732,7 @@
       -webkit-backdrop-filter: blur(18px) saturate(180%);
       border: 1px solid rgba(251, 113, 133, 0.65);
       box-shadow: var(--glass-specular), 0 8px 24px rgba(0, 0, 0, 0.55);
-      color: #fff;
+      color: #fecdd3;
       font-family: var(--font-sans);
       font-size: 0.75rem;
       font-weight: 600;
@@ -1734,10 +1762,10 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: rgba(10, 12, 20, 0.62);
+      background: rgba(10, 14, 24, 0.68);
       backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff;
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      color: #e0f2fe;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1754,30 +1782,97 @@
     .song-play-inline-btn {
       padding: 0.5rem 1rem;
       border-radius: 10px;
-      border: 1px solid var(--border-hairline);
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      background: rgba(125, 211, 252, 0.08);
+      color: #bae6fd;
       font-size: 0.78rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .song-play-inline-btn:hover {
+      background: rgba(125, 211, 252, 0.16);
+      border-color: rgba(186, 230, 253, 0.42);
+      color: #e0f2fe;
     }
     .song-play-inline-btn.active {
-      background: #fff;
+      background: linear-gradient(135deg, #e0f2fe, #fecdd3);
       color: #06070b;
-      border-color: #fff;
+      border-color: #e0f2fe;
     }
 
-    /* ---------- ABOUT PAGE — COMPLETELY REDESIGNED ARCHITECTURAL BENTO DOSSIER ---------- */
+    /* ---------- ABOUT PAGE — AMBIENT CINEMA LIVE WALLPAPERS + COLORFUL ARCHITECTURAL DOSSIER ---------- */
     .about-dossier {
       max-width: 1220px;
       margin: 0 auto;
       padding: 2.5rem 2rem 5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.75rem;
+    }
+
+    /* Live Wallpaper Ambient Halo Wrappers (YT-Shorts-inspired real-time glow behind every wallpaper) */
+    .lw-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lw-outer-glow {
+      position: absolute;
+      inset: -24px;
+      z-index: 0;
+      border-radius: 34px;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.88;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      background:
+        radial-gradient(circle at 22% 30%, var(--lw-glow-a, rgba(99, 102, 241, 0.42)), transparent 60%),
+        radial-gradient(circle at 78% 74%, var(--lw-glow-b, rgba(251, 113, 133, 0.36)), transparent 62%);
+      filter: blur(42px) saturate(215%) brightness(1.16);
+      transition: opacity 0.45s ease;
+    }
+
+    .lw-slot-sub .lw-outer-glow {
+      inset: -16px;
+      border-radius: 26px;
+      opacity: 0.82;
+      filter: blur(30px) saturate(210%) brightness(1.15);
+    }
+
+    .lw-slot:hover .lw-outer-glow {
+      opacity: 1;
+    }
+
+    .lw-ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .lw-ambient-canvas.is-ambient-live {
+      opacity: 0.96;
+    }
+
+    .lw-ambient-canvas.is-inner {
+      z-index: 0;
+      transform: scale(1.18) translateZ(0);
+      filter: blur(26px) saturate(205%) brightness(1.12);
+    }
+
+    .lw-ambient-canvas.is-inner.is-ambient-live {
+      opacity: 0.72;
     }
 
     .dossier-split {
@@ -1791,9 +1886,11 @@
       border-radius: 26px;
       overflow: hidden;
       position: relative;
+      z-index: 1;
+      flex: 1;
       min-height: 480px;
       background: #0c0e16;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid rgba(199, 210, 254, 0.22);
       box-shadow: var(--glass-specular), 0 28px 60px -24px rgba(0, 0, 0, 0.85);
     }
 
@@ -1807,7 +1904,7 @@
     .dossier-portrait-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(6, 7, 11, 0.92) 0%, rgba(6, 7, 11, 0.2) 45%, transparent 100%);
+      background: linear-gradient(to top, rgba(6, 7, 14, 0.92) 0%, rgba(12, 14, 28, 0.22) 45%, transparent 100%);
       pointer-events: none;
     }
 
@@ -1824,6 +1921,8 @@
 
     .dossier-main-panel {
       position: relative;
+      z-index: 1;
+      flex: 1;
       overflow: hidden;
       border-radius: 26px;
       padding: 0;
@@ -1836,7 +1935,7 @@
     .hobbies-showcase.glass-box {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      background-color: rgba(13, 17, 29, 0.88);
+      background-color: rgba(11, 15, 27, 0.86);
     }
 
     .dossier-hero-stage {
@@ -1849,8 +1948,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
-      border-bottom: 1px solid var(--border-hairline);
-      background: radial-gradient(ellipse at 30% 25%, rgba(99, 102, 241, 0.22), transparent 55%), #070910;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.16);
+      background:
+        radial-gradient(ellipse at 25% 22%, rgba(99, 102, 241, 0.28), transparent 56%),
+        radial-gradient(ellipse at 78% 78%, rgba(56, 189, 248, 0.22), transparent 56%),
+        #070910;
       contain: layout paint style;
     }
 
@@ -1863,6 +1965,8 @@
     }
 
     .dossier-bg-video {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1876,23 +1980,24 @@
     }
 
     .dossier-bg-video.is-ready {
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     .dossier-bg-scrim {
       position: absolute;
       inset: 0;
+      z-index: 2;
       background: linear-gradient(
         to bottom,
-        rgba(6, 8, 16, 0.78) 0%,
-        rgba(6, 8, 16, 0.16) 46%,
-        rgba(6, 8, 16, 0.84) 100%
+        rgba(6, 8, 18, 0.72) 0%,
+        rgba(8, 12, 26, 0.14) 46%,
+        rgba(6, 8, 18, 0.82) 100%
       );
     }
 
     .dossier-header-row {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
@@ -1907,32 +2012,46 @@
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 0.45rem;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+      filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.55));
     }
 
     .dossier-subline {
       font-family: var(--font-mono);
       font-size: 0.78rem;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(226, 232, 240, 0.82);
+      color: #a5b4fc;
+      background: linear-gradient(90deg, #7dd3fc 0%, #c4b5fd 52%, #fda4af 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .dossier-quote {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       font-size: 1.2rem;
       line-height: 1.55;
-      color: rgba(248, 250, 252, 0.96);
-      font-weight: 400;
+      color: #fef3c7;
+      background: linear-gradient(120deg, #fef3c7 12%, #bae6fd 56%, #fecdd3 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 500;
       max-width: 44ch;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.75));
     }
 
     .dossier-lower-body {
-      padding: 1.5rem 2.25rem 2rem;
+      position: relative;
+      padding: 1.5rem 2.1rem 1.85rem;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -1944,13 +2063,16 @@
       z-index: 1;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 1rem;
+      gap: 1.15rem;
     }
 
     .dossier-subbox {
+      position: relative;
+      z-index: 1;
+      flex: 1;
       border-radius: 18px;
       padding: 1.25rem 1.35rem;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(12, 16, 30, 0.76);
       border: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
@@ -1963,14 +2085,15 @@
       position: relative;
       overflow: hidden;
       contain: layout paint style;
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.14), rgba(15, 23, 42, 0.72));
-      border-color: rgba(251, 113, 133, 0.32);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(15, 23, 42, 0.76));
+      border-color: rgba(251, 113, 133, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .dossier-subbox.aim-love {
       min-height: 155px;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.14), rgba(19, 13, 28, 0.72));
-      border-color: rgba(251, 113, 133, 0.3);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(24, 14, 38, 0.76));
+      border-color: rgba(244, 114, 182, 0.36);
     }
 
     .subbox-bg-video-layer {
@@ -1983,6 +2106,8 @@
     }
 
     .subbox-bg-video {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1996,7 +2121,7 @@
     }
 
     .subbox-bg-video.is-ready {
-      opacity: 0.62;
+      opacity: 0.66;
     }
 
     .dossier-subbox.aim-love .subbox-bg-video {
@@ -2004,26 +2129,27 @@
     }
 
     .dossier-subbox.aim-love .subbox-bg-video.is-ready {
-      opacity: 0.68;
+      opacity: 0.72;
     }
 
     .subbox-bg-scrim {
       position: absolute;
       inset: 0;
+      z-index: 2;
       background: linear-gradient(
         135deg,
-        rgba(12, 8, 16, 0.78) 0%,
-        rgba(24, 10, 20, 0.48) 52%,
-        rgba(10, 12, 22, 0.82) 100%
+        rgba(12, 8, 16, 0.76) 0%,
+        rgba(24, 10, 20, 0.44) 52%,
+        rgba(10, 12, 22, 0.8) 100%
       );
     }
 
     .dossier-subbox.aim-love .subbox-bg-scrim {
       background: linear-gradient(
         135deg,
-        rgba(14, 8, 18, 0.72) 0%,
-        rgba(36, 12, 26, 0.42) 52%,
-        rgba(12, 10, 22, 0.78) 100%
+        rgba(14, 8, 18, 0.7) 0%,
+        rgba(36, 12, 26, 0.38) 52%,
+        rgba(12, 10, 22, 0.76) 100%
       );
     }
 
@@ -2034,16 +2160,21 @@
     .dossier-subbox.aim-love .subbox-title,
     .dossier-subbox.aim-love .subbox-copy {
       position: relative;
-      z-index: 1;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      z-index: 3;
+      filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.72));
     }
 
     .subbox-label {
       font-family: var(--font-mono);
       font-size: 0.7rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--text-muted);
+      color: #fda4af;
+    }
+
+    .dossier-subbox.aim-love .subbox-label {
+      color: #f9a8d4;
     }
 
     .subbox-title {
@@ -2051,25 +2182,40 @@
       font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #ffe4e6;
+      background: var(--grad-rose-gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dossier-subbox.aim-love .subbox-title {
+      background: linear-gradient(120deg, #fff1f2 10%, #e9d5ff 55%, #bae6fd 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subbox-copy {
       font-size: 0.84rem;
       line-height: 1.55;
-      color: var(--text-secondary);
+      color: rgba(255, 228, 236, 0.88);
     }
 
     /* ---------- HOBBIES REDESIGN (2x2 Bento Showcase + Study Footnote) ---------- */
     .hobbies-showcase {
+      position: relative;
       border-radius: 26px;
-      padding: 1.75rem;
+      padding: 1.85rem;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.5rem;
+      overflow: visible;
     }
 
     .hobbies-header {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -2084,25 +2230,33 @@
       font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hobbies-mosaic {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 1.15rem;
     }
 
     .hobby-tile {
       position: relative;
+      z-index: 1;
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 1.15rem;
-      min-height: 128px;
+      min-height: 132px;
       padding: 1.25rem 1.35rem;
       border-radius: 20px;
-      background: rgba(12, 16, 28, 0.72);
-      border: 1px solid var(--border-hairline);
+      background: rgba(12, 16, 28, 0.78);
+      border: 1px solid var(--hobby-border, var(--border-hairline));
       box-shadow: var(--glass-specular);
       overflow: hidden;
       contain: layout paint style;
@@ -2116,16 +2270,16 @@
       top: 18%;
       bottom: 18%;
       width: 3px;
-      z-index: 2;
+      z-index: 3;
       border-radius: 0 4px 4px 0;
       background: var(--hobby-accent, #93c5fd);
-      opacity: 0.82;
+      opacity: 0.88;
     }
 
     .hobby-tile:hover {
       transform: translateY(-2px);
-      background: rgba(20, 26, 44, 0.8);
-      border-color: var(--border-strong);
+      background: rgba(20, 26, 44, 0.84);
+      border-color: var(--hobby-accent, var(--border-strong));
     }
 
     .hobby-tile .subbox-bg-video {
@@ -2133,21 +2287,21 @@
     }
 
     .hobby-tile .subbox-bg-video.is-ready {
-      opacity: 0.56;
+      opacity: 0.62;
     }
 
     .hobby-tile .subbox-bg-scrim {
       background: linear-gradient(
         120deg,
-        rgba(8, 10, 18, 0.82) 0%,
-        rgba(12, 16, 28, 0.48) 55%,
-        rgba(8, 10, 18, 0.78) 100%
+        rgba(8, 10, 18, 0.8) 0%,
+        rgba(12, 16, 28, 0.44) 55%,
+        rgba(8, 10, 18, 0.76) 100%
       );
     }
 
     .hobby-badge {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       width: 56px;
       height: 56px;
       border-radius: 16px;
@@ -2162,13 +2316,13 @@
 
     .hobby-body {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       min-width: 0;
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 0.3rem;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+      filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.72));
     }
 
     .hobby-meta-row {
@@ -2180,21 +2334,26 @@
 
     .hobby-name {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--hobby-accent, #e0f2fe);
+      background: var(--hobby-title-grad, linear-gradient(120deg, #f0f9ff 15%, #93c5fd 95%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hobby-num {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--hobby-accent, #93c5fd);
     }
 
     .hobby-note {
       font-size: 0.86rem;
       line-height: 1.5;
-      color: var(--text-secondary);
+      color: var(--hobby-note-color, rgba(219, 234, 254, 0.88));
     }
 
     @keyframes studyGlowPulse {
@@ -2217,6 +2376,8 @@
 
     .study-footnote {
       position: relative;
+      z-index: 1;
+      flex: 1;
       overflow: hidden;
       contain: layout paint style;
       min-height: clamp(320px, 44vw, 520px);
@@ -2250,11 +2411,11 @@
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.28), transparent 46%),
-        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.24), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(244, 63, 94, 0.26), transparent 46%),
+        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.22), transparent 46%),
         radial-gradient(circle at 52% 50%, rgba(251, 191, 36, 0.1), transparent 55%);
       will-change: opacity;
       animation: studyGlowPulse 6s ease-in-out infinite;
@@ -2264,7 +2425,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
       border-radius: inherit;
       background: linear-gradient(
@@ -2300,7 +2461,7 @@
 
     .study-footnote-top {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2309,7 +2470,7 @@
 
     .study-footnote-tag {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -2337,7 +2498,7 @@
 
     .study-footnote-body {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       gap: 0.4rem;
@@ -2346,13 +2507,13 @@
 
     .study-footnote-text {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       font-family: var(--font-display);
       font-size: clamp(1.6rem, 3.2vw, 2.55rem);
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -0.03em;
-      background: linear-gradient(120deg, #ffffff 12%, #fde68a 52%, #fda4af 90%);
+      background: linear-gradient(120deg, #fff1f2 12%, #fde68a 52%, #fda4af 90%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -2397,9 +2558,9 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: #bae6fd;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2472,7 +2633,7 @@
       border-radius: 11px;
       border: 1px solid rgba(251, 113, 133, 0.52);
       background: linear-gradient(145deg, rgba(251, 113, 133, 0.28), rgba(225, 29, 72, 0.14));
-      color: #fff;
+      color: #ffe4e6;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -2491,9 +2652,9 @@
       gap: 0.42rem;
       padding: 0.56rem 1rem;
       border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -2513,9 +2674,9 @@
       gap: 0.5rem;
       padding: 0.52rem 0.88rem;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(125, 211, 252, 0.08);
+      color: #bae6fd;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
@@ -2524,9 +2685,9 @@
 
     .card-details-btn:hover,
     .film-card:hover .card-details-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.3);
-      color: #fff;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), rgba(251, 113, 133, 0.14));
+      border-color: rgba(186, 230, 253, 0.4);
+      color: #e0f2fe;
     }
 
     /* ---------- COLORFUL SUMMARY HIGHLIGHTS & CHARACTER DOSSIER MODAL ---------- */
@@ -2584,7 +2745,7 @@
       border: 1px solid rgba(251, 191, 36, 0.25);
       font-size: 0.94rem;
       line-height: 1.68;
-      color: #fff;
+      color: #fef3c7;
     }
 
     .char-preview-card {
@@ -2706,10 +2867,10 @@
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 700;
-      color: #fff;
+      color: #e0f2fe;
       padding-bottom: 0.45rem;
       margin-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2793,8 +2954,8 @@
       border-radius: 14px;
       background: rgba(15, 18, 28, 0.94);
       backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      color: #bae6fd;
       font-size: 0.82rem;
       font-weight: 500;
       display: flex;
@@ -2825,20 +2986,20 @@
       justify-content: space-between;
       gap: 1rem;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: #94a3b8;
     }
 
     .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
     .footer-links button {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: #a5b4fc;
       font-size: 0.78rem;
       cursor: pointer;
       transition: color 0.2s;
     }
-    .footer-links button:hover,
-    .footer-links button.active { color: #fff; }
+    .footer-links button:hover { color: #bae6fd; }
+    .footer-links button.active { color: #fda4af; }
 
     /* ---------- LEGAL PAGES (COPYRIGHT & DMCA POLICY) ---------- */
     .legal-shell {
@@ -2866,14 +3027,18 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 0.55rem;
     }
 
     .legal-meta {
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      color: var(--text-muted);
+      color: #93c5fd;
       letter-spacing: 0.06em;
     }
 
@@ -2904,6 +3069,7 @@
     .legal-clause-num {
       font-family: var(--font-mono);
       font-size: 0.7rem;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-rose);
@@ -2914,13 +3080,20 @@
       font-size: 1.22rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: #e0f2fe;
+      background: var(--grad-heading);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .legal-copy {
       font-size: 0.9rem;
       line-height: 1.7;
-      color: var(--text-secondary);
+      color: rgba(214, 228, 250, 0.85);
+    }
+    .legal-copy strong {
+      color: #fde68a;
     }
 
     .legal-list {
@@ -2936,14 +3109,14 @@
       padding-left: 1.15rem;
       font-size: 0.87rem;
       line-height: 1.6;
-      color: var(--text-secondary);
+      color: rgba(203, 220, 248, 0.84);
     }
 
     .legal-list li::before {
       content: '—';
       position: absolute;
       left: 0;
-      color: var(--text-muted);
+      color: #7dd3fc;
     }
 
     .dmca-contact-grid {
@@ -2979,13 +3152,13 @@
       font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--text-muted);
+      color: #7dd3fc;
     }
 
     .dmca-detail-val {
       font-size: 0.88rem;
       font-weight: 600;
-      color: #fff;
+      color: #e0f2fe;
       word-break: break-word;
     }
 
@@ -3019,8 +3192,8 @@
       width: 100%;
       border-radius: 11px;
       background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      color: #e0f2fe;
       font-family: var(--font-sans);
       font-size: 0.84rem;
       padding: 0.62rem 0.85rem;
@@ -3030,7 +3203,7 @@
 
     .dmca-select option {
       background: #0e111b;
-      color: #fff;
+      color: #e0f2fe;
     }
 
     .dmca-textarea {
@@ -3126,11 +3299,24 @@
     }
 
     /* ---------- RESPONSIVE ---------- */
+    @media (min-width: 1280px) {
+      .lw-outer-glow {
+        inset: -28px;
+        filter: blur(48px) saturate(220%) brightness(1.18);
+      }
+      .lw-slot-sub .lw-outer-glow {
+        inset: -18px;
+        filter: blur(34px) saturate(215%) brightness(1.16);
+      }
+    }
+
     @media (max-width: 1180px) {
       .anime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dossier-split { grid-template-columns: 300px 1fr; }
       .dossier-hero-stage { padding: 1.5rem 1.75rem; }
       .dossier-lower-body { padding: 1.25rem 1.75rem 1.6rem; }
+      .lw-outer-glow { inset: -20px; filter: blur(34px) saturate(205%) brightness(1.14); }
+      .lw-slot-sub .lw-outer-glow { inset: -14px; filter: blur(26px) saturate(200%); }
     }
 
     @media (max-width: 980px) {
@@ -3197,6 +3383,9 @@
       .hobbies-mosaic { grid-template-columns: 1fr; }
       .study-footnote { min-height: 240px; padding: 1.35rem 1.35rem; border-radius: 18px; }
       .study-footnote-text { font-size: clamp(1.35rem, 5.5vw, 1.8rem); }
+      .lw-outer-glow { inset: -13px; border-radius: 26px; filter: blur(22px) saturate(190%) brightness(1.1); }
+      .lw-slot-sub .lw-outer-glow { inset: -10px; border-radius: 20px; filter: blur(18px) saturate(185%); }
+      .lw-ambient-canvas.is-inner { filter: blur(16px) saturate(185%); }
       .songs-grid { grid-template-columns: 1fr; }
       .modal-card { padding: 1.25rem; border-radius: 20px; }
     }
@@ -3358,7 +3547,7 @@
             <p class="kicker" style="margin-bottom:0.35rem">Listening Room</p>
             <h1 class="hero-headline" style="font-size:clamp(1.8rem,3vw,2.5rem)">Curated Soundtracks</h1>
           </div>
-          <p style="font-size:0.88rem;color:var(--text-secondary)">
+          <p style="font-size:0.88rem;color:var(--accent-sky)">
             Stream directly inline within this room.
           </p>
         </div>
@@ -3369,9 +3558,9 @@
             <div class="np-track">
               <div class="np-thumb" id="npThumb"></div>
               <div style="min-width:0">
-                <div style="font-family:var(--font-mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:0.15rem" id="npStatus">Now Playing</div>
-                <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="npTitle">—</div>
-                <div style="font-size:0.78rem;color:var(--text-secondary)" id="npArtist">—</div>
+                <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent-mint);margin-bottom:0.15rem" id="npStatus">Now Playing</div>
+                <div style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="npTitle">—</div>
+                <div style="font-size:0.78rem;color:#c7d2fe" id="npArtist">—</div>
               </div>
             </div>
             <div class="np-controls">
@@ -3398,104 +3587,125 @@
       </div>
     </section>
 
-    <!-- ABOUT PAGE (Completely Redesigned Executive Dossier for Kavya) -->
+    <!-- ABOUT PAGE (Completely Redesigned Executive Dossier for Kavya with Synced Ambient Glows) -->
     <section class="page" id="page-about">
       <div class="about-dossier">
         <div class="dossier-split">
-          <!-- Left: Tall Architectural Glass Portrait -->
-          <div class="dossier-portrait-card">
-            <img
-              src="https://imgs.search.brave.com/7C6aRlkHK-SGjAOetqQHmpiGQEPelDcBBgjndyDNCkY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzFiLzVm/L2U1LzFiNWZlNTBk/M2RhNWRjZGUzYjI3/YjNiYjBlZWJkNjg1/LmpwZw"
-              alt="Kavya"
-              decoding="async"
-              referrerpolicy="no-referrer"
-              onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(155deg,#181c2e,#0a0b12)';"
-            />
-            <div class="dossier-portrait-scrim"></div>
-            <div class="dossier-portrait-caption">
-              <div>
-                <div style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:0.25rem">
-                  01 / Creator Dossier
+          <!-- Left: Tall Architectural Glass Portrait with Ambient Rim -->
+          <div class="lw-slot">
+            <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(251,113,133,0.42);--lw-glow-b:rgba(129,140,248,0.44)"></div>
+            <div class="dossier-portrait-card">
+              <img
+                src="https://imgs.search.brave.com/7C6aRlkHK-SGjAOetqQHmpiGQEPelDcBBgjndyDNCkY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzFiLzVm/L2U1LzFiNWZlNTBk/M2RhNWRjZGUzYjI3/YjNiYjBlZWJkNjg1/LmpwZw"
+                alt="Kavya"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(155deg,#181c2e,#0a0b12)';"
+              />
+              <div class="dossier-portrait-scrim"></div>
+              <div class="dossier-portrait-caption">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#7dd3fc;margin-bottom:0.25rem">
+                    01 / Creator Dossier
+                  </div>
+                  <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:#ffe4e6;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">
+                    Kavya
+                  </div>
                 </div>
-                <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:#fff">
-                  Kavya
-                </div>
+                <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:600;color:#c7d2fe">
+                  KavyaSphere
+                </span>
               </div>
-              <span style="font-family:var(--font-mono);font-size:0.72rem;color:rgba(255,255,255,0.65)">
-                KavyaSphere
-              </span>
             </div>
           </div>
 
           <!-- Right: Structured 16:9 Live Wallpaper Hero Stage + Favourite Anime & Aim -->
-          <div class="dossier-main-panel glass-box">
-            <div class="dossier-hero-stage">
-              <div class="dossier-bg-video-layer" aria-hidden="true">
-                <video
-                  class="dossier-bg-video"
-                  id="dossierBgVideo"
-                  data-src="https://media.desktophut.com/previews/Hata-Motohiro-player.mp4"
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                ></video>
-                <div class="dossier-bg-scrim"></div>
-              </div>
-              <div class="dossier-header-row">
-                <div>
-                  <p class="kicker" style="margin-bottom:0.45rem">Personal Studio &amp; Manifesto</p>
-                  <h1 class="dossier-name">Kavya</h1>
-                  <p class="dossier-subline">Dreamer · Creator · Lover</p>
-                </div>
-                <button type="button" class="btn-primary-glass" data-nav="explore">
-                  Browse Archive
-                </button>
-              </div>
-
-              <blockquote class="dossier-quote">
-                &ldquo;just a little girl with big dreams and a heart full of stories.&rdquo;
-              </blockquote>
+          <div class="lw-slot">
+            <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(56,189,248,0.46);--lw-glow-b:rgba(129,140,248,0.44)">
+              <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="dossierBgVideo"></canvas>
             </div>
-
-            <div class="dossier-lower-body">
-              <div class="dossier-highlight-grid">
-                <div class="dossier-subbox demon-slayer">
-                  <div class="subbox-bg-video-layer" aria-hidden="true">
-                    <video
-                      class="subbox-bg-video"
-                      id="demonSlayerBgVideo"
-                      data-src="https://motionbgs.com/media/10326/muzan-kibutsuji-blood-veil.960x540.mp4"
-                      loop
-                      muted
-                      playsinline
-                      preload="none"
-                    ></video>
-                    <div class="subbox-bg-scrim"></div>
+            <div class="dossier-main-panel glass-box">
+              <div class="dossier-hero-stage">
+                <div class="dossier-bg-video-layer" aria-hidden="true">
+                  <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="dossierBgVideo"></canvas>
+                  <video
+                    class="dossier-bg-video"
+                    id="dossierBgVideo"
+                    data-src="https://media.desktophut.com/previews/Hata-Motohiro-player.mp4"
+                    loop
+                    muted
+                    playsinline
+                    preload="none"
+                  ></video>
+                  <div class="dossier-bg-scrim"></div>
+                </div>
+                <div class="dossier-header-row">
+                  <div>
+                    <p class="kicker" style="margin-bottom:0.45rem;color:#93c5fd">Personal Studio &amp; Manifesto</p>
+                    <h1 class="dossier-name">Kavya</h1>
+                    <p class="dossier-subline">Dreamer · Creator · Lover</p>
                   </div>
-                  <div class="subbox-label">Favourite Anime</div>
-                  <div class="subbox-title">Demon Slayer</div>
-                  <p class="subbox-copy">
-                    My all-time favourite anime is Demon Slayer — admired for its extraordinary ufotable artistry, unwavering family bond, and quiet courage under pressure.
-                  </p>
+                  <button type="button" class="btn-primary-glass" data-nav="explore">
+                    Browse Archive
+                  </button>
                 </div>
 
-                <div class="dossier-subbox aim-love">
-                  <div class="subbox-bg-video-layer" aria-hidden="true">
-                    <video
-                      class="subbox-bg-video"
-                      id="aimLoveBgVideo"
-                      data-src="https://media.desktophut.com/previews/phrolova-wuthering-waves-live-wallpaper-player.mp4"
-                      loop
-                      muted
-                      playsinline
-                      preload="none"
-                    ></video>
-                    <div class="subbox-bg-scrim"></div>
+                <blockquote class="dossier-quote">
+                  &ldquo;just a little girl with big dreams and a heart full of stories.&rdquo;
+                </blockquote>
+              </div>
+
+              <div class="dossier-lower-body">
+                <div class="dossier-highlight-grid">
+                  <div class="lw-slot lw-slot-sub">
+                    <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(244,63,94,0.52);--lw-glow-b:rgba(251,146,60,0.42)">
+                      <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="demonSlayerBgVideo"></canvas>
+                    </div>
+                    <div class="dossier-subbox demon-slayer">
+                      <div class="subbox-bg-video-layer" aria-hidden="true">
+                        <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="demonSlayerBgVideo"></canvas>
+                        <video
+                          class="subbox-bg-video"
+                          id="demonSlayerBgVideo"
+                          data-src="https://motionbgs.com/media/10326/muzan-kibutsuji-blood-veil.960x540.mp4"
+                          loop
+                          muted
+                          playsinline
+                          preload="none"
+                        ></video>
+                        <div class="subbox-bg-scrim"></div>
+                      </div>
+                      <div class="subbox-label">Favourite Anime</div>
+                      <div class="subbox-title">Demon Slayer</div>
+                      <p class="subbox-copy">
+                        My all-time favourite anime is Demon Slayer — admired for its extraordinary ufotable artistry, unwavering family bond, and quiet courage under pressure.
+                      </p>
+                    </div>
                   </div>
-                  <div class="subbox-label">Aim</div>
-                  <div class="subbox-title" style="font-size:1.18rem;line-height:1.45">
-                    wanna be a good person and spread love <span style="color:#fb7185">&lt;3</span>
+
+                  <div class="lw-slot lw-slot-sub">
+                    <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(236,72,153,0.48);--lw-glow-b:rgba(168,85,247,0.45)">
+                      <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="aimLoveBgVideo"></canvas>
+                    </div>
+                    <div class="dossier-subbox aim-love">
+                      <div class="subbox-bg-video-layer" aria-hidden="true">
+                        <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="aimLoveBgVideo"></canvas>
+                        <video
+                          class="subbox-bg-video"
+                          id="aimLoveBgVideo"
+                          data-src="https://media.desktophut.com/previews/phrolova-wuthering-waves-live-wallpaper-player.mp4"
+                          loop
+                          muted
+                          playsinline
+                          preload="none"
+                        ></video>
+                        <div class="subbox-bg-scrim"></div>
+                      </div>
+                      <div class="subbox-label">Aim</div>
+                      <div class="subbox-title" style="font-size:1.18rem;line-height:1.45">
+                        wanna be a good person and spread love <span style="-webkit-text-fill-color:#fb7185;color:#fb7185">&lt;3</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3510,144 +3720,174 @@
               <p class="kicker" style="margin-bottom:0.3rem">Personal Space</p>
               <h2 class="hobbies-title">Hobbies &amp; Little Joys</h2>
             </div>
-            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted)">04 / Passions</span>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:600;color:var(--accent-sky)">04 / Passions</span>
           </div>
 
           <div class="hobbies-mosaic">
-            <div class="hobby-tile" style="--hobby-accent:#93c5fd;--hobby-bg:rgba(147,197,253,0.1);--hobby-border:rgba(147,197,253,0.24)">
-              <div class="subbox-bg-video-layer" aria-hidden="true">
-                <video
-                  class="subbox-bg-video"
-                  id="chessBgVideo"
-                  data-src="https://motionbgs.com/media/8350/chess-game.960x540.mp4"
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                ></video>
-                <div class="subbox-bg-scrim"></div>
+            <div class="lw-slot lw-slot-sub">
+              <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(56,189,248,0.48);--lw-glow-b:rgba(99,102,241,0.42)">
+                <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="chessBgVideo"></canvas>
               </div>
-              <div class="hobby-badge">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="6" y1="12" x2="10" y2="12"></line>
-                  <line x1="8" y1="10" x2="8" y2="14"></line>
-                  <line x1="15" y1="13" x2="15.01" y2="13"></line>
-                  <line x1="18" y1="11" x2="18.01" y2="11"></line>
-                  <rect x="2" y="6" width="20" height="12" rx="6"></rect>
-                </svg>
-              </div>
-              <div class="hobby-body">
-                <div class="hobby-meta-row">
-                  <span class="hobby-name">Chess</span>
-                  <span class="hobby-num">01</span>
+              <div class="hobby-tile" style="--hobby-accent:#93c5fd;--hobby-bg:rgba(147,197,253,0.1);--hobby-border:rgba(147,197,253,0.28);--hobby-title-grad:linear-gradient(120deg,#f0f9ff 12%,#93c5fd 60%,#c7d2fe 100%);--hobby-note-color:rgba(219,234,254,0.9)">
+                <div class="subbox-bg-video-layer" aria-hidden="true">
+                  <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="chessBgVideo"></canvas>
+                  <video
+                    class="subbox-bg-video"
+                    id="chessBgVideo"
+                    data-src="https://motionbgs.com/media/8350/chess-game.960x540.mp4"
+                    loop
+                    muted
+                    playsinline
+                    preload="none"
+                  ></video>
+                  <div class="subbox-bg-scrim"></div>
                 </div>
-                <p class="hobby-note">very fond of chess, i just feel good</p>
+                <div class="hobby-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="6" y1="12" x2="10" y2="12"></line>
+                    <line x1="8" y1="10" x2="8" y2="14"></line>
+                    <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                    <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                    <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+                  </svg>
+                </div>
+                <div class="hobby-body">
+                  <div class="hobby-meta-row">
+                    <span class="hobby-name">Chess</span>
+                    <span class="hobby-num">01</span>
+                  </div>
+                  <p class="hobby-note">very fond of chess, i just feel good</p>
+                </div>
               </div>
             </div>
 
-            <div class="hobby-tile" style="--hobby-accent:#6ee7b7;--hobby-bg:rgba(110,231,183,0.1);--hobby-border:rgba(110,231,183,0.24)">
-              <div class="subbox-bg-video-layer" aria-hidden="true">
-                <video
-                  class="subbox-bg-video"
-                  id="codingBgVideo"
-                  data-src="https://motionbgs.com/media/5602/hacker-code.960x540.mp4"
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                ></video>
-                <div class="subbox-bg-scrim"></div>
+            <div class="lw-slot lw-slot-sub">
+              <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(52,211,153,0.48);--lw-glow-b:rgba(56,189,248,0.4)">
+                <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="codingBgVideo"></canvas>
               </div>
-              <div class="hobby-badge">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <div class="hobby-body">
-                <div class="hobby-meta-row">
-                  <span class="hobby-name">Coding</span>
-                  <span class="hobby-num">02</span>
+              <div class="hobby-tile" style="--hobby-accent:#6ee7b7;--hobby-bg:rgba(110,231,183,0.1);--hobby-border:rgba(110,231,183,0.28);--hobby-title-grad:linear-gradient(120deg,#ecfdf5 12%,#6ee7b7 58%,#7dd3fc 100%);--hobby-note-color:rgba(209,250,229,0.9)">
+                <div class="subbox-bg-video-layer" aria-hidden="true">
+                  <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="codingBgVideo"></canvas>
+                  <video
+                    class="subbox-bg-video"
+                    id="codingBgVideo"
+                    data-src="https://motionbgs.com/media/5602/hacker-code.960x540.mp4"
+                    loop
+                    muted
+                    playsinline
+                    preload="none"
+                  ></video>
+                  <div class="subbox-bg-scrim"></div>
                 </div>
-                <p class="hobby-note">really , its just i get lost in to and hours feels like seconds</p>
+                <div class="hobby-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <div class="hobby-body">
+                  <div class="hobby-meta-row">
+                    <span class="hobby-name">Coding</span>
+                    <span class="hobby-num">02</span>
+                  </div>
+                  <p class="hobby-note">really , its just i get lost in to and hours feels like seconds</p>
+                </div>
               </div>
             </div>
 
-            <div class="hobby-tile" style="--hobby-accent:#fda4af;--hobby-bg:rgba(253,164,175,0.1);--hobby-border:rgba(253,164,175,0.24)">
-              <div class="subbox-bg-video-layer" aria-hidden="true">
-                <video
-                  class="subbox-bg-video"
-                  id="dancingBgVideo"
-                  data-src="https://media.desktophut.com/previews/neko-chan-daisuki-toko-toko-live-wallpaper-kyoc-player.mp4"
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                ></video>
-                <div class="subbox-bg-scrim"></div>
+            <div class="lw-slot lw-slot-sub">
+              <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(251,113,133,0.5);--lw-glow-b:rgba(251,191,36,0.38)">
+                <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="dancingBgVideo"></canvas>
               </div>
-              <div class="hobby-badge">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
-                </svg>
-              </div>
-              <div class="hobby-body">
-                <div class="hobby-meta-row">
-                  <span class="hobby-name">Dancing</span>
-                  <span class="hobby-num">03</span>
+              <div class="hobby-tile" style="--hobby-accent:#fda4af;--hobby-bg:rgba(253,164,175,0.1);--hobby-border:rgba(253,164,175,0.28);--hobby-title-grad:linear-gradient(120deg,#fff1f2 12%,#fda4af 58%,#fde68a 100%);--hobby-note-color:rgba(255,228,230,0.9)">
+                <div class="subbox-bg-video-layer" aria-hidden="true">
+                  <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="dancingBgVideo"></canvas>
+                  <video
+                    class="subbox-bg-video"
+                    id="dancingBgVideo"
+                    data-src="https://media.desktophut.com/previews/neko-chan-daisuki-toko-toko-live-wallpaper-kyoc-player.mp4"
+                    loop
+                    muted
+                    playsinline
+                    preload="none"
+                  ></video>
+                  <div class="subbox-bg-scrim"></div>
                 </div>
-                <p class="hobby-note">just to be free from everything</p>
+                <div class="hobby-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fda4af" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+                  </svg>
+                </div>
+                <div class="hobby-body">
+                  <div class="hobby-meta-row">
+                    <span class="hobby-name">Dancing</span>
+                    <span class="hobby-num">03</span>
+                  </div>
+                  <p class="hobby-note">just to be free from everything</p>
+                </div>
               </div>
             </div>
 
-            <div class="hobby-tile" style="--hobby-accent:#c4b5fd;--hobby-bg:rgba(196,181,253,0.1);--hobby-border:rgba(196,181,253,0.24)">
-              <div class="subbox-bg-video-layer" aria-hidden="true">
-                <video
-                  class="subbox-bg-video"
-                  id="singingBgVideo"
-                  data-src="https://media.desktophut.com/previews/Anime-Girl-Playing-Guitar-While-Its-Raining-Outside-HD-Live-Wallpaper-For-PC-player.mp4"
-                  loop
-                  muted
-                  playsinline
-                  preload="none"
-                ></video>
-                <div class="subbox-bg-scrim"></div>
+            <div class="lw-slot lw-slot-sub">
+              <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(167,139,250,0.5);--lw-glow-b:rgba(96,165,250,0.42)">
+                <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="singingBgVideo"></canvas>
               </div>
-              <div class="hobby-badge">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 18V5l12-2v13"></path>
-                  <circle cx="6" cy="18" r="3"></circle>
-                  <circle cx="18" cy="16" r="3"></circle>
-                </svg>
-              </div>
-              <div class="hobby-body">
-                <div class="hobby-meta-row">
-                  <span class="hobby-name">Singing</span>
-                  <span class="hobby-num">04</span>
+              <div class="hobby-tile" style="--hobby-accent:#c4b5fd;--hobby-bg:rgba(196,181,253,0.1);--hobby-border:rgba(196,181,253,0.28);--hobby-title-grad:linear-gradient(120deg,#f5f3ff 12%,#c4b5fd 58%,#93c5fd 100%);--hobby-note-color:rgba(237,233,254,0.9)">
+                <div class="subbox-bg-video-layer" aria-hidden="true">
+                  <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="singingBgVideo"></canvas>
+                  <video
+                    class="subbox-bg-video"
+                    id="singingBgVideo"
+                    data-src="https://media.desktophut.com/previews/Anime-Girl-Playing-Guitar-While-Its-Raining-Outside-HD-Live-Wallpaper-For-PC-player.mp4"
+                    loop
+                    muted
+                    playsinline
+                    preload="none"
+                  ></video>
+                  <div class="subbox-bg-scrim"></div>
                 </div>
-                <p class="hobby-note">can sing quite well , i guess so , but shy</p>
+                <div class="hobby-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="hobby-body">
+                  <div class="hobby-meta-row">
+                    <span class="hobby-name">Singing</span>
+                    <span class="hobby-num">04</span>
+                  </div>
+                  <p class="hobby-note">can sing quite well , i guess so , but shy</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="study-footnote">
-            <div class="subbox-bg-video-layer" aria-hidden="true">
-              <video
-                class="subbox-bg-video"
-                id="studyBgVideo"
-                data-src="https://media.desktophut.com/previews/reze-say-cheese-live-wallpaper-lozo-player.mp4"
-                loop
-                muted
-                playsinline
-                preload="none"
-              ></video>
-              <div class="subbox-bg-scrim"></div>
+          <div class="lw-slot">
+            <div class="lw-outer-glow" aria-hidden="true" style="--lw-glow-a:rgba(244,63,94,0.56);--lw-glow-b:rgba(168,85,247,0.5)">
+              <canvas class="lw-ambient-canvas" width="20" height="12" data-video-target="studyBgVideo"></canvas>
             </div>
-            <div class="study-footnote-top">
-              <span class="study-footnote-tag"><span class="study-footnote-dot"></span>Honest Note</span>
-            </div>
-            <div class="study-footnote-body">
-              <span class="study-footnote-text">but study i dont feel like doing</span>
+            <div class="study-footnote">
+              <div class="subbox-bg-video-layer" aria-hidden="true">
+                <canvas class="lw-ambient-canvas is-inner" width="16" height="10" data-video-target="studyBgVideo"></canvas>
+                <video
+                  class="subbox-bg-video"
+                  id="studyBgVideo"
+                  data-src="https://media.desktophut.com/previews/reze-say-cheese-live-wallpaper-lozo-player.mp4"
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                ></video>
+                <div class="subbox-bg-scrim"></div>
+              </div>
+              <div class="study-footnote-top">
+                <span class="study-footnote-tag"><span class="study-footnote-dot"></span>Honest Note</span>
+              </div>
+              <div class="study-footnote-body">
+                <span class="study-footnote-text">but study i dont feel like doing</span>
+              </div>
             </div>
           </div>
         </div>
@@ -3981,7 +4221,7 @@
       <div class="popup-head">
         <div style="min-width:0">
           <div style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-rose);margin-bottom:0.18rem">Now Playing</div>
-          <h3 id="watchModalTitle" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></h3>
+          <h3 id="watchModalTitle" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></h3>
         </div>
         <button type="button" class="modal-close-btn" id="watchModalClose" aria-label="Close player">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -4002,7 +4242,7 @@
   <div class="modal-backdrop sub-popup" id="wikiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="wikiModalTitle">
     <div class="modal-card wiki-modal-card">
       <div class="popup-head">
-        <h3 id="wikiModalTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Wikipedia</h3>
+        <h3 id="wikiModalTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#e0f2fe;background:var(--grad-heading);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Wikipedia</h3>
         <button type="button" class="modal-close-btn" id="wikiModalClose" aria-label="Close Wikipedia">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -4022,7 +4262,7 @@
           <button type="button" class="wiki-popup-btn" id="characterModalBackBtn" style="padding:0.42rem 0.8rem;font-size:0.75rem">← Back to Film</button>
           <div style="min-width:0">
             <div id="characterModalKicker" style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-rose)">Character Dossier</div>
-            <h3 id="characterModalTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Character Profile</h3>
+            <h3 id="characterModalTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Character Profile</h3>
           </div>
         </div>
         <button type="button" class="modal-close-btn" id="characterModalClose" aria-label="Close character profile">
@@ -4045,12 +4285,12 @@
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
-      <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:1.15rem;color:#fff">
+      <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:1.15rem;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">
         Share Short
       </h3>
       <div style="display:flex;align-items:center;gap:0.6rem;padding:0.5rem;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);margin-bottom:1.15rem">
-        <div id="shareUrlText" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-mono);font-size:0.72rem;color:rgba(255,255,255,0.7);padding:0 0.45rem"></div>
-        <button type="button" id="copyShareBtn" style="height:34px;padding:0 0.85rem;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.12);color:#fff;font-size:0.75rem;font-weight:600;cursor:pointer;flex-shrink:0">
+        <div id="shareUrlText" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-mono);font-size:0.72rem;color:#93c5fd;padding:0 0.45rem"></div>
+        <button type="button" id="copyShareBtn" style="height:34px;padding:0 0.85rem;border-radius:9px;border:1px solid rgba(125,211,252,0.28);background:rgba(125,211,252,0.14);color:#e0f2fe;font-size:0.75rem;font-weight:600;cursor:pointer;flex-shrink:0">
           Copy
         </button>
       </div>
@@ -5654,7 +5894,7 @@
             <span>0 Found</span>
           </div>
           <div class="search-sug-empty">
-            No close matches for &ldquo;<strong style="color:#fff">${escapeHtml(q)}</strong>&rdquo;. Try a film title, director, or character name.
+            No close matches for &ldquo;<strong style="color:#fda4af">${escapeHtml(q)}</strong>&rdquo;. Try a film title, director, or character name.
           </div>
         `;
       } else {
@@ -5792,7 +6032,7 @@
       if (!list.length) {
         animeGrid.innerHTML = `
           <div class="glass-box" style="grid-column:1/-1;border-radius:22px;padding:3.5rem 1.5rem;text-align:center">
-            <p style="font-size:1rem;font-weight:600;color:#fff;margin-bottom:0.75rem">No films match your filter</p>
+            <p style="font-size:1rem;font-weight:600;color:#bae6fd;margin-bottom:0.75rem">No films match your filter</p>
             <button type="button" id="resetExploreBtn" class="btn-primary-glass">Reset Filters</button>
           </div>`;
         document.getElementById('resetExploreBtn')?.addEventListener('click', () => {
@@ -5849,11 +6089,11 @@
             <img src="${film.coverImage || film.image}" alt="${escapeHtml(film.title)}" decoding="async" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" />
           </div>
           <div style="flex:1;min-width:220px">
-            <h2 id="animeModalTitle" style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.65rem">${escapeHtml(film.title)}</h2>
-            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Director &amp; Writer:</strong> ${escapeHtml(film.creator)}</p>
-            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Producers:</strong> ${escapeHtml(film.producers)}</p>
-            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fff">Themes:</strong> ${escapeHtml(film.theme)}</p>
-            <p style="font-size:0.86rem;color:var(--text-secondary);font-family:var(--font-mono)"><strong style="font-family:var(--font-sans);color:#fff">IMDb:</strong> ${escapeHtml(film.imdbRating)} / 10 · ${escapeHtml(film.genre.join(' · '))}</p>
+            <h2 id="animeModalTitle" style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.02em;margin-bottom:0.65rem">${escapeHtml(film.title)}</h2>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#7dd3fc">Director &amp; Writer:</strong> ${escapeHtml(film.creator)}</p>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#c4b5fd">Producers:</strong> ${escapeHtml(film.producers)}</p>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.3rem"><strong style="color:#fda4af">Themes:</strong> ${escapeHtml(film.theme)}</p>
+            <p style="font-size:0.86rem;color:var(--text-secondary);font-family:var(--font-mono)"><strong style="font-family:var(--font-sans);color:#fde68a">IMDb:</strong> <span style="color:#fde68a">${escapeHtml(film.imdbRating)}</span> / 10 · <span style="color:#a5b4fc">${escapeHtml(film.genre.join(' · '))}</span></p>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-top:0.85rem">
               ${film.mediaUrl ? `<button type="button" class="watch-anime-btn" id="modalWatchAnimeBtn">${ICONS.play}<span>Watch Anime</span></button>` : ''}
               ${film.wikipediaUrl ? `<button type="button" class="wiki-popup-btn" id="modalWikiBtn">Wikipedia ↗</button>` : ''}
@@ -5863,7 +6103,7 @@
 
         <div style="display:flex;flex-direction:column;gap:1.75rem">
           <div>
-            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.1)">Summary</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:#7dd3fc;padding-bottom:0.45rem;margin-bottom:0.75rem;border-bottom:1px solid rgba(125,211,252,0.2)">Summary</h3>
             <div class="anime-summary-card">
               <p style="font-size:0.94rem;line-height:1.75;color:rgba(241,245,249,0.92)">${highlightRichText(film.summary, film.summaryHighlights)}</p>
               ${film.fullPlot ? `<p style="font-size:0.91rem;line-height:1.75;color:rgba(226,232,240,0.88);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.09)">${highlightRichText(film.fullPlot, film.summaryHighlights)}</p>` : ''}
@@ -5871,20 +6111,20 @@
           </div>
 
           <div>
-            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.1)">Core Moral</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:#fde68a;padding-bottom:0.45rem;margin-bottom:0.75rem;border-bottom:1px solid rgba(251,191,36,0.22)">Core Moral</h3>
             <div class="anime-moral-card">${highlightRichText(film.moral, film.moralHighlights)}</div>
           </div>
 
           <div>
-            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.1)">Critical Analysis</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:#c7d2fe;padding-bottom:0.45rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(129,140,248,0.22)">Critical Analysis</h3>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:1rem">
               <div>
-                <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:0.55rem">Character Motivations</div>
-                ${ca.characterMotivations.map(m => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#fff">${escapeHtml(m.topic)}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${escapeHtml(m.explanation)}</div></div>`).join('')}
+                <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:#7dd3fc;margin-bottom:0.55rem">Character Motivations</div>
+                ${ca.characterMotivations.map(m => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#bae6fd">${escapeHtml(m.topic)}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${escapeHtml(m.explanation)}</div></div>`).join('')}
               </div>
               <div>
-                <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:0.55rem">Narrative Events</div>
-                ${ca.narrativeEvents.map(n => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#fff">${escapeHtml(n.event)}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${escapeHtml(n.explanation)}</div></div>`).join('')}
+                <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:#e9d5ff;margin-bottom:0.55rem">Narrative Events</div>
+                ${ca.narrativeEvents.map(n => `<div style="margin-bottom:0.7rem"><div style="font-size:0.88rem;font-weight:600;color:#e9d5ff">${escapeHtml(n.event)}</div><div style="font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${escapeHtml(n.explanation)}</div></div>`).join('')}
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.86rem;line-height:1.65;color:var(--text-secondary)">
@@ -5895,9 +6135,9 @@
           </div>
 
           <div>
-            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:#fff;padding-bottom:0.45rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:space-between;gap:0.5rem">
+            <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:#fda4af;padding-bottom:0.45rem;margin-bottom:0.9rem;border-bottom:1px solid rgba(251,113,133,0.22);display:flex;align-items:center;justify-content:space-between;gap:0.5rem">
               <span>Characters</span>
-              <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:500;color:var(--text-muted)">Click any character for full profile</span>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:500;color:#bae6fd">Click any character for full profile</span>
             </h3>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
               ${film.characters.map((c, idx) => `
@@ -5905,7 +6145,7 @@
                   <div style="display:flex;gap:0.9rem;align-items:flex-start">
                     <img src="${c.imageUrl || ''}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.25);flex-shrink:0" onerror="this.style.display='none'" />
                     <div style="min-width:0">
-                      <div style="font-size:0.96rem;font-weight:700;color:#fff">${escapeHtml(c.name)}</div>
+                      <div style="font-size:0.96rem;font-weight:700;color:#e0f2fe">${escapeHtml(c.name)}</div>
                       <div style="font-size:0.74rem;font-weight:600;color:#fda4af;margin-bottom:0.4rem">${escapeHtml(c.role)}</div>
                       <div style="font-size:0.83rem;line-height:1.6;color:var(--text-secondary)">${highlightRichText(c.description, c.highlights)}</div>
                     </div>
@@ -5961,22 +6201,22 @@
           <div style="flex:1;min-width:210px">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.45rem">
               <span class="char-role-badge">${escapeHtml(c.role)}</span>
-              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">From ${escapeHtml(film.title)}</span>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:#93c5fd">From ${escapeHtml(film.title)}</span>
             </div>
-            <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.03em;color:#fff;margin-bottom:0.35rem">${escapeHtml(c.name)}</h2>
+            <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.15rem);font-weight:800;letter-spacing:-0.03em;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.35rem">${escapeHtml(c.name)}</h2>
             ${Array.isArray(c.personalityTraits) && c.personalityTraits.length ? `
               <div class="char-traits-row">
-                ${c.personalityTraits.map(t => `<span class="char-trait-chip">${escapeHtml(t)}</span>`).join('')}
+                ${c.personalityTraits.map(t => `<span class="char-trait-chip" style="color:#bae6fd">${escapeHtml(t)}</span>`).join('')}
               </div>
             ` : ''}
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:1.5rem">
-          ${c.signatureQuote ? `<blockquote class="char-quote-box">&ldquo;${escapeHtml(c.signatureQuote)}&rdquo;</blockquote>` : ''}
+          ${c.signatureQuote ? `<blockquote class="char-quote-box" style="color:#fef3c7">&ldquo;${escapeHtml(c.signatureQuote)}&rdquo;</blockquote>` : ''}
 
           <div>
-            <h4 class="char-section-heading"><span>Character Summary &amp; Full Profile</span></h4>
+            <h4 class="char-section-heading" style="color:#7dd3fc"><span>Character Summary &amp; Full Profile</span></h4>
             <div class="anime-summary-card">
               <p style="font-size:0.93rem;line-height:1.75;color:rgba(241,245,249,0.92)">${highlightRichText(c.description, c.highlights)}</p>
               ${c.fullProfile ? `<p style="font-size:0.91rem;line-height:1.75;color:rgba(226,232,240,0.88);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.09)">${highlightRichText(c.fullProfile, c.profileHighlights || c.highlights)}</p>` : ''}
@@ -5985,12 +6225,12 @@
 
           ${Array.isArray(c.roles) && c.roles.length ? `
             <div>
-              <h4 class="char-section-heading"><span>All Roles &amp; Story Functions</span></h4>
+              <h4 class="char-section-heading" style="color:#c7d2fe"><span>All Roles &amp; Story Functions</span></h4>
               <div class="char-roles-grid">
                 ${c.roles.map(r => `
                   <div class="char-role-card">
                     <span class="char-role-scope" style="color:${toneColors[r.tone] || '#fda4af'}">${escapeHtml(r.scope)}</span>
-                    <div style="font-family:var(--font-display);font-size:0.98rem;font-weight:700;color:#fff">${escapeHtml(r.title)}</div>
+                    <div style="font-family:var(--font-display);font-size:0.98rem;font-weight:700;color:#e0f2fe">${escapeHtml(r.title)}</div>
                     <p style="font-size:0.83rem;line-height:1.58;color:var(--text-secondary)">${highlightRichText(r.detail, c.highlights)}</p>
                   </div>
                 `).join('')}
@@ -6319,7 +6559,7 @@
 
       html += `
         <div class="end-slide" data-short-id="end-slide">
-          <h3 style="font-family:var(--font-display);font-size:1.85rem;font-weight:700;color:#fff;margin-bottom:0.55rem">End of Archive</h3>
+          <h3 style="font-family:var(--font-display);font-size:1.85rem;font-weight:700;color:#e0f2fe;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.55rem">End of Archive</h3>
           <p style="font-size:0.9rem;color:var(--text-secondary);max-width:300px;line-height:1.6">
             You have reached the final reel in this collection.
           </p>
@@ -7142,9 +7382,9 @@
             </div>
             <div class="song-body">
               <div>
-                <h2 style="font-family:var(--font-display);font-size:1.2rem;font-weight:600;color:#fff;margin-bottom:0.2rem">${song.title}</h2>
-                <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.35rem">${song.creator}</p>
-                <p style="font-size:0.74rem;color:var(--text-muted)">${song.genre.join(' · ')}</p>
+                <h2 style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:#e0f2fe;background:var(--grad-heading);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.2rem">${song.title}</h2>
+                <p style="font-size:0.84rem;color:#fda4af;margin-bottom:0.35rem">${song.creator}</p>
+                <p style="font-size:0.74rem;color:#7dd3fc">${song.genre.join(' · ')}</p>
               </div>
               <div style="margin-top:auto;padding-top:0.8rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between">
                 <button type="button" class="song-play-inline-btn ${isCurrent && !songPaused ? 'active' : ''}" data-play-song="${song.id}">
@@ -7152,7 +7392,7 @@
                     ? (songAutoMutedPendingTap ? `${ICONS.volOn} ${unmuteText}` : `${ICONS.pause} Pause`)
                     : `${ICONS.play} ${isCurrent ? 'Resume' : 'Play Inline'}`}
                 </button>
-                ${isCurrent ? `<span class="song-live-badge" style="font-size:0.74rem;font-family:var(--font-mono);color:var(--text-secondary)">${songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live')}</span>` : ''}
+                ${isCurrent ? `<span class="song-live-badge" style="font-size:0.74rem;font-family:var(--font-mono);color:${songPaused ? '#fda4af' : '#6ee7b7'}">${songPaused ? 'Paused' : (songMuted ? 'Muted' : 'Live')}</span>` : ''}
               </div>
             </div>
           </article>
@@ -7575,7 +7815,7 @@
       }
     }
 
-    // ==================== ABOUT LIVE WALLPAPER PERFORMANCE & AUTO-RECOVERY ====================
+    // ==================== ABOUT LIVE WALLPAPER PERFORMANCE, AMBIENT SYNC & AUTO-RECOVERY ====================
     const aboutVideoManager = (() => {
       const VIDEO_IDS = [
         'dossierBgVideo',
@@ -7588,13 +7828,77 @@
         'studyBgVideo'
       ];
       const MAX_ACTIVE_SLOTS = 5;
+      const AMBIENT_INTERVAL_MS = 115;
+      const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let initialized = false;
       let active = false;
       let observer = null;
       let watchdogTimer = null;
-      let hydrateStep = 0;
+      let ambientRaf = null;
+      let lastAmbientDraw = 0;
       const visibleSet = new Set();
       const pendingTimers = new Map();
+      const ambientCanvases = new Map();
+
+      function registerAmbientCanvases() {
+        ambientCanvases.clear();
+        document.querySelectorAll('#page-about canvas.lw-ambient-canvas[data-video-target]').forEach(canvas => {
+          const targetId = canvas.dataset.videoTarget;
+          if (!targetId) return;
+          let ctx = null;
+          try {
+            ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d');
+            if (ctx) ctx.imageSmoothingEnabled = true;
+          } catch {}
+          if (!ctx) return;
+          if (!ambientCanvases.has(targetId)) ambientCanvases.set(targetId, []);
+          ambientCanvases.get(targetId).push({ canvas, ctx, lit: false });
+        });
+      }
+
+      function paintAmbientForVideo(vid) {
+        if (!vid || vid.readyState < 2 || vid.videoWidth === 0) return;
+        const targets = ambientCanvases.get(vid.id);
+        if (!targets || !targets.length) return;
+        for (let i = 0; i < targets.length; i++) {
+          const item = targets[i];
+          try {
+            item.ctx.drawImage(vid, 0, 0, item.canvas.width, item.canvas.height);
+            if (!item.lit) {
+              item.lit = true;
+              item.canvas.classList.add('is-ambient-live');
+            }
+          } catch {}
+        }
+      }
+
+      function tickAmbient(now) {
+        ambientRaf = null;
+        if (!active || document.hidden || REDUCED_MOTION) return;
+        if (now - lastAmbientDraw >= AMBIENT_INTERVAL_MS) {
+          lastAmbientDraw = now;
+          visibleSet.forEach(id => {
+            const vid = document.getElementById(id);
+            if (vid && !vid.paused && vid.readyState >= 2) {
+              paintAmbientForVideo(vid);
+            }
+          });
+        }
+        ambientRaf = requestAnimationFrame(tickAmbient);
+      }
+
+      function startAmbientLoop() {
+        if (REDUCED_MOTION || ambientRaf !== null || !active || document.hidden) return;
+        lastAmbientDraw = 0;
+        ambientRaf = requestAnimationFrame(tickAmbient);
+      }
+
+      function stopAmbientLoop() {
+        if (ambientRaf !== null) {
+          cancelAnimationFrame(ambientRaf);
+          ambientRaf = null;
+        }
+      }
 
       function setupVideo(vid) {
         if (!vid || vid._ksSetup) return;
@@ -7609,6 +7913,7 @@
 
         const markReady = () => {
           vid.classList.add('is-ready');
+          paintAmbientForVideo(vid);
         };
         if (vid.readyState >= 2) markReady();
         vid.addEventListener('loadeddata', markReady);
@@ -7665,7 +7970,10 @@
             vid.src = vid.dataset.src;
           }
           vid.muted = true;
-          if (vid.readyState >= 2) vid.classList.add('is-ready');
+          if (vid.readyState >= 2) {
+            vid.classList.add('is-ready');
+            paintAmbientForVideo(vid);
+          }
           vid.play?.().catch(() => {});
         };
         if (vid.getAttribute('src')) {
@@ -7704,6 +8012,7 @@
       function init() {
         if (initialized) return;
         initialized = true;
+        registerAmbientCanvases();
         VIDEO_IDS.forEach(id => setupVideo(document.getElementById(id)));
 
         if ('IntersectionObserver' in window) {
@@ -7727,9 +8036,11 @@
 
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) {
+            stopAmbientLoop();
             VIDEO_IDS.forEach(id => pauseVideo(document.getElementById(id)));
           } else if (active) {
             syncPlaybackSlots();
+            startAmbientLoop();
           }
         });
       }
@@ -7782,8 +8093,6 @@
         activate() {
           init();
           active = true;
-          hydrateStep = 0;
-          // Immediately ensure top hero & visible tiles evaluate even before observer ticks
           requestAnimationFrame(() => {
             if (!active) return;
             VIDEO_IDS.forEach(id => {
@@ -7795,12 +8104,14 @@
               }
             });
             syncPlaybackSlots();
+            startAmbientLoop();
           });
           clearInterval(watchdogTimer);
           watchdogTimer = setInterval(runWatchdog, 1600);
         },
         deactivate() {
           active = false;
+          stopAmbientLoop();
           clearInterval(watchdogTimer);
           watchdogTimer = null;
           pendingTimers.forEach(t => clearTimeout(t));
